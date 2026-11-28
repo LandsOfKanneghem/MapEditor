@@ -74,13 +74,13 @@
     if (item?.attack) {
       const a = item.attack;
       const weaponTypes = { dagger: 'Кинжал', sword: item.hands === 2 ? 'Двуручный меч' : 'Одноручный меч',
-        axe: item.hands === 2 ? 'Двуручный топор' : 'Одноручный топор', bow: 'Лук', crossbow: 'Арбалет', sling: 'Праща', staff: 'Посох', wand: 'Жезл', orb: 'Магическая сфера' };
+        axe: item.hands === 2 ? 'Двуручный топор' : 'Одноручный топор', club: 'Дубина', spear: item.hands === 2 ? 'Двуручное копьё' : 'Копьё', dart: 'Дротики', bow: 'Лук', crossbow: 'Арбалет', sling: 'Праща', staff: 'Посох', wand: 'Жезл', orb: 'Магическая сфера' };
       line('Оружие', weaponTypes[item.weaponType] ?? item.weaponType);
       line('ОД', a.apCost);
       line('Урон', `${a.damageBase} + ${a.damagePerStr ?? 0} × STR (${damageNames[a.damageType] ?? a.damageType})`);
       line('Точность', `${a.baseAccuracy}%`);
       line('Крит шанс', `${a.baseCritChance}%`);
-      line('Дальность', `${a.minRange === a.range || a.minRange === undefined ? a.range : `${a.minRange}–${a.range}`} [${a.modifiable ? 'изменяемая' : 'неизменяемая'}]`);
+      line('Дальность', `${a.minRange === a.range || a.minRange === undefined ? a.range : `${a.minRange}–${a.range}`} [${a.modifiable ? 'изменяемая' : 'неизменяемая'}]${a.rangeShape === 'square' ? ' [включая диагональ]' : ''}`);
       for (const part of a.bonusDamage ?? []) line('Дополнительный урон', `+${part.damage} ${damageNames[part.damageType] ?? part.damageType}`);
     }
     if (item?.ac !== undefined) {
