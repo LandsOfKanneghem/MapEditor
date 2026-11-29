@@ -25,24 +25,24 @@ test('spell school ranks gate only levelled hero actions; higher ranks cover low
   assert(S.BY_ID['body-magic-4']);
 });
 
-test('only requested equipment categories require novice skills; two-handed swords need Sword alone', () => {
+test('ordinary weapons are usable untrained while magic items, shields and medium armor require skills', () => {
   const cases = [['sword','sword'],['axe','axe'],['bow','shooting'],['crossbow','shooting'],['sling','throwing'],
     ['staff','magic-items'],['wand','magic-items'],['orb','magic-items']];
   for(const [weaponType,branch] of cases) for(const hands of [1,2]) {
     const item={weaponType,hands};
-    assert(!R.canEquip({type:'warrior',skills:[]},item));
+    assert.equal(R.canEquip({type:'warrior',skills:[]},item),!['staff','wand','orb'].includes(weaponType));
     assert(R.canEquip({type:'warrior',skills:[`${branch}-1`]},item));
   }
   for(const id of ['body-armor','short-chainmail','shield','wood-buckler']) assert(!R.canEquip({type:'wizard',skills:[]},C.items[id]));
   for(const id of ['leather-vest','apprentice-robe','iron-dagger','patched-cap','dragon-scale-armor']) assert(R.canEquip({type:'wizard',skills:[]},C.items[id]));
   const hero={type:'warrior',team:'ally',skills:[]};
   E.initialize(hero);
-  assert.equal(hero.equipment.rightHand,null);assert.equal(hero.equipment.chest,null);assert.equal(hero.equipment.leftHand,null);
-  assert(!E.equip(hero,'noon-blade'));assert(E.equip(hero,'iron-dagger'));
+  assert.equal(hero.equipment.rightHand,'warrior-weapon');assert.equal(hero.equipment.chest,null);assert.equal(hero.equipment.leftHand,null);
+  assert(E.equip(hero,'noon-blade'));assert(E.equip(hero,'iron-dagger'));
   hero.skills=['sword-1','shield-1','medium-armor-1'];
   assert(E.equip(hero,'noon-blade'));assert(E.equip(hero,'body-armor'));assert(E.equip(hero,'shield'));
   hero.skills=[];E.reconcileSkills(hero);
-  assert.equal(hero.equipment.rightHand,null);assert.equal(hero.equipment.chest,null);assert.equal(hero.equipment.leftHand,null);
+  assert.equal(hero.equipment.rightHand,'noon-blade');assert.equal(hero.equipment.chest,null);assert.equal(hero.equipment.leftHand,null);
 });
 
 test('Quick Hands reduces consumable costs by one without going below zero', () => {
@@ -96,7 +96,7 @@ test('removing a training skill removes only its allocated bonuses; lowering lev
   assert(Object.values(P.attributes(progression)).every(value=>value===0));
 });
 
-test('bonus allocations and skills round-trip, and gear without its prerequisite is removed on map import', () => {
+test('bonus allocations and skills round-trip, and untrained weapons remain equipped on map import', () => {
   const map=M.createMap(),progression=spentLevels(),skills=['battle-hardened','veteran','sword-1'];
   P.allocate(progression,'int',2,1,skills);P.allocate(progression,'int',2,1,skills);
   const hero={type:'wizard',team:'ally',x:2,y:2,progression,skills};
@@ -105,7 +105,7 @@ test('bonus allocations and skills round-trip, and gear without its prerequisite
   assert.equal(saved.version,12);
   assert.deepEqual(M.serialize(M.readDocument(saved,types)),saved);
   const imported=JSON.parse(JSON.stringify(saved));imported.mobs[0].skills.pop();
-  assert.equal(M.readDocument(imported,types).mobs[0].equipment.rightHand,null);
+  assert.equal(M.readDocument(imported,types).mobs[0].equipment.rightHand,'noon-blade');
   imported.mobs[0].skills=[];
   assert.throws(()=>M.readDocument(imported,types),'bonus allocations need their owning skills');
 });

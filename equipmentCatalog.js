@@ -309,6 +309,7 @@
     },
     "quilted-gambeson": {
       "id": "quilted-gambeson",
+      "armorType": "light",
       "name": "Стёганка",
       "allowedSlots": [
         "chest"
@@ -320,6 +321,7 @@
     },
     "leather-vest": {
       "id": "leather-vest",
+      "armorType": "light",
       "name": "Кожаный жилет",
       "allowedSlots": [
         "chest"
@@ -366,6 +368,7 @@
     },
     "lightweight-chest-protector": {
       "id": "lightweight-chest-protector",
+      "armorType": "light",
       "name": "Легкий нагрудник",
       "iconPath": "assets/equipment/light-chest.png",
       "ac": 1,
@@ -389,6 +392,7 @@
     },
     "dragon-scale-armor": {
       "id": "dragon-scale-armor",
+      "armorType": "heavy",
       "name": "Драконий доспех",
       "allowedSlots": [
         "chest"
