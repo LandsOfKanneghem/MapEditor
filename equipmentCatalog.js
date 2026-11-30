@@ -407,6 +407,9 @@
     },
     "wood-buckler": {
       "id": "wood-buckler",
+      "modifiers": {
+        "blo": 5
+      },
       "equipmentType": "shield",
       "name": "Деревянный баклер",
       "allowedSlots": [
@@ -419,6 +422,9 @@
     },
     "wicker-shield": {
       "id": "wicker-shield",
+      "modifiers": {
+        "blo": 5
+      },
       "equipmentType": "shield",
       "name": "Плетёный щит",
       "allowedSlots": [
@@ -431,6 +437,9 @@
     },
     "plank-shield": {
       "id": "plank-shield",
+      "modifiers": {
+        "blo": 5
+      },
       "equipmentType": "shield",
       "name": "Дощатый щит",
       "allowedSlots": [
@@ -443,6 +452,9 @@
     },
     "hide-shield": {
       "id": "hide-shield",
+      "modifiers": {
+        "blo": 10
+      },
       "equipmentType": "shield",
       "name": "Обтянутый кожей щит",
       "allowedSlots": [
@@ -455,6 +467,9 @@
     },
     "iron-rim-shield": {
       "id": "iron-rim-shield",
+      "modifiers": {
+        "blo": 10
+      },
       "equipmentType": "shield",
       "name": "Щит с железным ободом",
       "allowedSlots": [
@@ -467,6 +482,9 @@
     },
     "shield": {
       "id": "shield",
+      "modifiers": {
+        "blo": 10
+      },
       "equipmentType": "shield",
       "name": "Щит",
       "iconPath": "assets/equipment/shield.png",
@@ -485,7 +503,7 @@
       ],
       "iconPath": "assets/equipment/lion-shield.png",
       "modifiers": {
-        "blo": 10,
+        "blo": 15,
         "physical": 1
       },
       "ac": 4,

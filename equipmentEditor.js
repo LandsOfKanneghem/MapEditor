@@ -94,6 +94,10 @@
     for (const [stat, value] of Object.entries(item?.modifiers ?? {})) {
       const p = document.createElement('p');
       p.textContent = `${value >= 0 ? '+' : ''}${value} ${modifiers[stat] ?? stat}`;
+      if (!window.HeroSkillRules.equipmentModifierActive(hero, item, stat)) {
+        p.textContent += ' (неактивно)';
+        p.style.color = '#999999';
+      }
       tooltip.append(p);
     }
     if (item?.consumable) {
@@ -112,8 +116,8 @@
     }
     const requiredSkill = window.HeroSkillRules.equipmentSkill(item);
     if (requiredSkill) line(window.HeroSkillRules.requiresEquipmentSkill(item) ? 'Требуется' : 'Навык', window.HeroSkills.BY_ID[requiredSkill].name);
-    const failure = window.HeroSkillRules.equipmentSpellFailure(item);
-    if (failure) line('SFC', `+${failure}%`);
+    const failure = window.HeroSkillRules.equipmentSpellFailure(item, hero);
+    if (failure || item?.equipmentType === 'shield') line('SFC', `+${failure}%`);
     dialog.append(tooltip);
     const rect = anchor.getBoundingClientRect();
     tooltip.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 8))}px`;
