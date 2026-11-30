@@ -12,7 +12,7 @@
   const outlines = { head: 'head', boots: 'boots', gloves: 'gloves', belt: 'belt', chest: 'chest',
     rightHand: 'sword', leftHand: 'shield', other1: 'ring', other2: 'ring' };
   const modifiers = { maxHP: 'ОЗ', maxWP: 'WP', mp: 'ОП', maxMP: 'ОП', maxAP: 'ОД', consumableSlots: 'Слот расходников',
-    vit: 'VIT', str: 'STR', att: 'ATT', int: 'INT', wis: 'WIS', cha: 'CHA', luc: 'LUC', eva: 'Уклонение (%)',
+    vit: 'VIT', str: 'STR', att: 'ATT', int: 'INT', wis: 'WIS', cha: 'CHA', luc: 'LUC', eva: 'Уклонение (%)', guaranteedEvasions: 'Гарантированное уклонение',
     physical: 'Физическая защита', fire: 'Защита от огня', water: 'Защита от воды', earth: 'Защита от земли',
     air: 'Защита от воздуха', poison: 'Защита от яда', mind: 'Защита разума', dark: 'Защита от тьмы',
     light: 'Защита от света', cri: 'Крит (%)', blo: 'Блок (%)' };
