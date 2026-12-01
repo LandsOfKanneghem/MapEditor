@@ -193,7 +193,7 @@
           <img class="mob-swatch" src="assets/mobs/specter-blue.png" alt="" width="48" height="48" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="shadow" aria-label="Тень" title="Тень" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/shadow-waist.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/shadow-waist-060.png" alt="" width="48" height="48" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="lake-spirit" aria-label="Дух озера" title="Дух озера" aria-pressed="false" disabled>
           <img class="mob-swatch" src="assets/mobs/lake-spirit.png" alt="" width="48" height="48" draggable="false">
@@ -238,9 +238,12 @@
   <svg class="selection-filters" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="entity-selection-outline" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="expanded"/>
+        <!-- Keep the interior of translucent sprites unchanged when selected. -->
+        <feComponentTransfer in="SourceAlpha" result="silhouette"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>
+        <feMorphology in="silhouette" operator="dilate" radius="1" result="expanded"/>
+        <feComposite in="expanded" in2="silhouette" operator="out" result="outer-rim"/>
         <feFlood flood-color="#ffff00" result="yellow"/>
-        <feComposite in="yellow" in2="expanded" operator="in" result="outline"/>
+        <feComposite in="yellow" in2="outer-rim" operator="in" result="outline"/>
         <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
     </defs>
