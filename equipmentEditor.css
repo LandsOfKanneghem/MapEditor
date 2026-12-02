@@ -19,7 +19,7 @@
 .editor-equipment-slot {
   box-sizing: border-box; display: flex; align-items: center; justify-content: center;
   width: 60px; height: 60px; min-width: 0; padding: 1px; border: 2px solid #8e6a3d; border-radius: 0;
-  background: #321920 url('assets/homm2/leather.png') center/cover;
+  background: #321920 url('assets/homm2/ui/leather.png') center/cover;
   box-shadow: inset 1px 1px #d3b372, inset -1px -1px #4b321d; cursor: pointer;
 }
 .editor-equipment-slot img { width: 54px; height: 54px; object-fit: contain; image-rendering: pixelated; pointer-events: none; }

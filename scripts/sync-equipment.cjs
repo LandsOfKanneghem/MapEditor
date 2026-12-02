@@ -9,7 +9,7 @@ const context = { window: null };
 context.window = context;
 vm.createContext(context);
 const scripts = [...fs.readFileSync(path.join(battle, 'index.html'), 'utf8')
-  .matchAll(/src="(data\/[^\"]+\.js)"/g)].map(match => match[1]);
+  .matchAll(/src="(data\/[^\"?]+\.js)(?:\?[^\"]*)?"/g)].map(match => match[1]);
 for (const file of scripts) vm.runInContext(fs.readFileSync(path.join(battle, file), 'utf8'), context, { filename: file });
 const defaults = Object.fromEntries(Object.values(context.CREATURE_TEMPLATES)
   .filter(hero => hero.Equipment).map(hero => [hero.type, Object.fromEntries(Object.keys(context.EQUIPMENT_SLOTS)
@@ -21,14 +21,16 @@ fs.writeFileSync(path.join(editor, 'equipmentCatalog.js'),
   "  if (typeof module !== 'undefined' && module.exports) module.exports = catalog;\n" +
   "  else root.EquipmentCatalog = catalog;\n})(typeof window === 'undefined' ? globalThis : window);\n");
 for (const item of Object.values(catalog.items)) {
-  const destination = path.join(editor, item.iconPath);
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.copyFileSync(path.join(battle, item.iconPath), destination);
+  for (const file of new Set([item.iconPath, item.attack?.iconPath].filter(Boolean))) {
+    const destination = path.join(editor, file);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.copyFileSync(path.join(battle, file), destination);
+  }
 }
 for (const name of ['head', 'boots', 'gloves', 'belt', 'chest', 'sword', 'shield', 'ring']) {
   const file = `assets/equipment/empty-${name}.png`;
   fs.copyFileSync(path.join(battle, file), path.join(editor, file));
 }
-fs.mkdirSync(path.join(editor, 'assets/homm2'), { recursive: true });
-fs.copyFileSync(path.join(battle, 'assets/homm2/leather.png'), path.join(editor, 'assets/homm2/leather.png'));
+fs.mkdirSync(path.join(editor, 'assets/homm2/ui'), { recursive: true });
+fs.copyFileSync(path.join(battle, 'assets/homm2/ui/leather.png'), path.join(editor, 'assets/homm2/ui/leather.png'));
 console.log(`Exported ${Object.keys(catalog.items).length} items and ${Object.keys(defaults).length} heroes.`);

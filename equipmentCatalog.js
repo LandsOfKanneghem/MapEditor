@@ -641,8 +641,8 @@
         "isAOE": false,
         "aoeSize": 1,
         "target": "any",
-        "iconPath": "assets/homm2/spell-sword-strike.png",
-        "svg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><image href=\"assets/homm2/spell-sword-strike.png\" width=\"64\" height=\"64\"/></svg>"
+        "iconPath": "assets/homm2/spells/spell-sword-strike.png",
+        "svg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><image href=\"assets/homm2/spells/spell-sword-strike.png\" width=\"64\" height=\"64\"/></svg>"
       },
       "allowedSlots": [
         "rightHand"
@@ -1200,8 +1200,8 @@
         "isAOE": false,
         "aoeSize": 1,
         "target": "any",
-        "iconPath": "assets/homm2/spell-bow-shot.png",
-        "svg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><image href=\"assets/homm2/spell-bow-shot.png\" width=\"64\" height=\"64\"/></svg>"
+        "iconPath": "assets/homm2/spells/spell-bow-shot.png",
+        "svg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><image href=\"assets/homm2/spells/spell-bow-shot.png\" width=\"64\" height=\"64\"/></svg>"
       },
       "allowedSlots": [
         "rightHand"
@@ -1235,8 +1235,8 @@
         "aoeSize": 1,
         "target": "any",
         "projectileType": "sling-stone",
-        "iconPath": "assets/homm2/spell-sling-shot.png",
-        "svg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><image href=\"assets/homm2/spell-sling-shot.png\" width=\"64\" height=\"64\"/></svg>"
+        "iconPath": "assets/homm2/spells/spell-sling-shot.png",
+        "svg": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><image href=\"assets/homm2/spells/spell-sling-shot.png\" width=\"64\" height=\"64\"/></svg>"
       },
       "allowedSlots": [
         "rightHand"
