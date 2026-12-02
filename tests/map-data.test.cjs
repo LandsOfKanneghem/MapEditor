@@ -255,3 +255,12 @@ test('archer maps round-trip as allies and cannot assign the new hero to enemies
   document.mobs[0].team = 'enemy';
   assert.throws(() => M.readDocument(document, types, objectTypes));
 });
+
+test('Ghost Monk can be serialized and loaded with its enemy team', () => {
+  const map = M.createMap();
+  map.mobs.push({ type: 'ghost-monk', team: 'enemy', x: 4, y: 5 });
+  const saved = M.serialize(map, objectTypes);
+  const loaded = M.readDocument(saved, { ...mobTypes, 'ghost-monk': { team: 'enemy' } }, objectTypes);
+  assert.deepEqual(loaded.mobs, map.mobs);
+  assert.equal(M.serialize(loaded, objectTypes).mobs[0].type, 'ghost-monk');
+});
