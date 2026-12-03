@@ -146,5 +146,5 @@ p { margin: 14px 0 0; color: #b8b5ab; font-size: 13px; line-height: 1.5; }
 .mob-context-menu button[hidden] { display: none; }
 .mob-direction-menu button { min-width: 120px; text-align: left; }
 .mob-direction-menu button[aria-checked="true"] { background: #dce8f6; }
-.map-facing-indicator { position: absolute; z-index: 20; pointer-events: none; color: #ffe189; background: #1b2537dd; border-radius: 2px; width: 14px; height: 15px; text-align: center; font: bold 14px/15px sans-serif; }
-.map-facing-indicator[hidden] { display: none; }
+
+.map-surface.dragging #keyboard-cursor { display: none; }

@@ -324,20 +324,6 @@
   }
 
   const facingNames = { up: 'Вверх', down: 'Вниз', right: 'Вправо', left: 'Влево' };
-  const facingArrows = { up: '↑', down: '↓', right: '→', left: '←' };
-  const facingMarker = document.createElement('span');
-  facingMarker.className = 'map-facing-indicator';
-  facingMarker.hidden = true;
-  facingMarker.setAttribute('aria-hidden', 'true');
-  surface.appendChild(facingMarker);
-  function updateFacingMarker() {
-    const mob = selectedEntity;
-    facingMarker.hidden = !mob || !mobs.includes(mob);
-    if (facingMarker.hidden) return;
-    facingMarker.textContent = facingArrows[mob.facing ?? 'right'];
-    facingMarker.style.left = `${mob.x * TILE_SIZE + 33}px`;
-    facingMarker.style.top = `${mob.y * TILE_SIZE + 32}px`;
-  }
   function mobAppearance(mob) {
     return window.CreatureDirectionArt[mob.type][mob.facing ?? 'right'];
   }
@@ -378,7 +364,6 @@
       return mob.element;
     });
     mobLayer.replaceChildren(...elements);
-    updateFacingMarker();
   }
 
   function placeMob(cell) {
@@ -410,9 +395,12 @@
     closeMobMenu();
     if (selectedEntity) setEntitySelected(selectedEntity, false);
     selectedEntity = entity;
-    if (selectedEntity) setEntitySelected(selectedEntity, true);
+    if (selectedEntity) {
+      setEntitySelected(selectedEntity, true);
+      keyboardCell = { x: selectedEntity.x, y: selectedEntity.y };
+      updateKeyboardCursor();
+    }
     deleteButton.disabled = !selectedEntity || !ready || loadButton.disabled;
-    updateFacingMarker();
   }
 
   function deleteSelection() {
@@ -434,6 +422,8 @@
     lastCell = null;
     if (entityDrag) {
       const { entity, render } = entityDrag;
+      keyboardCell = { x: entity.x, y: entity.y };
+      updateKeyboardCursor();
       entity.element.classList.remove('dragging');
       entity.element.style.transform = '';
       entity.element.style.zIndex = '';
@@ -843,8 +833,6 @@
       entity.element.style.zIndex = ROWS + 1;
       objectLayer.classList.toggle('dragging', editingObjects);
       surface.classList.add('dragging');
-      keyboardCell = { x: entity.x, y: entity.y };
-      updateKeyboardCursor();
       updateEntityDrag(event);
     }
     event.preventDefault();
