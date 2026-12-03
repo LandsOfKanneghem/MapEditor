@@ -323,25 +323,53 @@
     return object;
   }
 
+  const facingNames = { up: 'Вверх', down: 'Вниз', right: 'Вправо', left: 'Влево' };
+  const facingArrows = { up: '↑', down: '↓', right: '→', left: '←' };
+  const facingMarker = document.createElement('span');
+  facingMarker.className = 'map-facing-indicator';
+  facingMarker.hidden = true;
+  facingMarker.setAttribute('aria-hidden', 'true');
+  surface.appendChild(facingMarker);
+  function updateFacingMarker() {
+    const mob = selectedEntity;
+    facingMarker.hidden = !mob || !mobs.includes(mob);
+    if (facingMarker.hidden) return;
+    facingMarker.textContent = facingArrows[mob.facing ?? 'right'];
+    facingMarker.style.left = `${mob.x * TILE_SIZE + 33}px`;
+    facingMarker.style.top = `${mob.y * TILE_SIZE + 32}px`;
+  }
+  function mobAppearance(mob) {
+    return window.CreatureDirectionArt[mob.type][mob.facing ?? 'right'];
+  }
+  function setMobFacing(mob, direction) {
+    if (!ready || loadButton.disabled || !mobs.includes(mob) || !Object.hasOwn(facingNames, direction)) return;
+    mob.facing = direction;
+    renderMobs();
+  }
+
   function renderMobs() {
     const elements = [...mobs].sort((a, b) => a.y - b.y || a.x - b.x).map(mob => {
       const template = MOB_TYPES[mob.type];
-      const { width, height } = template.displaySize;
+      const art = mobAppearance(mob);
+      const { width, height } = art.displaySize;
       if (!mob.element) {
         const image = document.createElement('img');
         image.className = 'map-mob';
-        image.src = template.src;
+        image.src = art.src;
         image.alt = template.name;
         image.title = template.name;
         image.draggable = false;
         mob.element = image;
       }
+      if (mob.element.getAttribute('src') !== art.src) mob.element.src = art.src;
+      mob.element.dataset.facing = mob.facing ?? 'right';
+      mob.element.title = `${template.name} · ${facingNames[mob.facing ?? 'right']}`;
       mob.element.style.width = `${width}px`;
       mob.element.style.height = `${height}px`;
       setEntitySelected(mob, mob === selectedEntity);
       // Use the same anchor in every cell; the mob layer clips the map edges.
-      mob.element.style.left = `${(mob.x + .5) * TILE_SIZE - width / 2}px`;
-      mob.element.style.top = `${(mob.y + 1) * TILE_SIZE - height}px`;
+      mob.element.style.left = `${(mob.x + .5) * TILE_SIZE - template.displaySize.width / 2 + art.offset.x}px`;
+      mob.element.style.top = `${(mob.y + 1) * TILE_SIZE - template.displaySize.height + art.offset.y}px`;
       mob.element.style.zIndex = mob.y + 1;
       mob.element.dataset.x = mob.x;
       mob.element.dataset.y = mob.y;
@@ -350,12 +378,13 @@
       return mob.element;
     });
     mobLayer.replaceChildren(...elements);
+    updateFacingMarker();
   }
 
   function placeMob(cell) {
     if (!canPlace(cell)) return null;
     const type = editorMode === 'allies' ? selectedAlly : selectedMob;
-    const mob = { type, team: MOB_TYPES[type].team, x: cell.x, y: cell.y };
+    const mob = { type, team: MOB_TYPES[type].team, x: cell.x, y: cell.y, facing: 'right' };
     if (window.MapEquipment.HEROES.includes(type)) mob.progression = window.HeroProgression.create();
     mobs.push(mob);
     renderMobs();
@@ -367,9 +396,10 @@
     if (window.MapObjects.isWallTorch(entity)) entity.element.style.clipPath = `inset(${selected ? 14 : 15}px)`;
     const template = MOB_TYPES[entity.type];
     if (template) {
-      const { padding, displaySize } = template;
-      const scaleX = displaySize.width / images[entity.type].naturalWidth;
-      const scaleY = displaySize.height / images[entity.type].naturalHeight;
+      const { padding, displaySize, src } = mobAppearance(entity);
+      const image = images[src] ?? images[entity.type];
+      const scaleX = displaySize.width / image.naturalWidth;
+      const scaleY = displaySize.height / image.naturalHeight;
       const inset = selected ? 2 : 0;
       // Leave room for the contour without making transparent margins clickable.
       entity.element.style.clipPath = `inset(${padding.top * scaleY - inset}px ${padding.right * scaleX - inset}px ${padding.bottom * scaleY - inset}px ${padding.left * scaleX - inset}px)`;
@@ -382,6 +412,7 @@
     selectedEntity = entity;
     if (selectedEntity) setEntitySelected(selectedEntity, true);
     deleteButton.disabled = !selectedEntity || !ready || loadButton.disabled;
+    updateFacingMarker();
   }
 
   function deleteSelection() {
@@ -870,10 +901,47 @@
   skillsOption.type = 'button';
   skillsOption.textContent = 'Навыки';
   skillsOption.setAttribute('role', 'menuitem');
-  mobMenu.append(teamOption, equipmentOption, statsOption, skillsOption);
+  const facingOption = document.createElement('button');
+  facingOption.type = 'button'; facingOption.textContent = 'Задать направление ▸';
+  facingOption.setAttribute('role', 'menuitem'); facingOption.setAttribute('aria-haspopup', 'menu');
+  facingOption.setAttribute('aria-expanded', 'false');
+  const facingMenu = document.createElement('div');
+  facingMenu.className = 'mob-context-menu mob-direction-menu'; facingMenu.hidden = true;
+  facingMenu.setAttribute('role', 'menu'); facingMenu.setAttribute('aria-label', 'Задать направление');
+  const facingButtons = Object.entries(facingNames).map(([direction, name]) => {
+    const button = document.createElement('button'); button.type = 'button'; button.textContent = name;
+    button.dataset.facing = direction; button.setAttribute('role', 'menuitemradio');
+    button.addEventListener('click', () => { setMobFacing(contextMob, direction); closeMobMenu(); canvas.focus({ preventScroll: true }); });
+    facingMenu.appendChild(button); return button;
+  });
+  document.body.appendChild(facingMenu);
+  function closeFacingMenu() { facingMenu.hidden = true; facingOption.setAttribute('aria-expanded', 'false'); }
+  function openFacingMenu(focus = false) {
+    if (!contextMob || !mobs.includes(contextMob)) return;
+    for (const button of facingButtons) button.setAttribute('aria-checked', String(button.dataset.facing === (contextMob.facing ?? 'right')));
+    facingMenu.hidden = false; facingOption.setAttribute('aria-expanded', 'true');
+    const parent = mobMenu.getBoundingClientRect(), option = facingOption.getBoundingClientRect();
+    const left = parent.right + facingMenu.offsetWidth + 2 <= innerWidth ? parent.right + 2 : parent.left - facingMenu.offsetWidth - 2;
+    facingMenu.style.left = `${Math.max(0, left)}px`;
+    facingMenu.style.top = `${Math.max(0, Math.min(option.top, innerHeight - facingMenu.offsetHeight))}px`;
+    if (focus) facingButtons.find(button => button.getAttribute('aria-checked') === 'true').focus();
+  }
+  facingOption.addEventListener('click', () => openFacingMenu(true));
+  facingOption.addEventListener('mouseenter', () => openFacingMenu());
+  facingOption.addEventListener('keydown', event => { if (event.key === 'ArrowRight') { event.preventDefault(); event.stopPropagation(); openFacingMenu(true); } });
+  facingMenu.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); event.stopPropagation(); closeFacingMenu(); facingOption.focus(); }
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault(); event.stopPropagation();
+      const index = facingButtons.indexOf(document.activeElement), delta = event.key === 'ArrowUp' ? -1 : 1;
+      facingButtons[(index + delta + facingButtons.length) % facingButtons.length].focus();
+    }
+  });
+  for (const option of [teamOption, equipmentOption, statsOption, skillsOption]) option.addEventListener('mouseenter', closeFacingMenu);
+  mobMenu.append(teamOption, equipmentOption, statsOption, skillsOption, facingOption);
   document.body.appendChild(mobMenu);
   let contextMob = null;
-  function closeMobMenu() { mobMenu.hidden = true; contextMob = null; }
+  function closeMobMenu() { mobMenu.hidden = true; closeFacingMenu(); contextMob = null; }
   equipmentOption.addEventListener('click', () => {
     if (contextMob && mobs.includes(contextMob)) window.EquipmentEditor.open(contextMob, MOB_TYPES[contextMob.type].name);
     closeMobMenu();
@@ -914,7 +982,7 @@
     mobMenu.style.top = `${Math.max(0, Math.min(event.clientY, innerHeight - mobMenu.offsetHeight))}px`;
     (hero ? equipmentOption : teamOption).focus();
   });
-  document.addEventListener('pointerdown', event => { if (!mobMenu.contains(event.target)) closeMobMenu(); });
+  document.addEventListener('pointerdown', event => { if (!mobMenu.contains(event.target) && !facingMenu.contains(event.target)) closeMobMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMobMenu(); });
   window.addEventListener('blur', closeMobMenu);
   window.addEventListener('resize', closeMobMenu);
@@ -926,9 +994,17 @@
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
     if (deleteSelection()) event.preventDefault();
   });
+  document.addEventListener('keydown', event => {
+    const direction = { ArrowUp: 'up', ArrowDown: 'down', ArrowRight: 'right', ArrowLeft: 'left' }[event.key];
+    if (!direction || !ready || loadButton.disabled || !selectedEntity || !mobs.includes(selectedEntity) || !mobMenu.hidden) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (window.EquipmentEditor.isOpen() || window.HeroStatsEditor.isOpen() || window.HeroSkillsEditor.isOpen()) return;
+    event.preventDefault(); setMobFacing(selectedEntity, direction);
+  });
   canvas.addEventListener('keydown', event => {
     if (!ready || loadButton.disabled) return;
     const movement = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (movement && selectedEntity && mobs.includes(selectedEntity)) return;
     if (movement) {
       keyboardCell.x = Math.max(0, Math.min(COLUMNS - 1, keyboardCell.x + movement[0]));
       keyboardCell.y = Math.max(0, Math.min(ROWS - 1, keyboardCell.y + movement[1]));
@@ -948,6 +1024,7 @@
       ...['monastery-floor', 'cave-earth', 'monastery-floor-edges', 'cave-earth-edges', 'wall-monastery', 'wall-dungeon']
         .map(name => [name, `assets/terrain/${name}.png`]),
       ...Object.entries(MOB_TYPES).map(([name, template]) => [name, template.src]),
+      ...[...new Set(Object.values(window.CreatureDirectionArt).flatMap(directions => Object.values(directions).map(pose => pose.src)))].map(src => [src, src]),
       ...Object.entries(OBJECT_TYPES).map(([name, template]) => [name, template.src]),
       ['wall-torch-top', 'assets/objects/wall-torch-top.png'],
       ['unlit-wall-torch-top', 'assets/objects/unlit-wall-torch-top.png']

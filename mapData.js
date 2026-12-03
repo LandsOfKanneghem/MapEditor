@@ -62,6 +62,13 @@
     return mask ? { mask, style: level.wallStyles[y][x] ?? inherited ?? 'monastery' } : null;
   }
 
+  const FACINGS = Object.freeze(['up', 'down', 'right', 'left']);
+  function readFacing(mob) {
+    if (mob.facing === undefined) return {};
+    if (!FACINGS.includes(mob.facing)) throw new Error('Неверное направление существа.');
+    return { facing: mob.facing };
+  }
+
   function readMap(data, version, mapType, mobTypes, objectTypes) {
     if (!data || !Array.isArray(data.tiles) || data.tiles.length !== HEIGHT ||
         data.tiles.some(row => !Array.isArray(row) || row.length !== WIDTH)) {
@@ -100,7 +107,7 @@
       const team = version < 4 ? mobTypes[mob.type].team : mob.team;
       if (!['ally', 'enemy'].includes(team) || (['wizard', 'monk', 'warrior', 'archer', 'halfling', 'druid'].includes(mob.type) && team !== 'ally'))
         throw new Error('Неверная сторона существа: ally или enemy.');
-      return { type: mob.type, team, x: mob.x, y: mob.y,
+      return { type: mob.type, team, x: mob.x, y: mob.y, ...readFacing(mob),
         ...Equipment.read({ ...mob, team }, catalog.items), ...Progression.read({ ...mob, team }), ...Skills.read({ ...mob, team }) };
     });
     const savedObjects = version < 3 ? [] : data.objects;
@@ -137,7 +144,7 @@
   function serialize(map, objectTypes) {
     const saved = { format: 'kanneghem-map', version: 12, width: WIDTH, height: HEIGHT, mapType: map.mapType,
       tiles: map.tiles.map(row => row.map(t => NAMES[t])),
-      mobs: map.mobs.map(mob => ({ type: mob.type, team: mob.team, x: mob.x, y: mob.y,
+      mobs: map.mobs.map(mob => ({ type: mob.type, team: mob.team, x: mob.x, y: mob.y, ...readFacing(mob),
         ...Equipment.read(mob, catalog.items), ...Progression.read(mob), ...Skills.read(mob) })),
       objects: map.objects.map(object => ({ ...ObjectRules.canonicalObject(map, object),
         blocking: ObjectRules.TYPES[object.type].blocking, interactive: ObjectRules.TYPES[object.type].interactive })) };

@@ -264,3 +264,17 @@ test('Ghost Monk can be serialized and loaded with its enemy team', () => {
   assert.deepEqual(loaded.mobs, map.mobs);
   assert.equal(M.serialize(loaded, objectTypes).mobs[0].type, 'ghost-monk');
 });
+
+test('all creature facings round-trip and legacy mobs keep their default', () => {
+  const map=M.createMap();
+  map.mobs=['up','down','right','left'].map((facing,x)=>({type:'wolf',team:'enemy',x,y:2,facing}));
+  assert.deepEqual(read(save(map)).mobs,map.mobs);
+  map.mobs=[{type:'wizard',team:'ally',x:1,y:1}];
+  assert.equal(read(save(map)).mobs[0].facing,undefined);
+  for(const facing of ['north','',null,1,{}]){
+    map.mobs=[{type:'wolf',team:'enemy',x:1,y:2,facing}];
+    assert.throws(()=>save(map),/направление/);
+    const saved=save(M.createMap());saved.mobs=map.mobs;
+    assert.throws(()=>read(saved),/направление/);
+  }
+});

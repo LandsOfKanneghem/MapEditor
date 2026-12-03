@@ -1,0 +1,1403 @@
+// Generated from Battle idle poses by scripts/sync-creature-directions.py.
+window.CreatureDirectionArt = {
+  "wizard": {
+    "right": {
+      "src": "assets/mobs/wizard.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 8.4,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/wizard-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 8.4,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/wizard.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 8.4,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/wizard.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 8.4,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "monk": {
+    "right": {
+      "src": "assets/mobs/monk.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 7.166667,
+        "right": 10.8,
+        "bottom": 4.777778,
+        "left": 10.8
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/monk-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 7.166667,
+        "right": 10.8,
+        "bottom": 4.777778,
+        "left": 10.8
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/monk.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 7.166667,
+        "right": 10.8,
+        "bottom": 4.777778,
+        "left": 10.8
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/monk.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 7.166667,
+        "right": 10.8,
+        "bottom": 4.777778,
+        "left": 10.8
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "warrior": {
+    "right": {
+      "src": "assets/mobs/warrior.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 13,
+        "bottom": 4,
+        "left": 12
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/warrior-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 12,
+        "bottom": 4,
+        "left": 13
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/warrior.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 13,
+        "bottom": 4,
+        "left": 12
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/warrior.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 13,
+        "bottom": 4,
+        "left": 12
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "archer": {
+    "right": {
+      "src": "assets/mobs/archer.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/archer-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/archer.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/archer.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "halfling": {
+    "right": {
+      "src": "assets/mobs/halfling.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/halfling-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/halfling.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/halfling.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "druid": {
+    "right": {
+      "src": "assets/mobs/druid.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/druid-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/druid.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/druid.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "specter": {
+    "right": {
+      "src": "assets/mobs/directions/specter-right.png",
+      "displaySize": {
+        "width": 120.0,
+        "height": 120.0
+      },
+      "padding": {
+        "left": 39,
+        "top": 27,
+        "right": 7,
+        "bottom": 26
+      },
+      "offset": {
+        "x": -24.0,
+        "y": -17.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/specter-left.png",
+      "displaySize": {
+        "width": 120.0,
+        "height": 120.0
+      },
+      "padding": {
+        "left": 7,
+        "top": 27,
+        "right": 39,
+        "bottom": 26
+      },
+      "offset": {
+        "x": -24.0,
+        "y": -17.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/specter-down.png",
+      "displaySize": {
+        "width": 120.0,
+        "height": 120.0
+      },
+      "padding": {
+        "left": 14,
+        "top": 27,
+        "right": 17,
+        "bottom": 26
+      },
+      "offset": {
+        "x": -24.0,
+        "y": -17.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/specter-up.png",
+      "displaySize": {
+        "width": 120.0,
+        "height": 120.0
+      },
+      "padding": {
+        "left": 17,
+        "top": 27,
+        "right": 14,
+        "bottom": 26
+      },
+      "offset": {
+        "x": -24.0,
+        "y": -17.0
+      }
+    }
+  },
+  "shadow": {
+    "right": {
+      "src": "assets/mobs/directions/shadow-right.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 96,
+        "top": 44,
+        "right": 49,
+        "bottom": 8
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/shadow-left.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 49,
+        "top": 44,
+        "right": 96,
+        "bottom": 8
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/shadow-down.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 84,
+        "top": 44,
+        "right": 61,
+        "bottom": 8
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/shadow-up.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 75,
+        "top": 44,
+        "right": 69,
+        "bottom": 8
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    }
+  },
+  "rogue": {
+    "right": {
+      "src": "assets/mobs/directions/rogue-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 97,
+        "top": 40,
+        "right": 96,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/rogue-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 96,
+        "top": 40,
+        "right": 97,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/rogue-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 97,
+        "top": 40,
+        "right": 97,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/rogue-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 97,
+        "top": 40,
+        "right": 97,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
+  "ghost-monk": {
+    "right": {
+      "src": "assets/mobs/directions/ghost-monk-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 109,
+        "top": 40,
+        "right": 108,
+        "bottom": 35
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/ghost-monk-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 108,
+        "top": 40,
+        "right": 109,
+        "bottom": 35
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/ghost-monk-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 103,
+        "top": 40,
+        "right": 103,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/ghost-monk-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 103,
+        "top": 41,
+        "right": 103,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
+  "lake-spirit": {
+    "right": {
+      "src": "assets/mobs/lake-spirit.png",
+      "displaySize": {
+        "width": 60,
+        "height": 72
+      },
+      "padding": {
+        "top": 4,
+        "right": 3,
+        "bottom": 4,
+        "left": 2
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/lake-spirit-left.png",
+      "displaySize": {
+        "width": 60,
+        "height": 72
+      },
+      "padding": {
+        "top": 4,
+        "right": 2,
+        "bottom": 4,
+        "left": 3
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/lake-spirit.png",
+      "displaySize": {
+        "width": 60,
+        "height": 72
+      },
+      "padding": {
+        "top": 4,
+        "right": 3,
+        "bottom": 4,
+        "left": 2
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/lake-spirit.png",
+      "displaySize": {
+        "width": 60,
+        "height": 72
+      },
+      "padding": {
+        "top": 4,
+        "right": 3,
+        "bottom": 4,
+        "left": 2
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "nymph": {
+    "right": {
+      "src": "assets/mobs/nymph.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 3.6,
+        "bottom": 4.777778,
+        "left": 2.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/nymph-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 2.4,
+        "bottom": 4.777778,
+        "left": 3.6
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/nymph.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 3.6,
+        "bottom": 4.777778,
+        "left": 2.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/nymph.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 3.6,
+        "bottom": 4.777778,
+        "left": 2.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "hill-giant": {
+    "right": {
+      "src": "assets/mobs/directions/hill-giant-right.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 20,
+        "top": 10,
+        "right": 22,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/hill-giant-left.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 22,
+        "top": 10,
+        "right": 20,
+        "bottom": 10
+      },
+      "offset": {
+        "x": -90.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/hill-giant-down.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 25,
+        "top": 15,
+        "right": 26,
+        "bottom": 14
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/hill-giant-up.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 27,
+        "top": 15,
+        "right": 27,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "giant-toad": {
+    "right": {
+      "src": "assets/mobs/directions/giant-toad-right.png",
+      "displaySize": {
+        "width": 240.0,
+        "height": 160.74418604651163
+      },
+      "padding": {
+        "left": 84,
+        "top": 130,
+        "right": 164,
+        "bottom": 52
+      },
+      "offset": {
+        "x": -50.0,
+        "y": -26.372093023255815
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/giant-toad-left.png",
+      "displaySize": {
+        "width": 240.0,
+        "height": 160.74418604651163
+      },
+      "padding": {
+        "left": 164,
+        "top": 130,
+        "right": 84,
+        "bottom": 52
+      },
+      "offset": {
+        "x": -100.0,
+        "y": -26.372093023255815
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/giant-toad-down.png",
+      "displaySize": {
+        "width": 240.0,
+        "height": 160.74418604651163
+      },
+      "padding": {
+        "left": 76,
+        "top": 126,
+        "right": 164,
+        "bottom": 52
+      },
+      "offset": {
+        "x": -50.0,
+        "y": -26.372093023255815
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/giant-toad-up.png",
+      "displaySize": {
+        "width": 240.0,
+        "height": 160.74418604651163
+      },
+      "padding": {
+        "left": 80,
+        "top": 132,
+        "right": 168,
+        "bottom": 52
+      },
+      "offset": {
+        "x": -50.0,
+        "y": -26.372093023255815
+      }
+    }
+  },
+  "wolf": {
+    "right": {
+      "src": "assets/mobs/directions/wolf-right.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 43,
+        "right": 4,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/wolf-left.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 43,
+        "right": 4,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/wolf-down.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 44,
+        "top": 62,
+        "right": 46,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/wolf-up.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 23,
+        "top": 31,
+        "right": 23,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "werewolf": {
+    "right": {
+      "src": "assets/mobs/werewolf.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 9.6,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/werewolf-left.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 8.4,
+        "bottom": 4.777778,
+        "left": 9.6
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/werewolf.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 9.6,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/werewolf.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 4.777778,
+        "right": 9.6,
+        "bottom": 4.777778,
+        "left": 8.4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "hound": {
+    "right": {
+      "src": "assets/mobs/hound.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 22.694444,
+        "right": 7.2,
+        "bottom": 4.777778,
+        "left": 6
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/hound-left.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 22.694444,
+        "right": 6,
+        "bottom": 4.777778,
+        "left": 7.2
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/hound.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 22.694444,
+        "right": 7.2,
+        "bottom": 4.777778,
+        "left": 6
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/hound.png",
+      "displaySize": {
+        "width": 72,
+        "height": 86
+      },
+      "padding": {
+        "top": 22.694444,
+        "right": 7.2,
+        "bottom": 4.777778,
+        "left": 6
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "black-wolf": {
+    "right": {
+      "src": "assets/mobs/directions/black-wolf-right.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 43,
+        "right": 4,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/black-wolf-left.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 43,
+        "right": 4,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/black-wolf-down.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 44,
+        "top": 62,
+        "right": 46,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/black-wolf-up.png",
+      "displaySize": {
+        "width": 90.0,
+        "height": 108.0
+      },
+      "padding": {
+        "left": 23,
+        "top": 31,
+        "right": 23,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "bear": {
+    "right": {
+      "src": "assets/mobs/bear.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 30,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/bear-left.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 30,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/bear.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 30,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/bear.png",
+      "displaySize": {
+        "width": 90,
+        "height": 108
+      },
+      "padding": {
+        "top": 30,
+        "right": 4,
+        "bottom": 4,
+        "left": 4
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "dragon-turtle": {
+    "right": {
+      "src": "assets/mobs/directions/dragon-turtle-right.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 88,
+        "right": 4,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/dragon-turtle-left.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 88,
+        "right": 4,
+        "bottom": 10
+      },
+      "offset": {
+        "x": -90.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/dragon-turtle-down.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 27,
+        "top": 77,
+        "right": 27,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/dragon-turtle-up.png",
+      "displaySize": {
+        "width": 180.0,
+        "height": 216.0
+      },
+      "padding": {
+        "left": 26,
+        "top": 77,
+        "right": 27,
+        "bottom": 10
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  }
+};
