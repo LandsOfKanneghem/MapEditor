@@ -630,6 +630,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "bandit": {
+    "right": {
+      "src": "assets/mobs/directions/bandit-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 124,
+        "top": 41,
+        "right": 113,
+        "bottom": 33
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/bandit-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 113,
+        "top": 41,
+        "right": 124,
+        "bottom": 33
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/bandit-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 91,
+        "top": 41,
+        "right": 102,
+        "bottom": 33
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/bandit-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 105,
+        "top": 41,
+        "right": 91,
+        "bottom": 33
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
   "ghost-monk": {
     "right": {
       "src": "assets/mobs/directions/ghost-monk-right.png",
