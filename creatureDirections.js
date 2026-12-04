@@ -638,9 +638,9 @@ window.CreatureDirectionArt = {
         "height": 112.0
       },
       "padding": {
-        "left": 124,
+        "left": 114,
         "top": 41,
-        "right": 113,
+        "right": 107,
         "bottom": 33
       },
       "offset": {
@@ -655,9 +655,9 @@ window.CreatureDirectionArt = {
         "height": 112.0
       },
       "padding": {
-        "left": 113,
+        "left": 107,
         "top": 41,
-        "right": 124,
+        "right": 114,
         "bottom": 33
       },
       "offset": {
@@ -672,9 +672,9 @@ window.CreatureDirectionArt = {
         "height": 112.0
       },
       "padding": {
-        "left": 91,
+        "left": 110,
         "top": 41,
-        "right": 102,
+        "right": 106,
         "bottom": 33
       },
       "offset": {
@@ -691,7 +691,7 @@ window.CreatureDirectionArt = {
       "padding": {
         "left": 105,
         "top": 41,
-        "right": 91,
+        "right": 102,
         "bottom": 33
       },
       "offset": {
