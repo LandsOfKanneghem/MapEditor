@@ -914,8 +914,8 @@ window.CreatureDirectionArt = {
     "right": {
       "src": "assets/mobs/directions/hill-giant-right.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 20,
@@ -931,8 +931,8 @@ window.CreatureDirectionArt = {
     "left": {
       "src": "assets/mobs/directions/hill-giant-left.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 22,
@@ -941,15 +941,15 @@ window.CreatureDirectionArt = {
         "bottom": 10
       },
       "offset": {
-        "x": -90.0,
+        "x": 0.0,
         "y": 0.0
       }
     },
     "down": {
       "src": "assets/mobs/directions/hill-giant-down.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 25,
@@ -965,8 +965,8 @@ window.CreatureDirectionArt = {
     "up": {
       "src": "assets/mobs/directions/hill-giant-up.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 27,
@@ -1404,8 +1404,8 @@ window.CreatureDirectionArt = {
     "right": {
       "src": "assets/mobs/directions/dragon-turtle-right.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 4,
@@ -1421,8 +1421,8 @@ window.CreatureDirectionArt = {
     "left": {
       "src": "assets/mobs/directions/dragon-turtle-left.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 4,
@@ -1431,15 +1431,15 @@ window.CreatureDirectionArt = {
         "bottom": 10
       },
       "offset": {
-        "x": -90.0,
+        "x": 0.0,
         "y": 0.0
       }
     },
     "down": {
       "src": "assets/mobs/directions/dragon-turtle-down.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 27,
@@ -1455,8 +1455,8 @@ window.CreatureDirectionArt = {
     "up": {
       "src": "assets/mobs/directions/dragon-turtle-up.png",
       "displaySize": {
-        "width": 180.0,
-        "height": 216.0
+        "width": 90.0,
+        "height": 108.0
       },
       "padding": {
         "left": 26,

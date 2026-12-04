@@ -28,8 +28,15 @@ for kind,a in templates.items():
                 atlas=Image.open(battle/config['spriteSheet']).convert('RGBA');index=pose['idle'];x=index%config['columns']*w;y=index//config['columns']*h
                 image=atlas.crop((x,y,x+w,y+h))
             if pose.get('mirror'):image=image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            dx=(logical['width']+viewport['x']-w if pose.get('mirror') else -viewport['x'])*scaleX;dy=-viewport['y']*scaleY
-            display={'width':w*scaleX,'height':h*scaleY}
+            if config.get('viewport') is not None:
+                # Padded atlases extend outside the logical body viewport.
+                dx=(logical['width']+viewport['x']-w if pose.get('mirror') else -viewport['x'])*scaleX;dy=-viewport['y']*scaleY
+                display={'width':w*scaleX,'height':h*scaleY}
+            else:
+                # Battle fits an unpadded frame into the logical SVG box.
+                # More source pixels improve resolution, not on-screen size.
+                display={'width':float(size['width']),'height':float(size['height'])}
+                dx=dy=0.0
             box=image.getbbox();padding={'left':box[0],'top':box[1],'right':image.width-box[2],'bottom':image.height-box[3]}
             src=f'assets/mobs/directions/{kind}-{direction}.png';image.save(editor/src);used.add(Path(src).name)
         else:
