@@ -731,7 +731,7 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 0);
     currentFileName = name;
-    status.textContent = 'Карта сохранена скачиванием.';
+    status.textContent = '';
   }
 
   saveButton.addEventListener('click', async () => {
@@ -762,7 +762,7 @@
       currentFileHandle = handle;
       currentFileName = handle.name;
       await mapFiles.rememberSavedFile(handle);
-      status.textContent = `Карта сохранена: ${currentFileName}.`;
+      status.textContent = '';
     } catch (error) {
       if (stream) { try { await stream.abort(); } catch {} }
       if (error.name !== 'AbortError') status.textContent = `Не удалось сохранить карту: ${error.message}`;
@@ -806,7 +806,7 @@
       activateMap(loaded);
       currentFileHandle = handle;
       currentFileName = file.name;
-      status.textContent = data.version === 5 ? 'Загружен выбранный уровень карты старого формата.' : 'Карта загружена.';
+      status.textContent = '';
     } catch (error) {
       status.textContent = error instanceof SyntaxError
         ? 'Не удалось загрузить карту: файл не содержит корректный JSON.'
@@ -1133,8 +1133,7 @@
 
   const mapFiles = window.EditorMapFiles.create({
     loadButton, isBusy: () => !ready || loadButton.disabled,
-    beforeOpen: () => { endStroke(); closeMobMenu(); },
-    notify: message => { status.textContent = message; }
+    beforeOpen: () => { endStroke(); closeMobMenu(); }
   });
 
   loadTiles().catch(error => {

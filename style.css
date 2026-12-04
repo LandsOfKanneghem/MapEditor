@@ -176,7 +176,7 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .terrain-swatch--void { background: #000; }
 .map-surface[data-level="underground"] { background: #000; }
 p { margin: 14px 0 0; color: #b8b5ab; font-size: 13px; line-height: 1.5; }
-#status { min-height: 20px; }
+#status:empty { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 870px) {
   body { padding: 16px 16px 16px var(--toolbar-reserve); }

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>Редактор карты</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261204-file-toolbar">
+  <link rel="stylesheet" href="style.css?v=20261205-quiet-status">
   <link rel="stylesheet" href="editorMapFiles.css">
   <link rel="stylesheet" href="equipmentEditor.css?v=20261202-folders">
   <link rel="stylesheet" href="heroStatsEditor.css?v=20261204-bulk-attributes">
@@ -27,7 +27,7 @@
   <script src="creatureDirections.js?v=20261204-blue-rogue" defer></script>
   <script src="terrainBrush.js" defer></script>
   <script src="editorDisplay.js" defer></script>
-  <script src="app.js?v=20261204-file-toolbar" defer></script>
+  <script src="app.js?v=20261205-quiet-status" defer></script>
 </head>
 <body>
   <main class="editor">
@@ -110,7 +110,7 @@
           <div id="keyboard-cursor" class="keyboard-cursor" aria-hidden="true"></div>
         </div>
       </div>
-      <p id="status" role="status">Загрузка тайлов…</p>
+      <p id="status" role="status"></p>
       <span id="keyboard-help" class="sr-only">С клавиатуры: стрелки выбирают клетку, пробел или Enter применяет выбранный инструмент.</span>
     </section>
     <aside class="terrain-panel" aria-labelledby="terrain-title">
