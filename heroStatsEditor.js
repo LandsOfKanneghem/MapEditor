@@ -60,6 +60,20 @@
         if (delta > 0) group.append(count);
         group.append(button);
       }
+      const all = document.createElement('button');
+      all.type = 'button';
+      all.textContent = '++';
+      all.dataset.amount = amount;
+      all.dataset.action = 'allocate-all';
+      all.setAttribute('aria-label', `Вложить все доступные повышения на ${amount} в ${stat.toUpperCase()}`);
+      all.title = `Вложить все доступные повышения на ${amount} в ${stat.toUpperCase()}`;
+      all.addEventListener('click', () => {
+        // Use the ordinary allocator so global budgets, per-stat limits and
+        // separate training-skill allocations apply exactly as for single clicks.
+        while (Rules.allocate(draft, stat, amount, 1, hero.skills ?? [])) {}
+        render();
+      });
+      group.append(all);
       row.append(group);
     }
     rows.append(row);
@@ -82,6 +96,7 @@
         const key = amount === 2 ? 'two' : 'one';
         row.querySelector(`output[data-amount="${amount}"]`).value = `${amount}×${available[key]}`;
         row.querySelector(`button[data-amount="${amount}"][data-delta="1"]`).disabled = available[key] === 0;
+        row.querySelector(`button[data-amount="${amount}"][data-action="allocate-all"]`).disabled = available[key] === 0;
         row.querySelector(`button[data-amount="${amount}"][data-delta="-1"]`).disabled = draft.allocations[stat][key]
           + Object.values(draft.bonuses ?? {}).reduce((sum, allocations) => sum + allocations[stat][key], 0) === 0;
       }

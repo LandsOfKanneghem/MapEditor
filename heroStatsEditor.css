@@ -28,5 +28,7 @@
   #hero-stats-dialog { padding: 12px; font-size: 14px; }
   #hero-stats-dialog button { padding: 5px 7px; }
   .hero-attribute-row, .hero-attribute-head { gap: 3px; grid-template-columns: .7fr .7fr 1.5fr 1.5fr; }
-  .hero-allocation-controls { gap: 2px; }
+  .hero-allocation-controls { display: grid; grid-template-columns: repeat(3, auto); gap: 2px; }
+  .hero-allocation-controls output { grid-column: 1 / -1; grid-row: 1; }
+  .hero-allocation-controls button { grid-row: 2; padding: 5px; }
 }
