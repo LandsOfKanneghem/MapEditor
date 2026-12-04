@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>Редактор карты</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261203-cursor-fix">
+  <link rel="stylesheet" href="style.css?v=20261204-terrain-brush">
   <link rel="stylesheet" href="mapLibrary.css">
   <link rel="stylesheet" href="equipmentEditor.css?v=20261202-folders">
   <link rel="stylesheet" href="heroStatsEditor.css?v=20261204-bulk-attributes">
@@ -25,7 +25,8 @@
   <script src="undergroundRenderer.js" defer></script>
   <script src="mapLibrary.js" defer></script>
   <script src="creatureDirections.js?v=20261204-blue-rogue" defer></script>
-  <script src="app.js?v=20261204-blue-rogue" defer></script>
+  <script src="terrainBrush.js" defer></script>
+  <script src="app.js?v=20261204-terrain-brush" defer></script>
 </head>
 <body>
   <main class="editor">
@@ -99,6 +100,7 @@
           <div id="object-layer" class="object-layer"></div>
           <div id="mob-layer" class="mob-layer"></div>
           <div id="mob-drop-target" class="mob-drop-target" hidden aria-hidden="true"></div>
+          <div id="terrain-brush-preview" class="terrain-brush-preview" hidden aria-hidden="true"></div>
           <div id="keyboard-cursor" class="keyboard-cursor" aria-hidden="true"></div>
         </div>
       </div>
@@ -136,6 +138,14 @@
           <span class="terrain-swatch terrain-swatch--void" aria-hidden="true"></span>
         </button>
       </div>
+      <section id="terrain-brush-palette" class="terrain-brush-palette" aria-label="Размер кисти">
+        <h3>Размер кисти</h3>
+        <div class="brush-sizes" role="group" aria-label="Выбор размера кисти">
+          <button type="button" data-brush-size="1" aria-label="Кисть 1 на 1 клетку" aria-pressed="true" title="Текущая клетка" disabled>1×</button>
+          <button type="button" data-brush-size="2" aria-label="Кисть 2 на 2 клетки" aria-pressed="false" title="От текущей клетки вправо и вниз" disabled>2×</button>
+          <button type="button" data-brush-size="3" aria-label="Кисть 3 на 3 клетки" aria-pressed="false" title="Текущая клетка и все соседние" disabled>3×</button>
+        </div>
+      </section>
       <section id="wall-palette" aria-label="Стиль стен" hidden>
         <h3>Стены</h3>
         <div class="terrain-list">

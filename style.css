@@ -81,6 +81,33 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
   z-index: 4;
 }
 #map:focus-visible ~ .keyboard-cursor { display: block; }
+.terrain-brush-preview {
+  position: absolute;
+  border: 2px solid var(--accent);
+  box-shadow: inset 0 0 0 1px #0009;
+  pointer-events: none;
+  z-index: 4;
+}
+.terrain-brush-preview[hidden],
+.map-surface.dragging .terrain-brush-preview { display: none; }
+#terrain-brush-preview:not([hidden]) ~ .keyboard-cursor { display: none; }
+.terrain-brush-palette[hidden] { display: none; }
+.terrain-brush-palette h3 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.brush-sizes { display: flex; gap: 4px; }
+.brush-sizes button {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #55554f;
+  border-radius: 4px;
+  background: #30312e;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.brush-sizes button[aria-pressed="true"] { border-color: var(--accent); background: #3d5665; }
+.brush-sizes button:hover:not(:disabled) { filter: brightness(1.15); }
+.brush-sizes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.brush-sizes button:disabled { opacity: .5; cursor: wait; }
 .terrain-list { display: grid; grid-template-columns: repeat(4, 52px); gap: 4px; }
 .terrain-list[hidden] { display: none; }
 .lighting-panel[hidden] { display: none; }

@@ -59,6 +59,9 @@
   const objectButtons = [...document.querySelectorAll('[data-object]')];
   const modeButtons = [...document.querySelectorAll('[data-mode].toolbar-button')];
   const terrainPalette = document.getElementById('terrain-palette');
+  const terrainBrushPalette = document.getElementById('terrain-brush-palette');
+  const brushSizeButtons = [...document.querySelectorAll('[data-brush-size]')];
+  const brushPreview = document.getElementById('terrain-brush-preview');
   const mobPalette = document.getElementById('mob-palette');
   const allyPalette = document.getElementById('ally-palette');
   const objectPalette = document.getElementById('object-palette');
@@ -90,6 +93,8 @@
   let selectedTerrain = TERRAIN.grass;
   let selectedWall = 'monastery';
   let terrainBrush = 'floor';
+  let terrainBrushSize = 1;
+  let terrainHoverCell = null;
   let lightingBrush = 100;
   let selectedMob = 'wolf';
   let selectedAlly = 'wizard';
@@ -191,7 +196,8 @@
   function drawLitCell(x, y) {
     const left = x * TILE_SIZE, top = y * TILE_SIZE;
     displayContext.save();
-    displayContext.filter = `brightness(${window.MapData.lightAt(mapDocument, x, y)})`;
+    const brightness = window.MapData.lightAt(mapDocument, x, y);
+    displayContext.filter = brightness === 1 ? 'none' : `brightness(${brightness})`;
     displayContext.clearRect(left, top, TILE_SIZE, TILE_SIZE);
     displayContext.drawImage(unlitCanvas, left, top, TILE_SIZE, TILE_SIZE, left, top, TILE_SIZE, TILE_SIZE);
     displayContext.restore();
@@ -432,6 +438,7 @@
       render();
     }
     dropTarget.hidden = true;
+    showTerrainBrush(null);
     surface.classList.remove('dragging');
     objectLayer.classList.remove('dragging');
     if (pointer !== null && surface.hasPointerCapture(pointer)) surface.releasePointerCapture(pointer);
@@ -464,11 +471,28 @@
   }
 
   function updatePlacementHover(event) {
-    if (!ready || editorMode === 'terrain' || editorMode === 'lighting' || !event.isPrimary || event.pointerType === 'touch') return;
+    if (!ready || loadButton.disabled || !event.isPrimary || event.pointerType === 'touch') return;
     const cell = cellFromPointer(event);
     const hovered = mobs.find(mob => mob.element === event.target) ?? objects.find(object => object.element === event.target) ??
       (cell ? mobAt(cell) ?? objectAt(cell) : null);
+    showTerrainBrush(editorMode === 'terrain' && !hovered ? cell : null);
+    if (editorMode === 'terrain' || editorMode === 'lighting') return;
     showPlacementTarget(hovered && hovered === selectedEntity ? null : hovered ? { x: hovered.x, y: hovered.y } : cell);
+  }
+
+  function brushBounds(cell) {
+    return window.TerrainBrush.bounds(cell.x, cell.y, editorMode === 'terrain' ? terrainBrushSize : 1, COLUMNS, ROWS);
+  }
+
+  function showTerrainBrush(cell) {
+    terrainHoverCell = cell;
+    brushPreview.hidden = !cell || editorMode !== 'terrain' || !ready || loadButton.disabled;
+    if (brushPreview.hidden) return;
+    const bounds = brushBounds(cell);
+    brushPreview.style.left = `${bounds.x * TILE_SIZE}px`;
+    brushPreview.style.top = `${bounds.y * TILE_SIZE}px`;
+    brushPreview.style.width = `${bounds.width * TILE_SIZE}px`;
+    brushPreview.style.height = `${bounds.height * TILE_SIZE}px`;
   }
 
   function updateEntityDrag(event) {
@@ -485,7 +509,7 @@
     return inside ? target : null;
   }
 
-  function setTerrain(x, y, terrain, dirty) {
+  function setTerrain(x, y, terrain, changes) {
     if (map[y][x] === terrain) return;
     if (terrain === TERRAIN.void && isOccupied({ x, y })) {
       status.textContent = 'Сначала уберите существо или объект с этой клетки.';
@@ -506,12 +530,14 @@
       }
     }
     map[y][x] = terrain;
+    if ((previous === TERRAIN.void) !== (terrain === TERRAIN.void)) changes.topologyChanged = true;
     for (let yy = Math.max(0, y - 1); yy <= Math.min(ROWS - 1, y + 1); yy++) {
-      for (let xx = Math.max(0, x - 1); xx <= Math.min(COLUMNS - 1, x + 1); xx++) dirty.add(yy * COLUMNS + xx);
+      for (let xx = Math.max(0, x - 1); xx <= Math.min(COLUMNS - 1, x + 1); xx++) changes.dirty.add(yy * COLUMNS + xx);
     }
   }
 
-  function paintCell(x, y, dirty) {
+  function paintCell(x, y, changes) {
+    const { dirty } = changes;
     if (editorMode === 'lighting') {
       if (mapDocument._torchCells?.has(`${x},${y}`)) return;
       if (mapDocument.lighting.cells[y][x] !== lightingBrush) {
@@ -522,7 +548,7 @@
     }
     if (terrainBrush === 'wall' && mapDocument.mapType === 'underground') {
       const level = mapDocument;
-      if (window.MapData.wallInfo(level, x, y)) {
+      if (window.MapData.wallInfo(level, x, y) && level.wallStyles[y][x] !== selectedWall) {
         level.wallStyles[y][x] = selectedWall;
         dirty.add(y * COLUMNS + x);
       }
@@ -530,7 +556,7 @@
     }
     if (map[y][x] === selectedTerrain) return;
     if (!isWater(selectedTerrain)) {
-      setTerrain(x, y, selectedTerrain, dirty);
+      setTerrain(x, y, selectedTerrain, changes);
       return;
     }
     // Convert the whole water component, including any bodies joined by this cell.
@@ -539,7 +565,7 @@
     const visited = new Set([y * COLUMNS + x]);
     for (let i = 0; i < queue.length; i++) {
       const [xx, yy] = queue[i];
-      setTerrain(xx, yy, selectedTerrain, dirty);
+      setTerrain(xx, yy, selectedTerrain, changes);
       for (const [dx, dy] of waterNeighbors) {
         const nx = xx + dx, ny = yy + dy;
         if (nx < 0 || nx >= COLUMNS || ny < 0 || ny >= ROWS || !isWater(map[ny][nx])) continue;
@@ -551,43 +577,61 @@
     }
   }
 
-  function paintLine(from, to) {
-    const dirty = new Set();
+  function newPaint() {
+    return { dirty: new Set(), topologyChanged: false };
+  }
+
+  function renderPaint({ dirty, topologyChanged }) {
+    for (const index of dirty) {
+      const x = index % COLUMNS, y = Math.floor(index / COLUMNS);
+      if (editorMode === 'lighting') drawLitCell(x, y);
+      else if (topologyChanged) drawUnlitCell(x, y);
+      else drawCell(x, y);
+    }
+    // Only floor/void transitions can change torch mounts or light visibility.
+    // Material and wall-style edits do not need an object rebuild or a full lighting pass.
+    if (topologyChanged) renderObjects();
+    if (editorMode === 'lighting') for (const entity of [...mobs, ...objects]) {
+      if (dirty.has(entity.y * COLUMNS + entity.x)) lightEntity(entity);
+    }
+  }
+
+  function paintLine(from, to, changes = null) {
+    const batch = changes ?? newPaint();
     let x = from.x, y = from.y;
     const dx = Math.abs(to.x - x), dy = -Math.abs(to.y - y);
     const sx = x < to.x ? 1 : -1, sy = y < to.y ? 1 : -1;
     let error = dx + dy;
     // Connect pointer samples so fast strokes cannot leave unpainted gaps.
     while (true) {
-      paintCell(x, y, dirty);
+      const bounds = brushBounds({ x, y });
+      for (let yy = bounds.y; yy < bounds.y + bounds.height; yy++) {
+        for (let xx = bounds.x; xx < bounds.x + bounds.width; xx++) paintCell(xx, yy, batch);
+      }
       if (x === to.x && y === to.y) break;
       const doubled = 2 * error;
       if (doubled >= dy) { error += dy; x += sx; }
       if (doubled <= dx) { error += dx; y += sy; }
     }
-    for (const index of dirty) {
-      const x = index % COLUMNS, y = Math.floor(index / COLUMNS);
-      if (editorMode === 'lighting') drawLitCell(x, y);
-      else drawCell(x, y);
-    }
-    if (editorMode !== 'lighting' && dirty.size) renderObjects();
-    if (editorMode === 'lighting') for (const entity of [...mobs, ...objects]) {
-      if (dirty.has(entity.y * COLUMNS + entity.x)) lightEntity(entity);
-    }
+    if (!changes) renderPaint(batch);
   }
 
-  function paintPointer(event) {
+  function paintPointer(event, changes = null) {
     const cell = cellFromPointer(event);
+    showTerrainBrush(cell);
     if (!cell) { lastCell = null; return; }
-    paintLine(lastCell ?? cell, cell);
+    if (!lastCell || lastCell.x !== cell.x || lastCell.y !== cell.y) paintLine(lastCell ?? cell, cell, changes);
     lastCell = cell;
     keyboardCell = cell;
     updateKeyboardCursor();
   }
 
   function updateKeyboardCursor() {
-    cursor.style.setProperty('--cursor-x', keyboardCell.x);
-    cursor.style.setProperty('--cursor-y', keyboardCell.y);
+    const bounds = brushBounds(keyboardCell);
+    cursor.style.setProperty('--cursor-x', bounds.x);
+    cursor.style.setProperty('--cursor-y', bounds.y);
+    cursor.style.width = `${bounds.width * TILE_SIZE}px`;
+    cursor.style.height = `${bounds.height * TILE_SIZE}px`;
   }
 
   function refreshPalette() {
@@ -595,6 +639,10 @@
     surface.dataset.mode = editorMode;
     surface.dataset.level = mapDocument.mapType;
     terrainPalette.hidden = editorMode !== 'terrain';
+    terrainBrushPalette.hidden = editorMode !== 'terrain';
+    for (const button of brushSizeButtons) button.setAttribute('aria-pressed', String(Number(button.dataset.brushSize) === terrainBrushSize));
+    updateKeyboardCursor();
+    showTerrainBrush(terrainHoverCell);
     wallPalette.hidden = !underground || editorMode !== 'terrain';
     mobPalette.hidden = editorMode !== 'mobs';
     allyPalette.hidden = editorMode !== 'allies';
@@ -804,6 +852,15 @@
     });
   }
 
+  for (const button of brushSizeButtons) {
+    button.addEventListener('click', () => {
+      if (!ready || loadButton.disabled) return;
+      endStroke();
+      terrainBrushSize = Number(button.dataset.brushSize);
+      refreshPalette();
+    });
+  }
+
   surface.addEventListener('pointerdown', event => {
     if (!ready || loadButton.disabled || !event.isPrimary || event.button !== 0 || activePointer !== null) return;
     const cell = cellFromPointer(event);
@@ -845,13 +902,16 @@
     if (entityDrag) { updateEntityDrag(event); return; }
     if (editorMode !== 'terrain' && editorMode !== 'lighting') { updatePlacementHover(event); return; }
     const samples = event.getCoalescedEvents?.() ?? [];
-    for (const sample of samples.length ? samples : [event]) paintPointer(sample);
+    const changes = newPaint();
+    for (const sample of samples.length ? samples : [event]) paintPointer(sample, changes);
+    renderPaint(changes);
   });
   surface.addEventListener('pointerenter', event => {
     if (activePointer === null) updatePlacementHover(event);
   });
   surface.addEventListener('pointerleave', () => {
     if (!entityDrag) dropTarget.hidden = true;
+    showTerrainBrush(null);
   });
   surface.addEventListener('lostpointercapture', event => {
     if (event.pointerId === activePointer) endStroke();
@@ -992,6 +1052,7 @@
   });
   canvas.addEventListener('keydown', event => {
     if (!ready || loadButton.disabled) return;
+    showTerrainBrush(null);
     const movement = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
     if (movement && selectedEntity && mobs.includes(selectedEntity)) return;
     if (movement) {
@@ -1032,6 +1093,7 @@
     for (const button of buttons) button.disabled = false;
     for (const button of [...modeButtons, ...mobButtons, ...allyButtons, ...objectButtons]) button.disabled = false;
     for (const button of wallButtons) button.disabled = false;
+    for (const button of brushSizeButtons) button.disabled = false;
     levelButton.disabled = false;
     for (const control of [ambientInput, brushInput, resetLightingButton, ...lightingPresets, ...brushPresets]) control.disabled = false;
     saveButton.disabled = false;
