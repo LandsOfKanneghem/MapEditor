@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>Редактор карты</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261204-terrain-brush">
+  <link rel="stylesheet" href="style.css?v=20261204-display-settings">
   <link rel="stylesheet" href="mapLibrary.css">
   <link rel="stylesheet" href="equipmentEditor.css?v=20261202-folders">
   <link rel="stylesheet" href="heroStatsEditor.css?v=20261204-bulk-attributes">
@@ -26,7 +26,8 @@
   <script src="mapLibrary.js" defer></script>
   <script src="creatureDirections.js?v=20261204-blue-rogue" defer></script>
   <script src="terrainBrush.js" defer></script>
-  <script src="app.js?v=20261204-terrain-brush" defer></script>
+  <script src="editorDisplay.js" defer></script>
+  <script src="app.js?v=20261204-display-settings" defer></script>
 </head>
 <body>
   <main class="editor">
@@ -95,7 +96,7 @@
     <section class="map-panel" aria-label="Карта">
       <div class="map-viewport">
         <div class="map-surface" data-mode="terrain" aria-busy="true">
-          <canvas id="map" width="576" height="576" tabindex="0" aria-label="Карта 12 на 12 клеток" aria-describedby="keyboard-help"></canvas>
+          <canvas id="map" tabindex="0" aria-label="Карта 12 на 12 клеток" aria-describedby="keyboard-help"></canvas>
           <div id="map-grid" class="map-grid" aria-hidden="true"></div>
           <div id="object-layer" class="object-layer"></div>
           <div id="mob-layer" class="mob-layer"></div>
@@ -150,10 +151,10 @@
         <h3>Стены</h3>
         <div class="terrain-list">
           <button type="button" class="terrain-option" data-wall="monastery" aria-label="Стена монастыря" title="Стена монастыря" aria-pressed="true" disabled>
-            <img class="object-swatch" src="assets/terrain/wall-monastery.png" alt="" width="48" height="48" draggable="false">
+            <img class="object-swatch" src="assets/terrain/wall-monastery.png" alt="" draggable="false">
           </button>
           <button type="button" class="terrain-option" data-wall="dungeon" aria-label="Стена подземелья" title="Стена подземелья" aria-pressed="false" disabled>
-            <img class="object-swatch" src="assets/terrain/wall-dungeon.png" alt="" width="48" height="48" draggable="false">
+            <img class="object-swatch" src="assets/terrain/wall-dungeon.png" alt="" draggable="false">
           </button>
         </div>
       </section>
@@ -177,81 +178,81 @@
       </section>
       <div id="mob-palette" class="terrain-list" role="group" aria-label="Выбор моба" hidden>
         <button type="button" class="terrain-option" data-mob="wolf" aria-label="Волк" title="Волк" aria-pressed="true" disabled>
-          <img class="mob-swatch" src="assets/mobs/wolf.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/wolf.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="black-wolf" aria-label="Чёрный волк" title="Чёрный волк" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/black-wolf.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/black-wolf.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="bear" aria-label="Медведь" title="Медведь" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/bear.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/bear.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="werewolf" aria-label="Оборотень" title="Оборотень" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/werewolf.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/werewolf.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="hound" aria-label="Гончая" title="Гончая" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/hound.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/hound.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="dragon-turtle" aria-label="Драконовая черепаха" title="Драконовая черепаха" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/dragon-turtle.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/dragon-turtle.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="hill-giant" aria-label="Холмовой великан" title="Холмовой великан" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/hill-giant.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/hill-giant.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="giant-toad" aria-label="Гигантская жаба" title="Гигантская жаба" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/giant-toad.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/giant-toad.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="specter" aria-label="Спектр" title="Спектр" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/specter-blue.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/specter-blue.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="shadow" aria-label="Тень" title="Тень" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/shadow-waist-070.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/shadow-waist-070.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="rogue" aria-label="Разбойник" title="Разбойник" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/rogue.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/rogue.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="bandit" aria-label="Бандит" title="Бандит" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/bandit.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/bandit.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="ghost-monk" aria-label="Дух монаха" title="Дух монаха" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/ghost-monk-opaque.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/ghost-monk-opaque.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="lake-spirit" aria-label="Дух озера" title="Дух озера" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/lake-spirit.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/lake-spirit.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="nymph" aria-label="Нимфа" title="Нимфа" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/nymph.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/nymph.png" alt="" draggable="false">
         </button>
       </div>
       <div id="ally-palette" class="terrain-list" role="group" aria-label="Выбор союзника" hidden>
         <button type="button" class="terrain-option" data-ally="wizard" aria-label="Маг" title="Маг" aria-pressed="true" disabled>
-          <img class="mob-swatch" src="assets/mobs/wizard.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/wizard.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-ally="monk" aria-label="Монах" title="Монах" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/monk.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/monk.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-ally="warrior" aria-label="Воин" title="Воин" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/warrior.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/warrior.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-ally="archer" aria-label="Лучник" title="Лучник" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/archer.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/archer.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-ally="halfling" aria-label="Полурослик" title="Полурослик" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/halfling.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/halfling.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-ally="druid" aria-label="Друид" title="Друид" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/druid.png" alt="" width="48" height="48" draggable="false">
+          <img class="mob-swatch" src="assets/mobs/druid.png" alt="" draggable="false">
         </button>
       </div>
       <div id="object-palette" class="terrain-list" role="group" aria-label="Выбор препятствия" hidden>
         <button type="button" class="terrain-option" data-object="crate" aria-label="Ящик" title="Ящик — непроходимое препятствие" aria-pressed="true" disabled>
-          <img class="object-swatch" src="assets/objects/crate.png" alt="" width="48" height="48" draggable="false">
+          <img class="object-swatch" src="assets/objects/crate.png" alt="" draggable="false">
         </button>
       </div>
       <div id="small-object-palette" class="terrain-list" role="group" aria-label="Небольшие объекты" hidden>
-        <button type="button" class="terrain-option" data-object="torch" aria-label="Горящий факел" title="Горящий факел" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/torch.png" alt="" width="48" height="48" draggable="false"></button>
-        <button type="button" class="terrain-option" data-object="unlit-torch" aria-label="Потухший факел" title="Потухший факел" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/unlit-torch.png" alt="" width="48" height="48" draggable="false"></button>
-        <button type="button" class="terrain-option" data-object="wall-torch" aria-label="Горящий настенный факел" title="Горящий настенный факел — на свободной клетке у стены" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/wall-torch.png" alt="" width="48" height="48" draggable="false"></button>
-        <button type="button" class="terrain-option" data-object="unlit-wall-torch" aria-label="Потухший настенный факел" title="Потухший настенный факел — на свободной клетке у стены" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/unlit-wall-torch.png" alt="" width="48" height="48" draggable="false"></button>
+        <button type="button" class="terrain-option" data-object="torch" aria-label="Горящий факел" title="Горящий факел" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/torch.png" alt="" draggable="false"></button>
+        <button type="button" class="terrain-option" data-object="unlit-torch" aria-label="Потухший факел" title="Потухший факел" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/unlit-torch.png" alt="" draggable="false"></button>
+        <button type="button" class="terrain-option" data-object="wall-torch" aria-label="Горящий настенный факел" title="Горящий настенный факел — на свободной клетке у стены" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/wall-torch.png" alt="" draggable="false"></button>
+        <button type="button" class="terrain-option" data-object="unlit-wall-torch" aria-label="Потухший настенный факел" title="Потухший настенный факел — на свободной клетке у стены" aria-pressed="false" disabled><img class="object-swatch" src="assets/objects/unlit-wall-torch.png" alt="" draggable="false"></button>
       </div>
     </aside>
   </main>

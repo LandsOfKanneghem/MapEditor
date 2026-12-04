@@ -3,18 +3,20 @@
   font-family: system-ui, sans-serif;
   color: #e8e5dc;
   background: #252525;
-  --cell-size: 48px;
-  --map-size: 576px;
+  /* Map dimensions come from editorDisplay.js through app.js. Palette icons
+     stay at their reference size while the map can grow independently. */
+  --palette-icon-size: var(--reference-cell-size);
+  --palette-button-size: calc(var(--palette-icon-size) + 4px);
   --accent: #dfc075;
 }
 * { box-sizing: border-box; }
 body { margin: 0; padding: 24px; }
 .editor {
   display: grid;
-  grid-template-columns: minmax(0, calc(var(--map-size) + 2px)) 220px;
+  grid-template-columns: minmax(0, calc(var(--map-width) + 2px)) 220px;
   gap: 8px 24px;
   align-items: start;
-  max-width: 822px;
+  max-width: calc(var(--map-width) + 246px);
   margin-inline: auto;
 }
 h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
@@ -47,8 +49,8 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .map-mob.selected, .map-object.selected { filter: brightness(var(--entity-lighting, 1)) url('#entity-selection-outline'); }
 .map-panel { min-width: 0; }
 .map-viewport { max-width: 100%; overflow: auto; border: 1px solid #615b48; }
-.map-surface { position: relative; width: var(--map-size); height: var(--map-size); background: #465530; touch-action: none; }
-#map { display: block; width: var(--map-size); height: var(--map-size); image-rendering: pixelated; cursor: crosshair; touch-action: none; }
+.map-surface { position: relative; width: var(--map-width); height: var(--map-height); background: #465530; touch-action: none; }
+#map { display: block; width: var(--map-width); height: var(--map-height); image-rendering: pixelated; cursor: crosshair; touch-action: none; }
 #map:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .map-grid {
   position: absolute;
@@ -108,7 +110,7 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .brush-sizes button:hover:not(:disabled) { filter: brightness(1.15); }
 .brush-sizes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .brush-sizes button:disabled { opacity: .5; cursor: wait; }
-.terrain-list { display: grid; grid-template-columns: repeat(4, 52px); gap: 4px; }
+.terrain-list { display: grid; grid-template-columns: repeat(4, var(--palette-button-size)); gap: 4px; }
 .terrain-list[hidden] { display: none; }
 .lighting-panel[hidden] { display: none; }
 .lighting-panel label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
@@ -128,8 +130,8 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .terrain-option {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: var(--palette-button-size);
+  height: var(--palette-button-size);
   padding: 1px;
   border: 1px solid #55554f;
   border-radius: 4px;
@@ -141,15 +143,15 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .terrain-option[aria-pressed="true"] { border-color: var(--accent); background: #45402e; box-shadow: inset 0 0 0 1px var(--accent); }
 .terrain-option:focus-visible, .toolbar-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .terrain-option:disabled { opacity: .5; cursor: wait; }
-.terrain-swatch { display: block; width: 48px; height: 48px; image-rendering: pixelated; background: url('assets/terrain/base.png') 0 0 / 144px 288px; }
-.mob-swatch, .object-swatch { display: block; width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
-.terrain-swatch--sand { background-position: 0 -48px; }
-.terrain-swatch--water { background-position: 0 -96px; }
-.terrain-swatch--dirt { background-position: 0 -144px; }
-.terrain-swatch--swamp { background-position: 0 -192px; }
-.terrain-swatch--shallow-water { background-position: 0 -240px; }
-.terrain-swatch--monastery-floor { background: url('assets/terrain/monastery-floor.png') 0 0 / 144px 48px; }
-.terrain-swatch--cave-earth { background: url('assets/terrain/cave-earth.png') 0 0 / 144px 48px; }
+.terrain-swatch { display: block; width: var(--palette-icon-size); height: var(--palette-icon-size); image-rendering: pixelated; background: url('assets/terrain/base.png') 0 0 / calc(var(--palette-icon-size) * 3) calc(var(--palette-icon-size) * 6); }
+.mob-swatch, .object-swatch { display: block; width: var(--palette-icon-size); height: var(--palette-icon-size); object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.terrain-swatch--sand { background-position: 0 calc(var(--palette-icon-size) * -1); }
+.terrain-swatch--water { background-position: 0 calc(var(--palette-icon-size) * -2); }
+.terrain-swatch--dirt { background-position: 0 calc(var(--palette-icon-size) * -3); }
+.terrain-swatch--swamp { background-position: 0 calc(var(--palette-icon-size) * -4); }
+.terrain-swatch--shallow-water { background-position: 0 calc(var(--palette-icon-size) * -5); }
+.terrain-swatch--monastery-floor { background: url('assets/terrain/monastery-floor.png') 0 0 / calc(var(--palette-icon-size) * 3) var(--palette-icon-size); }
+.terrain-swatch--cave-earth { background: url('assets/terrain/cave-earth.png') 0 0 / calc(var(--palette-icon-size) * 3) var(--palette-icon-size); }
 .terrain-swatch--void { background: #000; }
 .map-surface[data-level="underground"] { background: #000; }
 p { margin: 14px 0 0; color: #b8b5ab; font-size: 13px; line-height: 1.5; }

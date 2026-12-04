@@ -1,9 +1,10 @@
 (() => {
   'use strict';
 
-  const COLUMNS = 12;
-  const ROWS = 12;
-  const TILE_SIZE = 48;
+  const COLUMNS = window.MapData.WIDTH;
+  const ROWS = window.MapData.HEIGHT;
+  const display = window.EditorDisplay;
+  const TILE_SIZE = display.settings.tileSize;
   const { TERRAIN } = window.MapData;
   const MOB_TYPES = Object.freeze({
     wolf: { name: 'Волк', team: 'enemy', src: 'assets/mobs/wolf.png', displaySize: { width: 90, height: 108 }, padding: { top: 43, right: 3.6, bottom: 4.777778, left: 3.6 } },
@@ -46,6 +47,13 @@
   let mobs = mapDocument.mobs;
   let objects = mapDocument.objects;
   const canvas = document.getElementById('map');
+  canvas.width = COLUMNS * TILE_SIZE;
+  canvas.height = ROWS * TILE_SIZE;
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--cell-size', `${TILE_SIZE}px`);
+  rootStyle.setProperty('--map-width', `${canvas.width}px`);
+  rootStyle.setProperty('--map-height', `${canvas.height}px`);
+  rootStyle.setProperty('--reference-cell-size', `${display.referenceTileSize}px`);
   // Keep original terrain pixels offscreen, so lighting never compounds on repaint.
   const unlitCanvas = document.createElement('canvas');
   unlitCanvas.width = canvas.width;
@@ -90,6 +98,7 @@
   const fileInput = document.getElementById('map-file');
   const deleteButton = document.getElementById('delete-selection');
   const images = {};
+  let terrainSourceSize;
   let selectedTerrain = TERRAIN.grass;
   let selectedWall = 'monastery';
   let terrainBrush = 'floor';
@@ -130,13 +139,13 @@
   }
 
   function drawBase(material, variant, x, y) {
-    context.drawImage(images.base, variant * TILE_SIZE, material * TILE_SIZE, TILE_SIZE, TILE_SIZE,
+    context.drawImage(images.base, variant * terrainSourceSize, material * terrainSourceSize, terrainSourceSize, terrainSourceSize,
       x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
   }
 
   function drawOverlay(layer, mask, x, y) {
     const index = maskIndex.get(mask);
-    context.drawImage(images[layer], (index % 8) * TILE_SIZE, Math.floor(index / 8) * TILE_SIZE, TILE_SIZE, TILE_SIZE,
+    context.drawImage(images[layer], (index % 8) * terrainSourceSize, Math.floor(index / 8) * terrainSourceSize, terrainSourceSize, terrainSourceSize,
       x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
   }
 
@@ -183,10 +192,10 @@
     mask = normalizeMask(mask);
     if (underground && terrain === TERRAIN['cave-earth']) mask = 255;
     if (mask === 255) {
-      context.drawImage(images[name], variant * TILE_SIZE, 0, TILE_SIZE, TILE_SIZE,
+      context.drawImage(images[name], variant * terrainSourceSize, 0, terrainSourceSize, terrainSourceSize,
         x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
     } else {
-      if (underground) context.drawImage(images['cave-earth'], variant * TILE_SIZE, 0, TILE_SIZE, TILE_SIZE,
+      if (underground) context.drawImage(images['cave-earth'], variant * terrainSourceSize, 0, terrainSourceSize, terrainSourceSize,
         x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
       else drawBase(TERRAIN.grass, variant, x, y);
       drawOverlay(`${name}-edges`, mask, x, y);
@@ -278,8 +287,9 @@
     if (window.MapObjects.isWallTorch(draft)) {
       const mounts = window.MapObjects.floorMounts(mapDocument, cell.x, cell.y);
       const point = lastPointerPoint ?? { x: (cell.x + .5) * TILE_SIZE, y: (cell.y + .5) * TILE_SIZE };
-      const distance = mount => Math.hypot((mount.wallX + .5) * TILE_SIZE + mount.offsetX - point.x,
-        (mount.wallY + .5) * TILE_SIZE + mount.offsetY - point.y);
+      // Shared mount geometry uses artwork units; pointer distances use screen pixels.
+      const distance = mount => Math.hypot((mount.wallX + .5) * TILE_SIZE + display.pixels(mount.offsetX) - point.x,
+        (mount.wallY + .5) * TILE_SIZE + display.pixels(mount.offsetY) - point.y);
       mounts.sort((a, b) => distance(a) - distance(b));
       const mount = (except && mounts.find(item => item.facing === except.facing)) || mounts[0];
       if (mount) Object.assign(draft, { wallX: mount.wallX, wallY: mount.wallY, facing: mount.facing });
@@ -305,8 +315,11 @@
         object.element = image;
       }
       const mount = window.MapObjects.isWallTorch(object) ? window.MapObjects.wallMount(mapDocument, object) : null;
-      object.element.style.left = `${(mount ? object.wallX : object.x) * TILE_SIZE + (mount?.offsetX ?? 0)}px`;
-      object.element.style.top = `${(mount ? object.wallY : object.y) * TILE_SIZE + (mount?.offsetY ?? 0)}px`;
+      const geometry = display.object(object, mount);
+      object.element.style.width = `${geometry.displaySize.width}px`;
+      object.element.style.height = `${geometry.displaySize.height}px`;
+      object.element.style.left = `${geometry.left}px`;
+      object.element.style.top = `${geometry.top}px`;
       object.element.dataset.mountKind = mount?.kind ?? '';
       object.element.dataset.mountFacing = mount?.facing ?? '';
       object.element.dataset.type = object.type;
@@ -332,7 +345,7 @@
 
   const facingNames = { up: 'Вверх', down: 'Вниз', right: 'Вправо', left: 'Влево' };
   function mobAppearance(mob) {
-    return window.CreatureDirectionArt[mob.type][mob.facing ?? 'right'];
+    return display.creature(mob.type, MOB_TYPES[mob.type].displaySize, window.CreatureDirectionArt[mob.type][mob.facing ?? 'right']);
   }
   function setMobFacing(mob, direction) {
     if (!ready || loadButton.disabled || !mobs.includes(mob) || !Object.hasOwn(facingNames, direction)) return;
@@ -344,7 +357,7 @@
     const elements = [...mobs].sort((a, b) => a.y - b.y || a.x - b.x).map(mob => {
       const template = MOB_TYPES[mob.type];
       const art = mobAppearance(mob);
-      const { width, height } = art.displaySize;
+      const { width, height } = art.frameSize;
       if (!mob.element) {
         const image = document.createElement('img');
         image.className = 'map-mob';
@@ -361,8 +374,8 @@
       mob.element.style.height = `${height}px`;
       setEntitySelected(mob, mob === selectedEntity);
       // Use the same anchor in every cell; the mob layer clips the map edges.
-      mob.element.style.left = `${(mob.x + .5) * TILE_SIZE - template.displaySize.width / 2 + art.offset.x}px`;
-      mob.element.style.top = `${(mob.y + 1) * TILE_SIZE - template.displaySize.height + art.offset.y}px`;
+      mob.element.style.left = `${(mob.x + .5) * TILE_SIZE - art.displaySize.width / 2 + art.offset.x}px`;
+      mob.element.style.top = `${(mob.y + 1) * TILE_SIZE - art.displaySize.height + art.offset.y}px`;
       mob.element.style.zIndex = mob.y + 1;
       mob.element.dataset.x = mob.x;
       mob.element.dataset.y = mob.y;
@@ -385,13 +398,16 @@
 
   function setEntitySelected(entity, selected) {
     entity.element.classList.toggle('selected', selected);
-    if (window.MapObjects.isWallTorch(entity)) entity.element.style.clipPath = `inset(${selected ? 14 : 15}px)`;
+    if (window.MapObjects.isWallTorch(entity)) {
+      const scale = display.object(entity).clipScale;
+      entity.element.style.clipPath = `inset(${(selected ? 14 : 15) * scale}px)`;
+    }
     const template = MOB_TYPES[entity.type];
     if (template) {
-      const { padding, displaySize, src } = mobAppearance(entity);
+      const { padding, frameSize, src } = mobAppearance(entity);
       const image = images[src] ?? images[entity.type];
-      const scaleX = displaySize.width / image.naturalWidth;
-      const scaleY = displaySize.height / image.naturalHeight;
+      const scaleX = frameSize.width / image.naturalWidth;
+      const scaleY = frameSize.height / image.naturalHeight;
       const inset = selected ? 2 : 0;
       // Leave room for the contour without making transparent margins clickable.
       entity.element.style.clipPath = `inset(${padding.top * scaleY - inset}px ${padding.right * scaleX - inset}px ${padding.bottom * scaleY - inset}px ${padding.left * scaleX - inset}px)`;
@@ -1087,6 +1103,9 @@
     })));
     context.imageSmoothingEnabled = false;
     displayContext.imageSmoothingEnabled = false;
+    // The base atlas has three variants per material. Its source pixels stay
+    // fixed while the destination tile follows the editor's screen size.
+    terrainSourceSize = images.base.naturalWidth / 3;
     activateMap(mapDocument);
     ready = true;
     surface.setAttribute('aria-busy', 'false');
