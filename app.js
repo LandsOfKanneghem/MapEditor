@@ -98,6 +98,7 @@
   const cursor = document.getElementById('keyboard-cursor');
   const saveButton = document.getElementById('save-map');
   const loadButton = document.getElementById('load-map');
+  const chooseMapButton = document.getElementById('choose-map');
   const fileInput = document.getElementById('map-file');
   const deleteButton = document.getElementById('delete-selection');
   const images = {};
@@ -714,80 +715,87 @@
     status.textContent = '';
   });
 
-  const jsonFileTypes = [{ description: 'Карта JSON', accept: { 'application/json': ['.json'] } }];
-  function downloadMap(text) {
+  function setFileBusy(busy) {
+    saveButton.disabled = loadButton.disabled = chooseMapButton.disabled = busy;
+    deleteButton.disabled = busy || !selectedEntity;
+  }
+
+  function downloadMap(text, name) {
     const blob = new Blob([text], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = currentFileName;
+    link.download = name;
     document.body.appendChild(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 0);
+    currentFileName = name;
     status.textContent = 'Карта сохранена скачиванием.';
   }
 
   saveButton.addEventListener('click', async () => {
     if (!ready || saveButton.disabled || loadButton.disabled) return;
     endStroke();
-    saveButton.disabled = loadButton.disabled = true;
+    setFileBusy(true);
     let stream;
     try {
       const text = JSON.stringify(window.MapData.serialize(mapDocument, OBJECT_TYPES), null, 2) + '\n';
-      let handle = currentFileHandle;
-      if (handle) {
-        if (await handle.requestPermission({ mode: 'readwrite' }) !== 'granted') {
-          status.textContent = 'Не удалось сохранить карту: доступ на запись не разрешён.';
-          return;
-        }
-      } else if (typeof window.showSaveFilePicker === 'function') {
+      await mapFiles.ready;
+      let handle;
+      if (typeof window.showSaveFilePicker === 'function') {
         try {
-          handle = await window.showSaveFilePicker({ suggestedName: currentFileName, types: jsonFileTypes });
+          handle = await window.showSaveFilePicker(mapFiles.saveOptions(currentFileName, currentFileHandle));
         } catch (error) {
           if (!['SecurityError', 'NotSupportedError'].includes(error.name)) throw error;
         }
       }
-      if (!handle) { downloadMap(text); return; }
+      if (!handle) {
+        const name = await mapFiles.downloadName(currentFileName);
+        if (name) downloadMap(text, name);
+        return;
+      }
       stream = await handle.createWritable();
       await stream.write(text);
       await stream.close();
       stream = null;
       currentFileHandle = handle;
       currentFileName = handle.name;
+      await mapFiles.rememberSavedFile(handle);
       status.textContent = `Карта сохранена: ${currentFileName}.`;
     } catch (error) {
       if (stream) { try { await stream.abort(); } catch {} }
       if (error.name !== 'AbortError') status.textContent = `Не удалось сохранить карту: ${error.message}`;
     } finally {
-      saveButton.disabled = loadButton.disabled = false;
+      setFileBusy(false);
     }
   });
 
   loadButton.addEventListener('click', async () => {
     if (!ready || loadButton.disabled) return;
     endStroke();
-    if (typeof window.showOpenFilePicker !== 'function') { fileInput.click(); return; }
-    saveButton.disabled = loadButton.disabled = true;
+    await mapFiles.ready;
+    if (loadButton.disabled) return;
+    if (!mapFiles.hasSelection()) { mapFiles.open(); return; }
+    setFileBusy(true);
     try {
-      const [handle] = await window.showOpenFilePicker({ multiple: false, types: jsonFileTypes });
-      const file = await handle.getFile();
-      saveButton.disabled = loadButton.disabled = false;
-      await loadMapFile(file, handle);
+      const selected = await mapFiles.readSelected();
+      setFileBusy(false);
+      if (selected) await loadMapFile(selected.file, selected.handle);
     } catch (error) {
-      if (['SecurityError', 'NotSupportedError'].includes(error.name)) fileInput.click();
-      else if (error.name !== 'AbortError') status.textContent = `Не удалось открыть карту: ${error.message}`;
+      if (error.name !== 'AbortError') status.textContent = error.name === 'NotFoundError'
+        ? 'Выбранная карта не найдена. Откройте выбор карты и укажите другой файл.'
+        : `Не удалось открыть карту: ${error.message}`;
     } finally {
-      saveButton.disabled = loadButton.disabled = false;
+      setFileBusy(false);
     }
   });
+  chooseMapButton.addEventListener('click', () => mapFiles.open());
 
   async function loadMapFile(file, handle = null) {
     if (!ready || !file || loadButton.disabled) return;
     endStroke();
-    loadButton.disabled = true;
-    saveButton.disabled = true;
-    deleteButton.disabled = true;
+    setFileBusy(true);
     for (const control of [ambientInput, brushInput, resetLightingButton, ...lightingPresets, ...brushPresets]) control.disabled = true;
     try {
       const data = JSON.parse(await file.text());
@@ -805,9 +813,7 @@
         : `Не удалось загрузить карту: ${error.message}`;
     } finally {
       fileInput.value = '';
-      loadButton.disabled = false;
-      saveButton.disabled = false;
-      deleteButton.disabled = !selectedEntity;
+      setFileBusy(false);
       for (const control of [ambientInput, brushInput, resetLightingButton, ...lightingPresets, ...brushPresets]) control.disabled = false;
     }
   }
@@ -1121,14 +1127,15 @@
     for (const group of brushSizeGroups) for (const button of group.buttons) button.disabled = false;
     levelButton.disabled = false;
     for (const control of [ambientInput, brushInput, resetLightingButton, ...lightingPresets, ...brushPresets]) control.disabled = false;
-    saveButton.disabled = false;
-    loadButton.disabled = false;
+    setFileBusy(false);
     status.textContent = '';
-    window.MapLibrary.mount({
-      host: document.querySelector('.editor-toolbar'), storageKey: 'editor',
-      isBusy: () => !ready || loadButton.disabled, onLoad: loadMapFile
-    });
   }
+
+  const mapFiles = window.EditorMapFiles.create({
+    loadButton, isBusy: () => !ready || loadButton.disabled,
+    beforeOpen: () => { endStroke(); closeMobMenu(); },
+    notify: message => { status.textContent = message; }
+  });
 
   loadTiles().catch(error => {
     console.error(error);

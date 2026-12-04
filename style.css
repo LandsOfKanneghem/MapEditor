@@ -8,9 +8,12 @@
   --palette-icon-size: var(--reference-cell-size);
   --palette-button-size: calc(var(--palette-icon-size) + 4px);
   --accent: #dfc075;
+  --toolbar-width: 48px;
+  --toolbar-edge: 8px;
+  --toolbar-reserve: calc(var(--toolbar-width) + var(--toolbar-edge) * 3);
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 24px; }
+body { margin: 0; padding: 24px 24px 24px calc(var(--toolbar-reserve) + 8px); }
 .editor {
   display: grid;
   grid-template-columns: minmax(0, calc(var(--map-width) + 2px)) 220px;
@@ -20,12 +23,30 @@ body { margin: 0; padding: 24px; }
   margin-inline: auto;
 }
 h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
-.editor-toolbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; }
+.editor-toolbar {
+  position: fixed;
+  top: var(--toolbar-edge);
+  left: var(--toolbar-edge);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: var(--toolbar-width);
+  max-height: calc(100dvh - var(--toolbar-edge) * 2);
+  padding: 4px;
+  border: 1px solid #615b48;
+  border-radius: 4px;
+  background: #252525;
+  overflow: auto;
+  scrollbar-width: thin;
+}
 .toolbar-button {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
+  flex: 0 0 32px;
   padding: 3px;
   border: 1px solid #55554f;
   border-radius: 2px;
@@ -36,7 +57,6 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .toolbar-button svg { display: block; width: 24px; height: 24px; }
 #toggle-level .underground-icon, #toggle-level[aria-pressed="true"] .surface-icon { display: none; }
 #toggle-level[aria-pressed="true"] .underground-icon { display: block; }
-.editor-toolbar { flex-wrap: wrap; }
 #wall-palette h3 { font-size: 14px; font-weight: 600; margin: 18px 0 8px; }
 #wall-palette[hidden], .terrain-option[hidden] { display: none; }
 .toolbar-button[aria-pressed="true"] { border-color: #82bddb; background: #3d5665; }
@@ -159,11 +179,10 @@ p { margin: 14px 0 0; color: #b8b5ab; font-size: 13px; line-height: 1.5; }
 #status { min-height: 20px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 870px) {
-  body { padding: 16px; }
+  body { padding: 16px 16px 16px var(--toolbar-reserve); }
   .editor { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .editor-toolbar { grid-row: 1; }
-  .terrain-panel { grid-row: 2; }
-  .map-panel { grid-row: 3; }
+  .terrain-panel { grid-row: 1; }
+  .map-panel { grid-row: 2; }
 }
 
 .mob-context-menu { position: fixed; z-index: 1000; padding: 3px; border: 1px solid #888; background: #f0f0f0; box-shadow: 2px 2px 5px #0005; }

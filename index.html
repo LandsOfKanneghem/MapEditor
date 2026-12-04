@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <title>Редактор карты</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261204-lighting-brush">
-  <link rel="stylesheet" href="mapLibrary.css">
+  <link rel="stylesheet" href="style.css?v=20261204-file-toolbar">
+  <link rel="stylesheet" href="editorMapFiles.css">
   <link rel="stylesheet" href="equipmentEditor.css?v=20261202-folders">
   <link rel="stylesheet" href="heroStatsEditor.css?v=20261204-bulk-attributes">
   <link rel="stylesheet" href="heroSkillsEditor.css">
@@ -23,16 +23,21 @@
   <script src="heroStatsEditor.js?v=20261204-bulk-attributes" defer></script>
   <script src="heroSkillsEditor.js" defer></script>
   <script src="undergroundRenderer.js" defer></script>
-  <script src="mapLibrary.js" defer></script>
+  <script src="editorMapFiles.js" defer></script>
   <script src="creatureDirections.js?v=20261204-blue-rogue" defer></script>
   <script src="terrainBrush.js" defer></script>
   <script src="editorDisplay.js" defer></script>
-  <script src="app.js?v=20261204-lighting-brush" defer></script>
+  <script src="app.js?v=20261204-file-toolbar" defer></script>
 </head>
 <body>
   <main class="editor">
-    <div class="editor-toolbar" role="toolbar" aria-label="Панель инструментов">
+    <div class="editor-toolbar" role="toolbar" aria-label="Панель инструментов" aria-orientation="vertical">
       <button type="button" id="load-map" class="toolbar-button" aria-label="Загрузить карту" title="Загрузить карту" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3H4v18h16V9l-6-6ZM14 3v6h6M12 11v7M9 15l3 3 3-3"/>
+        </svg>
+      </button>
+      <button type="button" id="choose-map" class="toolbar-button" aria-label="Выбрать карту" title="Выбрать папку и карту" aria-haspopup="dialog" aria-controls="map-selection-dialog" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
           <path d="M3 19V5h7l2 3h9v4M3 19l3-9h16l-3 9Z"/>
         </svg>

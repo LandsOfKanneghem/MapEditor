@@ -1,0 +1,34 @@
+.editor-file-dialog {
+  width: min(620px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid #82775c;
+  border-radius: 6px;
+  background: #252525;
+  color: #e8e5dc;
+  box-shadow: 0 12px 40px #0009;
+}
+.editor-file-dialog::backdrop { background: #0008; }
+.editor-file-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.editor-file-dialog h2 { margin: 0; font-size: 16px; }
+.editor-file-dialog button, .editor-file-dialog select, .editor-file-dialog input {
+  box-sizing: border-box; min-height: 34px; min-width: 0;
+  border: 1px solid #82775c; border-radius: 3px; padding: 6px 10px;
+  background: #30312e; color: inherit; font: 14px/1.3 system-ui, sans-serif;
+}
+.editor-file-dialog button { cursor: pointer; white-space: nowrap; }
+.editor-file-dialog button:hover:not(:disabled) { background: #45402e; }
+.editor-file-dialog button:disabled, .editor-file-dialog select:disabled { opacity: .5; cursor: default; }
+.editor-file-dialog :focus-visible { outline: 2px solid #dfc075; outline-offset: 2px; }
+.editor-file-dialog .file-dialog-close { min-height: 28px; padding: 0 7px; border-color: transparent; font-size: 22px; line-height: 1; }
+.file-dialog-row { display: flex; align-items: center; gap: 8px; }
+.file-dialog-row select, .file-dialog-row input { flex: 1; width: 0; }
+.editor-file-dialog p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.editor-file-dialog p:empty { display: none; }
+.editor-file-dialog label { display: block; margin-bottom: 8px; font-size: 14px; }
+.editor-file-dialog [hidden] { display: none; }
+@media (max-width: 480px) {
+  .editor-file-dialog { width: calc(100vw - 24px); padding: 12px; }
+  .file-dialog-row { flex-wrap: wrap; }
+  #map-library-select { flex-basis: calc(100% - 150px); }
+  #remember-map-selection { margin-left: auto; }
+}
