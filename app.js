@@ -68,7 +68,10 @@
   const modeButtons = [...document.querySelectorAll('[data-mode].toolbar-button')];
   const terrainPalette = document.getElementById('terrain-palette');
   const terrainBrushPalette = document.getElementById('terrain-brush-palette');
-  const brushSizeButtons = [...document.querySelectorAll('[data-brush-size]')];
+  const brushSizeGroups = [
+    { mode: 'terrain', attribute: 'brushSize', buttons: [...document.querySelectorAll('[data-brush-size]')] },
+    { mode: 'lighting', attribute: 'lightingBrushSize', buttons: [...document.querySelectorAll('[data-lighting-brush-size]')] }
+  ];
   const brushPreview = document.getElementById('terrain-brush-preview');
   const mobPalette = document.getElementById('mob-palette');
   const allyPalette = document.getElementById('ally-palette');
@@ -102,13 +105,14 @@
   let selectedTerrain = TERRAIN.grass;
   let selectedWall = 'monastery';
   let terrainBrush = 'floor';
-  let terrainBrushSize = 1;
-  let terrainHoverCell = null;
+  const brushSizes = { terrain: 1, lighting: 1 };
+  let brushHoverCell = null;
   let lightingBrush = 100;
   let selectedMob = 'wolf';
   let selectedAlly = 'wizard';
   let selectedObject = 'crate';
   let editorMode = 'terrain';
+  const paintingMode = () => editorMode === 'terrain' || editorMode === 'lighting';
   let entityDrag = null;
   let selectedEntity = null;
   let ready = false;
@@ -454,7 +458,7 @@
       render();
     }
     dropTarget.hidden = true;
-    showTerrainBrush(null);
+    showBrushPreview(null);
     surface.classList.remove('dragging');
     objectLayer.classList.remove('dragging');
     if (pointer !== null && surface.hasPointerCapture(pointer)) surface.releasePointerCapture(pointer);
@@ -491,18 +495,18 @@
     const cell = cellFromPointer(event);
     const hovered = mobs.find(mob => mob.element === event.target) ?? objects.find(object => object.element === event.target) ??
       (cell ? mobAt(cell) ?? objectAt(cell) : null);
-    showTerrainBrush(editorMode === 'terrain' && !hovered ? cell : null);
-    if (editorMode === 'terrain' || editorMode === 'lighting') return;
+    showBrushPreview(paintingMode() && !hovered ? cell : null);
+    if (paintingMode()) return;
     showPlacementTarget(hovered && hovered === selectedEntity ? null : hovered ? { x: hovered.x, y: hovered.y } : cell);
   }
 
   function brushBounds(cell) {
-    return window.TerrainBrush.bounds(cell.x, cell.y, editorMode === 'terrain' ? terrainBrushSize : 1, COLUMNS, ROWS);
+    return window.TerrainBrush.bounds(cell.x, cell.y, brushSizes[editorMode] ?? 1, COLUMNS, ROWS);
   }
 
-  function showTerrainBrush(cell) {
-    terrainHoverCell = cell;
-    brushPreview.hidden = !cell || editorMode !== 'terrain' || !ready || loadButton.disabled;
+  function showBrushPreview(cell) {
+    brushHoverCell = cell;
+    brushPreview.hidden = !cell || !paintingMode() || !ready || loadButton.disabled;
     if (brushPreview.hidden) return;
     const bounds = brushBounds(cell);
     brushPreview.style.left = `${bounds.x * TILE_SIZE}px`;
@@ -634,7 +638,7 @@
 
   function paintPointer(event, changes = null) {
     const cell = cellFromPointer(event);
-    showTerrainBrush(cell);
+    showBrushPreview(cell);
     if (!cell) { lastCell = null; return; }
     if (!lastCell || lastCell.x !== cell.x || lastCell.y !== cell.y) paintLine(lastCell ?? cell, cell, changes);
     lastCell = cell;
@@ -656,9 +660,11 @@
     surface.dataset.level = mapDocument.mapType;
     terrainPalette.hidden = editorMode !== 'terrain';
     terrainBrushPalette.hidden = editorMode !== 'terrain';
-    for (const button of brushSizeButtons) button.setAttribute('aria-pressed', String(Number(button.dataset.brushSize) === terrainBrushSize));
+    for (const group of brushSizeGroups) for (const button of group.buttons) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset[group.attribute]) === brushSizes[group.mode]));
+    }
     updateKeyboardCursor();
-    showTerrainBrush(terrainHoverCell);
+    showBrushPreview(brushHoverCell);
     wallPalette.hidden = !underground || editorMode !== 'terrain';
     mobPalette.hidden = editorMode !== 'mobs';
     allyPalette.hidden = editorMode !== 'allies';
@@ -868,11 +874,11 @@
     });
   }
 
-  for (const button of brushSizeButtons) {
+  for (const group of brushSizeGroups) for (const button of group.buttons) {
     button.addEventListener('click', () => {
       if (!ready || loadButton.disabled) return;
       endStroke();
-      terrainBrushSize = Number(button.dataset.brushSize);
+      brushSizes[group.mode] = Number(button.dataset[group.attribute]);
       refreshPalette();
     });
   }
@@ -890,7 +896,7 @@
       && objectAt(cell) && !OBJECT_TYPES[objectAt(cell).type].blocking;
     const clicked = placingTorchOnMob || placingMobOnTorch ? null
       : mobs.find(item => item.element === event.target) ?? objects.find(item => item.element === event.target) ?? mobAt(cell) ?? objectAt(cell);
-    if ((editorMode === 'terrain' || editorMode === 'lighting') && !clicked) {
+    if (paintingMode() && !clicked) {
       paintPointer(event);
     } else {
       const entity = clicked ?? (objectMode() ? placeObject(cell) : placeMob(cell));
@@ -916,7 +922,7 @@
     if (event.pointerId !== activePointer) return;
     if (!(event.buttons & 1)) { endStroke(); return; }
     if (entityDrag) { updateEntityDrag(event); return; }
-    if (editorMode !== 'terrain' && editorMode !== 'lighting') { updatePlacementHover(event); return; }
+    if (!paintingMode()) { updatePlacementHover(event); return; }
     const samples = event.getCoalescedEvents?.() ?? [];
     const changes = newPaint();
     for (const sample of samples.length ? samples : [event]) paintPointer(sample, changes);
@@ -927,7 +933,7 @@
   });
   surface.addEventListener('pointerleave', () => {
     if (!entityDrag) dropTarget.hidden = true;
-    showTerrainBrush(null);
+    showBrushPreview(null);
   });
   surface.addEventListener('lostpointercapture', event => {
     if (event.pointerId === activePointer) endStroke();
@@ -1068,7 +1074,7 @@
   });
   canvas.addEventListener('keydown', event => {
     if (!ready || loadButton.disabled) return;
-    showTerrainBrush(null);
+    showBrushPreview(null);
     const movement = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
     if (movement && selectedEntity && mobs.includes(selectedEntity)) return;
     if (movement) {
@@ -1076,7 +1082,7 @@
       keyboardCell.y = Math.max(0, Math.min(ROWS - 1, keyboardCell.y + movement[1]));
       updateKeyboardCursor();
     } else if (event.key === ' ' || event.key === 'Enter') {
-      if (editorMode === 'terrain' || editorMode === 'lighting') paintLine(keyboardCell, keyboardCell);
+      if (paintingMode()) paintLine(keyboardCell, keyboardCell);
       else if (editorMode === 'mobs' || editorMode === 'allies') placeMob(keyboardCell);
       else placeObject(keyboardCell);
     }
@@ -1112,7 +1118,7 @@
     for (const button of buttons) button.disabled = false;
     for (const button of [...modeButtons, ...mobButtons, ...allyButtons, ...objectButtons]) button.disabled = false;
     for (const button of wallButtons) button.disabled = false;
-    for (const button of brushSizeButtons) button.disabled = false;
+    for (const group of brushSizeGroups) for (const button of group.buttons) button.disabled = false;
     levelButton.disabled = false;
     for (const control of [ambientInput, brushInput, resetLightingButton, ...lightingPresets, ...brushPresets]) control.disabled = false;
     saveButton.disabled = false;

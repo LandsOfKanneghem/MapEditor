@@ -94,7 +94,8 @@ h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
 .map-surface.dragging .terrain-brush-preview { display: none; }
 #terrain-brush-preview:not([hidden]) ~ .keyboard-cursor { display: none; }
 .terrain-brush-palette[hidden] { display: none; }
-.terrain-brush-palette h3 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.terrain-brush-palette h3, .lighting-brush-palette h3 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.lighting-brush-palette { margin-bottom: 16px; }
 .brush-sizes { display: flex; gap: 4px; }
 .brush-sizes button {
   flex: 1;
