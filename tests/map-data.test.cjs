@@ -6,6 +6,17 @@ const objectTypes = { crate: { blocking: true, interactive: false } };
 const save = map => M.serialize(map, objectTypes);
 const read = data => M.readDocument(data, mobTypes, objectTypes);
 
+for (const mapType of ['surface', 'underground']) test(`wooden floor round-trips with movement cost one on ${mapType}`, () => {
+  const map = M.createMap(mapType);
+  map.tiles[4][5] = M.TERRAIN['wooden-floor'];
+  const document = M.serialize(map, objectTypes);
+  assert.equal(document.tiles[4][5], 'wooden-floor');
+  const restored = read(document);
+  assert.equal(restored.tiles[4][5], M.TERRAIN['wooden-floor']);
+  assert.equal(M.COSTS['wooden-floor'], 1);
+  assert.equal(M.TERRAIN.void, 8, 'adding a terrain must not change existing IDs');
+});
+
 test('one map starts with grass or void and shares the same terrain definitions', () => {
   const surface = M.createMap();
   const underground = M.createMap('underground');
@@ -18,7 +29,8 @@ test('one map starts with grass or void and shares the same terrain definitions'
   assert.equal(M.COSTS.dirt, 1);
   assert.equal(M.COSTS.void, null);
   for (const map of [surface, underground]) {
-    map.tiles[0] = Object.values(M.TERRAIN).filter(t => t !== M.TERRAIN.void).concat(Array(4).fill(M.TERRAIN.grass));
+    const terrains = Object.values(M.TERRAIN).filter(t => t !== M.TERRAIN.void);
+    map.tiles[0] = terrains.concat(Array(M.WIDTH - terrains.length).fill(M.TERRAIN.grass));
     assert.deepEqual(read(save(map)), map);
   }
   assert.throws(() => M.createMap('unknown'));

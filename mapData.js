@@ -8,10 +8,10 @@
   const Skills = typeof module !== 'undefined' && module.exports ? require('./heroSkills.js') : root.HeroSkills;
   const WIDTH = 12, HEIGHT = 12;
   const TERRAIN = Object.freeze({ grass: 0, sand: 1, 'deep-water': 2, dirt: 3,
-    swamp: 4, 'shallow-water': 5, 'monastery-floor': 6, 'cave-earth': 7, void: 8 });
+    swamp: 4, 'shallow-water': 5, 'monastery-floor': 6, 'cave-earth': 7, void: 8, 'wooden-floor': 9 });
   const NAMES = Object.fromEntries(Object.entries(TERRAIN).map(([name, id]) => [id, name]));
   const COSTS = Object.freeze({ grass: 1, sand: 2, 'deep-water': null, dirt: 1,
-    swamp: 2, 'shallow-water': null, 'monastery-floor': 1, 'cave-earth': 1, void: null });
+    swamp: 2, 'shallow-water': null, 'monastery-floor': 1, 'cave-earth': 1, void: null, 'wooden-floor': 1 });
   const WALL_TYPES = Object.freeze(['monastery', 'dungeon']);
   const MAP_TYPES = Object.freeze(['surface', 'underground']);
   // Cardinals first provide a stable style choice when two rooms meet diagonally.

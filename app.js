@@ -166,6 +166,11 @@
         x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
       return;
     }
+    if (terrain === TERRAIN['wooden-floor']) {
+      context.drawImage(images['wooden-floor'], variant*terrainSourceSize, 0, terrainSourceSize, terrainSourceSize,
+        x*TILE_SIZE, y*TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      return;
+    }
     if (terrain === TERRAIN['monastery-floor'] || terrain === TERRAIN['cave-earth']) {
       drawFloor(x, y, terrain, variant);
       return;
@@ -1100,7 +1105,7 @@
   async function loadTiles() {
     const assets = [
       ...['base', 'sand', 'water', 'dirt', 'swamp', 'shallow-water'].map(name => [name, `assets/terrain/${name}.png`]),
-      ...['monastery-floor', 'cave-earth', 'monastery-floor-edges', 'cave-earth-edges', 'wall-monastery', 'wall-dungeon']
+      ...['monastery-floor', 'cave-earth', 'wooden-floor', 'monastery-floor-edges', 'cave-earth-edges', 'wall-monastery', 'wall-dungeon']
         .map(name => [name, `assets/terrain/${name}.png`]),
       ...Object.entries(MOB_TYPES).map(([name, template]) => [name, template.src]),
       ...[...new Set(Object.values(window.CreatureDirectionArt).flatMap(directions => Object.values(directions).map(pose => pose.src)))].map(src => [src, src]),
