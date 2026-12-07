@@ -101,7 +101,8 @@
     if (!Array.isArray(savedMobs) || savedMobs.length > WIDTH * HEIGHT) throw new Error('Неверный список мобов карты.');
     const mobs = savedMobs.map(savedMob => {
       const mob = savedMob?.type === 'alligator-snapping-turtle'
-        ? { ...savedMob, type: 'dragon-turtle' } : savedMob;
+        ? { ...savedMob, type: 'dragon-turtle' } : savedMob?.type === 'specter'
+          ? { ...savedMob, type: 'shadow' } : savedMob;
       if (!mob || typeof mob.type !== 'string' || !Object.hasOwn(mobTypes, mob.type)) throw new Error('В карте указан неизвестный моб.');
       claim(mob);
       const team = version < 4 ? mobTypes[mob.type].team : mob.team;

@@ -20,7 +20,6 @@
       'dragon-turtle': 1,
       'hill-giant': 1,
       'giant-toad': 1,
-      specter: 1,
       shadow: 1,
       rogue: 1,
       bandit: 1,

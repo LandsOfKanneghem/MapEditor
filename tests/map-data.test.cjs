@@ -278,3 +278,12 @@ test('all creature facings round-trip and legacy mobs keep their default', () =>
     assert.throws(()=>read(saved),/направление/);
   }
 });
+
+test('retired Specter maps migrate to Shadow and save only the supported type', () => {
+  const map = M.createMap();
+  map.mobs.push({ type: 'shadow', team: 'enemy', x: 3, y: 4, facing: 'up' });
+  const saved = save(map); saved.mobs[0].type = 'specter';
+  const loaded = M.readDocument(saved, { ...mobTypes, shadow: { team: 'enemy' } }, objectTypes);
+  assert.equal(loaded.mobs[0].type, 'shadow'); assert.equal(loaded.mobs[0].facing, 'up');
+  assert.equal(save(loaded).mobs[0].type, 'shadow');
+});

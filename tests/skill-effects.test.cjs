@@ -16,7 +16,7 @@ test('spell school ranks gate only levelled hero actions; higher ranks cover low
       hero.skills=[`${branch}-${rank}`];
       for(let level=1;level<=4;level++) assert.equal(R.canUseSpell(hero,{...spell,level}),rank>=level);
     }
-    assert(R.canUseSpell({type:'specter',skills:[]},spell));
+    assert(R.canUseSpell({type:'shadow',skills:[]},spell));
     assert(R.canUseSpell({type:'warrior',skills:[]},{...spell,level:undefined,abilityType:'weapon-strike'}));
   }
   assert.equal(R.spellName({name:'Огненный выстрел',level:1}),'Огненный выстрел [I ур.]');

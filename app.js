@@ -17,7 +17,6 @@
     'dragon-turtle': { name: 'Драконовая черепаха', team: 'enemy', src: 'assets/mobs/dragon-turtle.png', displaySize: { width: 90, height: 108 }, padding: { top: 44, right: 2, bottom: 5, left: 2 } },
     'hill-giant': { name: 'Холмовой великан', team: 'enemy', src: 'assets/mobs/hill-giant.png', displaySize: { width: 90, height: 108 }, padding: { top: 4.777778, right: 10.8, bottom: 4.777778, left: 9.6 } },
     'giant-toad': { name: 'Гигантская жаба', team: 'enemy', src: 'assets/mobs/giant-toad.png', displaySize: { width: 90, height: 108 }, padding: { top: 44.194444, right: 2.4, bottom: 4.777778, left: 2.4 } },
-    specter: { name: 'Спектр', team: 'enemy', src: 'assets/mobs/specter-blue.png', displaySize: { width: 72, height: 86 }, padding: { top: 2, right: 2, bottom: 2, left: 2 } },
     shadow: { name: 'Тень', team: 'enemy', src: 'assets/mobs/shadow-waist-070.png', displaySize: { width: 100, height: 86 }, padding: { top: 60, right: 0, bottom: 4, left: 44 } },
     rogue: { name: 'Разбойник', team: 'enemy', src: 'assets/mobs/rogue.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     bandit: { name: 'Бандит', team: 'enemy', src: 'assets/mobs/bandit.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
