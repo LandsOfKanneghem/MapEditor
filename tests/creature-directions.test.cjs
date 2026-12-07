@@ -47,7 +47,7 @@ test('ordinary wolf frames and high-resolution front overrides retain their orig
 });
 
 test('padded human atlases preserve their overflow and logical body anchor', () => {
-  for (const type of ['rogue', 'bandit', 'ghost-monk']) for (const pose of Object.values(art[type])) {
+  for (const type of ['rogue', 'bandit', 'ghost-monk', 'skeleton']) for (const pose of Object.values(art[type])) {
     assert.equal(pose.displaySize.width, 144);
     assert.equal(pose.displaySize.height, 112);
     assert.equal(pose.offset.x, -36);

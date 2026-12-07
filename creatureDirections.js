@@ -630,6 +630,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "skeleton": {
+    "right": {
+      "src": "assets/mobs/directions/skeleton-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 101,
+        "top": 35,
+        "right": 78,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/skeleton-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 78,
+        "top": 35,
+        "right": 101,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/skeleton-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 95,
+        "top": 33,
+        "right": 95,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/skeleton-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 82,
+        "top": 33,
+        "right": 104,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
   "ghost-monk": {
     "right": {
       "src": "assets/mobs/directions/ghost-monk-right.png",
