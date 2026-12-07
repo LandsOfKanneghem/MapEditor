@@ -12,6 +12,7 @@ context.window = context;
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../creatureDirections.js'), 'utf8'), context);
 const baseSizes = {
   bat: [72, 86],
+  'bat-flock': [72, 86],
   wolf: [90, 108], 'black-wolf': [90, 108], bear: [90, 108], werewolf: [90, 108], hound: [72, 86],
   'dragon-turtle': [90, 108], 'hill-giant': [90, 108], 'giant-toad': [90, 108],
   specter: [72, 86], shadow: [100, 86], rogue: [72, 86], bandit: [72, 86], 'ghost-monk': [72, 86],

@@ -1052,49 +1052,15 @@ window.CreatureDirectionArt = {
   },
   "bat": {
     "right": {
-      "src": "assets/mobs/directions/bat-right-static.png",
+      "src": "assets/mobs/directions/bat-vampire-right-static.png",
       "displaySize": {
         "width": 72.0,
         "height": 86.0
       },
       "padding": {
-        "left": 13,
-        "top": 28,
+        "left": 11,
+        "top": 27,
         "right": 13,
-        "bottom": 41
-      },
-      "offset": {
-        "x": 0.0,
-        "y": 0.0
-      }
-    },
-    "left": {
-      "src": "assets/mobs/directions/bat-left-static.png",
-      "displaySize": {
-        "width": 72.0,
-        "height": 86.0
-      },
-      "padding": {
-        "left": 13,
-        "top": 28,
-        "right": 13,
-        "bottom": 41
-      },
-      "offset": {
-        "x": 0.0,
-        "y": 0.0
-      }
-    },
-    "down": {
-      "src": "assets/mobs/directions/bat-down-static.png",
-      "displaySize": {
-        "width": 72.0,
-        "height": 86.0
-      },
-      "padding": {
-        "left": 8,
-        "top": 34,
-        "right": 8,
         "bottom": 42
       },
       "offset": {
@@ -1102,17 +1068,121 @@ window.CreatureDirectionArt = {
         "y": 0.0
       }
     },
-    "up": {
-      "src": "assets/mobs/directions/bat-up-static.png",
+    "left": {
+      "src": "assets/mobs/directions/bat-vampire-left-static.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 13,
+        "top": 27,
+        "right": 11,
+        "bottom": 42
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/bat-vampire-down-static.png",
       "displaySize": {
         "width": 72.0,
         "height": 86.0
       },
       "padding": {
         "left": 8,
-        "top": 34,
+        "top": 33,
+        "right": 8,
+        "bottom": 40
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/bat-vampire-up-static.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 8,
+        "top": 33,
         "right": 8,
         "bottom": 38
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "bat-flock": {
+    "right": {
+      "src": "assets/mobs/directions/bat-flock-right-static.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 32,
+        "top": 65,
+        "right": 32,
+        "bottom": 37
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/bat-flock-left-static.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 32,
+        "top": 65,
+        "right": 32,
+        "bottom": 37
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/bat-flock-down-static.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 31,
+        "top": 66,
+        "right": 32,
+        "bottom": 40
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/bat-flock-up-static.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 31,
+        "top": 66,
+        "right": 32,
+        "bottom": 39
       },
       "offset": {
         "x": 0.0,

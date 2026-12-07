@@ -9,6 +9,20 @@ context.window = context;
 vm.runInNewContext(fs.readFileSync(path.join(root, 'creatureDirections.js'), 'utf8'), context);
 const art = context.CreatureDirectionArt;
 
+test('both bat creatures use static images in every editor facing', () => {
+  for (const type of ['bat', 'bat-flock']) for (const [direction, pose] of Object.entries(art[type])) {
+    const png = fs.readFileSync(path.join(root, pose.src));
+    assert.equal(png.readUInt32BE(16), 144, `${type} ${direction}`);
+    assert.equal(png.readUInt32BE(20), 172);
+    for (let offset = 8; offset < png.length;) {
+      assert.notEqual(png.toString('ascii', offset + 4, offset + 8), 'acTL', 'no APNG idle in the editor');
+      offset += png.readUInt32BE(offset) + 12;
+    }
+    assert.equal(pose.displaySize.width, 72);
+    assert.equal(pose.displaySize.height, 86);
+  }
+});
+
 for (const type of ['dragon-turtle', 'hill-giant']) {
   test(`${type}: double-resolution frames keep the 90x108 battlefield size in every facing`, () => {
     for (const [direction, pose] of Object.entries(art[type])) {

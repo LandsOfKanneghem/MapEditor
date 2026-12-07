@@ -24,10 +24,10 @@
   <script src="heroSkillsEditor.js" defer></script>
   <script src="undergroundRenderer.js" defer></script>
   <script src="editorMapFiles.js" defer></script>
-  <script src="creatureDirections.js?v=20261207-bat-static" defer></script>
+  <script src="creatureDirections.js?v=20261207-vampire-flock" defer></script>
   <script src="terrainBrush.js" defer></script>
-  <script src="editorDisplay.js?v=20261207-bat" defer></script>
-  <script src="app.js?v=20261207-bat" defer></script>
+  <script src="editorDisplay.js?v=20261207-vampire-flock" defer></script>
+  <script src="app.js?v=20261207-vampire-flock" defer></script>
 </head>
 <body>
   <main class="editor">
@@ -190,8 +190,11 @@
         <button type="button" id="reset-lighting" disabled>Сбросить освещение</button>
       </section>
       <div id="mob-palette" class="terrain-list" role="group" aria-label="Выбор моба" hidden>
-        <button type="button" class="terrain-option" data-mob="bat" aria-label="Летучая мышь" title="Летучая мышь" aria-pressed="false" disabled>
-          <img class="mob-swatch" src="assets/mobs/bat.png" alt="" draggable="false">
+        <button type="button" class="terrain-option" data-mob="bat" aria-label="Летучая мышь - вампир" title="Летучая мышь - вампир" aria-pressed="false" disabled>
+          <img class="mob-swatch" src="assets/mobs/bat-vampire.png" alt="" draggable="false">
+        </button>
+        <button type="button" class="terrain-option" data-mob="bat-flock" aria-label="Летучие мыши" title="Летучие мыши" aria-pressed="false" disabled>
+          <img class="mob-swatch" src="assets/mobs/bat-flock.png" alt="" draggable="false">
         </button>
         <button type="button" class="terrain-option" data-mob="wolf" aria-label="Волк" title="Волк" aria-pressed="true" disabled>
           <img class="mob-swatch" src="assets/mobs/wolf.png" alt="" draggable="false">

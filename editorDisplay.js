@@ -11,6 +11,7 @@
     creatureScale: 1, // All creatures, in addition to scaling with the tile.
     creatureScales: {
       bat: 1,
+      'bat-flock': 1,
       wolf: 1,
       'black-wolf': 1,
       bear: 1,

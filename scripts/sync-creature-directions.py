@@ -5,8 +5,8 @@ Requires Node and Pillow. Existing side-only models keep their side art for up/d
 from pathlib import Path
 from PIL import Image
 import json,subprocess,sys,math
-# Editor-only policy: keep Bat still without changing its Battle animation.
-STATIC_IDLE_TYPES = {'bat'}
+# Editor-only policy: both bat types stay still without changing Battle animation.
+STATIC_IDLE_TYPES = {'bat', 'bat-flock'}
 editor=Path(__file__).resolve().parents[1]
 battle=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else editor.parent/'Battle'
 code=r'''const fs=require('fs'),vm=require('vm'),path=require('path');
@@ -51,7 +51,8 @@ for kind,a in templates.items():
             box=(min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes))
             padding={'left':box[0],'top':box[1],'right':image.width-box[2],'bottom':image.height-box[3]}
             suffix='-static' if kind in STATIC_IDLE_TYPES else ''
-            src=f'assets/mobs/directions/{kind}-{direction}{suffix}.png'
+            art_kind='bat-vampire' if kind=='bat' else kind
+            src=f'assets/mobs/directions/{art_kind}-{direction}{suffix}.png'
             if sequence:
                 image.save(editor/src,save_all=True,append_images=sequence[1:],loop=0,disposal=2,blend=0,
                     duration=round(config.get('idleDuration',config['stepDuration'])/len(sequence)))
