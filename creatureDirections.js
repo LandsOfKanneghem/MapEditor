@@ -1052,16 +1052,16 @@ window.CreatureDirectionArt = {
   },
   "bat": {
     "right": {
-      "src": "assets/mobs/directions/bat-right.png",
+      "src": "assets/mobs/directions/bat-right-static.png",
       "displaySize": {
         "width": 72.0,
         "height": 86.0
       },
       "padding": {
-        "left": 7,
+        "left": 13,
         "top": 28,
-        "right": 5,
-        "bottom": 16
+        "right": 13,
+        "bottom": 41
       },
       "offset": {
         "x": 0.0,
@@ -1069,16 +1069,16 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/bat-left.png",
+      "src": "assets/mobs/directions/bat-left-static.png",
       "displaySize": {
         "width": 72.0,
         "height": 86.0
       },
       "padding": {
-        "left": 5,
+        "left": 13,
         "top": 28,
-        "right": 7,
-        "bottom": 16
+        "right": 13,
+        "bottom": 41
       },
       "offset": {
         "x": 0.0,
@@ -1086,16 +1086,16 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/bat-down.png",
+      "src": "assets/mobs/directions/bat-down-static.png",
       "displaySize": {
         "width": 72.0,
         "height": 86.0
       },
       "padding": {
-        "left": 3,
+        "left": 8,
         "top": 34,
-        "right": 5,
-        "bottom": 28
+        "right": 8,
+        "bottom": 42
       },
       "offset": {
         "x": 0.0,
@@ -1103,16 +1103,16 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/bat-up.png",
+      "src": "assets/mobs/directions/bat-up-static.png",
       "displaySize": {
         "width": 72.0,
         "height": 86.0
       },
       "padding": {
-        "left": 4,
+        "left": 8,
         "top": 34,
-        "right": 4,
-        "bottom": 20
+        "right": 8,
+        "bottom": 38
       },
       "offset": {
         "x": 0.0,
