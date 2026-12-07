@@ -18,6 +18,16 @@ test('catalog has one definition per ID with existing transparent item and outli
   }
 });
 
+test('Torch consumables equip and round-trip through maps with their catalog duration', () => {
+  const mob = hero(); Model.initialize(mob);
+  assert(Model.equip(mob, 'torch', 0));
+  assert.equal(Catalog.items.torch.consumable.torchDuration, 4);
+  const map = Maps.createMap(); map.mobs.push(mob);
+  const saved = Maps.serialize(map), loaded = Maps.readDocument(saved, { warrior: { team: 'ally' } });
+  assert.equal(loaded.mobs[0].consumables[0], 'torch');
+  assert.equal(Catalog.items[loaded.mobs[0].consumables[0]].consumable.apCost, 2);
+});
+
 test('infinite catalog outfits multiple heroes independently and removal does not consume items', () => {
   const before = JSON.stringify(Catalog);
   const a = hero(), b = hero();

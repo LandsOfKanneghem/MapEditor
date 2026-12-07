@@ -1644,6 +1644,19 @@
         "dark": 4
       }
     },
+    "torch": {
+      "id": "torch",
+      "name": "Факел",
+      "itemType": "Расходник",
+      "allowedSlots": [
+        "consumables"
+      ],
+      "iconPath": "assets/homm2/spells/spell-torch.png",
+      "consumable": {
+        "apCost": 2,
+        "torchDuration": 4
+      }
+    },
     "healing-potion": {
       "id": "healing-potion",
       "name": "Зелье лечения",

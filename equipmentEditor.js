@@ -8,7 +8,7 @@
   const allowed = { head: 'шлем, шляпа', boots: 'ботинки, сапоги', gloves: 'перчатки', belt: 'пояс',
     chest: 'нагрудная броня, кольчуга, мантия', rightHand: 'одноручное оружие, двуручное оружие',
     leftHand: 'щит, двуручное оружие', other1: 'кольцо, амулет, плащ', other2: 'кольцо, амулет, плащ',
-    consumables: 'зелье, противоядие, бинты, гремучая смесь' };
+    consumables: 'зелье, противоядие, бинты, гремучая смесь, факел' };
   const outlines = { head: 'head', boots: 'boots', gloves: 'gloves', belt: 'belt', chest: 'chest',
     rightHand: 'sword', leftHand: 'shield', other1: 'ring', other2: 'ring' };
   const modifiers = { maxHP: 'ОЗ', maxWP: 'WP', mp: 'ОП', maxMP: 'ОП', maxAP: 'ОД', consumableSlots: 'Слот расходников',
@@ -105,6 +105,10 @@
       if (use.heal) line('Лечение', `+${use.heal} ОЗ`);
       if (use.cleansePoison) line('Эффект', 'Снимает яд');
       if (use.removeBleedingStacks) line('Эффект', 'Снимает 1 стак Кровотечения');
+      if (use.torchDuration) {
+        line('Эффект', 'Освещает область в радиусе 2 клеток вокруг владельца');
+        line('Длительность', `${use.torchDuration} хода`);
+      }
       if (use.spell) {
         line('Урон', `${use.spell.damageBase} ${damageNames[use.spell.damageType]}`);
         line('Дальность', `${use.spell.minRange}–${use.spell.range} [неизменяемая]`);
