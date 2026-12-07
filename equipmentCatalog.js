@@ -1651,7 +1651,7 @@
       "allowedSlots": [
         "consumables"
       ],
-      "iconPath": "assets/homm2/spells/spell-torch.png",
+      "iconPath": "assets/equipment/unlit-torch.png",
       "consumable": {
         "apCost": 2,
         "torchDuration": 4
