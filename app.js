@@ -7,6 +7,7 @@
   const TILE_SIZE = display.settings.tileSize;
   const { TERRAIN } = window.MapData;
   const MOB_TYPES = Object.freeze({
+    bat: { name: 'Летучая мышь', team: 'enemy', src: 'assets/mobs/bat.png', displaySize: { width: 72, height: 86 }, padding: { top: 28, right: 4, bottom: 16, left: 3 } },
     wolf: { name: 'Волк', team: 'enemy', src: 'assets/mobs/wolf.png', displaySize: { width: 90, height: 108 }, padding: { top: 43, right: 3.6, bottom: 4.777778, left: 3.6 } },
     'black-wolf': { name: 'Чёрный волк', team: 'enemy', src: 'assets/mobs/black-wolf.png', displaySize: { width: 90, height: 108 }, padding: { top: 43, right: 3.6, bottom: 4.777778, left: 3.6 } },
     'bear': { name: 'Медведь', team: 'enemy', src: 'assets/mobs/bear.png', displaySize: { width: 90, height: 108 }, padding: { top: 30, right: 4, bottom: 4, left: 4 } },

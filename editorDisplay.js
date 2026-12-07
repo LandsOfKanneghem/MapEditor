@@ -10,6 +10,7 @@
     tileSize: REFERENCE_TILE_SIZE, // Screen pixels per tile, e.g. 64 or 72.
     creatureScale: 1, // All creatures, in addition to scaling with the tile.
     creatureScales: {
+      bat: 1,
       wolf: 1,
       'black-wolf': 1,
       bear: 1,

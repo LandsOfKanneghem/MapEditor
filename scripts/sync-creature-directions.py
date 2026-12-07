@@ -19,7 +19,7 @@ for kind,a in templates.items():
     config=a.get('animations');logical=a.get('sourceSize',{'width':72,'height':86});size=a['displaySize'];scaleX=size['width']/logical['width'];scaleY=size['height']/logical['height']
     entries={}
     for direction in ('right','left','down','up'):
-        dx=dy=0
+        dx=dy=0;sequence=[]
         if config:
             pose=config['directions'][direction];w=config['frameWidth'];h=config['frameHeight'];viewport=config.get('viewport',{'x':0,'y':0})
             if pose.get('idleSprite'):
@@ -28,6 +28,14 @@ for kind,a in templates.items():
                 atlas=Image.open(battle/config['spriteSheet']).convert('RGBA');index=pose['idle'];x=index%config['columns']*w;y=index//config['columns']*h
                 image=atlas.crop((x,y,x+w,y+h))
             if pose.get('mirror'):image=image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            if pose.get('idleFrames'):
+                atlas=Image.open(battle/config['spriteSheet']).convert('RGBA')
+                for index in pose['idleFrames']:
+                    x=index%config['columns']*w;y=index//config['columns']*h
+                    frame=atlas.crop((x,y,x+w,y+h))
+                    if pose.get('mirror'):frame=frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                    sequence.append(frame)
+                image=sequence[0]
             if config.get('viewport') is not None:
                 # Padded atlases extend outside the logical body viewport.
                 dx=(logical['width']+viewport['x']-w if pose.get('mirror') else -viewport['x'])*scaleX;dy=-viewport['y']*scaleY
@@ -37,8 +45,15 @@ for kind,a in templates.items():
                 # More source pixels improve resolution, not on-screen size.
                 display={'width':float(size['width']),'height':float(size['height'])}
                 dx=dy=0.0
-            box=image.getbbox();padding={'left':box[0],'top':box[1],'right':image.width-box[2],'bottom':image.height-box[3]}
-            src=f'assets/mobs/directions/{kind}-{direction}.png';image.save(editor/src);used.add(Path(src).name)
+            boxes=[frame.getbbox() for frame in sequence or [image]]
+            box=(min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes))
+            padding={'left':box[0],'top':box[1],'right':image.width-box[2],'bottom':image.height-box[3]}
+            src=f'assets/mobs/directions/{kind}-{direction}.png'
+            if sequence:
+                image.save(editor/src,save_all=True,append_images=sequence[1:],loop=0,disposal=2,blend=0,
+                    duration=round(config.get('idleDuration',config['stepDuration'])/len(sequence)))
+            else:image.save(editor/src)
+            used.add(Path(src).name)
         else:
             display=size;padding=dict(a['padding']);src=a['sprite'].replace('assets/map-editor/','assets/')
             if direction=='left':

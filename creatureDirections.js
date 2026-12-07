@@ -1050,6 +1050,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "bat": {
+    "right": {
+      "src": "assets/mobs/directions/bat-right.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 7,
+        "top": 28,
+        "right": 5,
+        "bottom": 16
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/bat-left.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 5,
+        "top": 28,
+        "right": 7,
+        "bottom": 16
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/bat-down.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 3,
+        "top": 34,
+        "right": 5,
+        "bottom": 28
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/bat-up.png",
+      "displaySize": {
+        "width": 72.0,
+        "height": 86.0
+      },
+      "padding": {
+        "left": 4,
+        "top": 34,
+        "right": 4,
+        "bottom": 20
+      },
+      "offset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
   "wolf": {
     "right": {
       "src": "assets/mobs/directions/wolf-right.png",
