@@ -492,16 +492,16 @@ window.CreatureDirectionArt = {
   },
   "specter": {
     "right": {
-      "src": "assets/mobs/directions/specter-right.png",
+      "src": "assets/mobs/directions/specter-clean-right.png",
       "displaySize": {
         "width": 160.0,
         "height": 128.0
       },
       "padding": {
-        "left": 17,
-        "top": 2,
-        "right": 5,
-        "bottom": 1
+        "left": 96,
+        "top": 44,
+        "right": 49,
+        "bottom": 8
       },
       "offset": {
         "x": -30.0,
@@ -509,16 +509,16 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/specter-left.png",
+      "src": "assets/mobs/directions/specter-clean-left.png",
       "displaySize": {
         "width": 160.0,
         "height": 128.0
       },
       "padding": {
-        "left": 5,
-        "top": 2,
-        "right": 17,
-        "bottom": 1
+        "left": 49,
+        "top": 44,
+        "right": 96,
+        "bottom": 8
       },
       "offset": {
         "x": -30.0,
@@ -526,16 +526,16 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/specter-down.png",
+      "src": "assets/mobs/directions/specter-clean-down.png",
       "displaySize": {
         "width": 160.0,
         "height": 128.0
       },
       "padding": {
-        "left": 0,
-        "top": 10,
-        "right": 7,
-        "bottom": 0
+        "left": 84,
+        "top": 44,
+        "right": 61,
+        "bottom": 8
       },
       "offset": {
         "x": -30.0,
@@ -543,16 +543,16 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/specter-up.png",
+      "src": "assets/mobs/directions/specter-clean-up.png",
       "displaySize": {
         "width": 160.0,
         "height": 128.0
       },
       "padding": {
-        "left": 1,
-        "top": 6,
-        "right": 7,
-        "bottom": 0
+        "left": 75,
+        "top": 44,
+        "right": 69,
+        "bottom": 8
       },
       "offset": {
         "x": -30.0,
