@@ -299,3 +299,13 @@ test('retired Specter maps migrate to Shadow and save only the supported type', 
   assert.equal(loaded.mobs[0].type, 'shadow'); assert.equal(loaded.mobs[0].facing, 'up');
   assert.equal(save(loaded).mobs[0].type, 'shadow');
 });
+
+test('registered Specter keeps its own type, team and facing when saved and loaded', () => {
+  const map = M.createMap();
+  map.mobs.push({ type: 'specter', team: 'enemy', x: 3, y: 4, facing: 'left' });
+  const types = { ...mobTypes, specter: { team: 'enemy' }, shadow: { team: 'enemy' } };
+  const saved = M.serialize(map, objectTypes);
+  const loaded = M.readDocument(saved, types, objectTypes);
+  assert.deepEqual(loaded.mobs, map.mobs);
+  assert.equal(M.serialize(loaded, objectTypes).mobs[0].type, 'specter');
+});

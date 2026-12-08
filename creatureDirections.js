@@ -490,6 +490,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "specter": {
+    "right": {
+      "src": "assets/mobs/directions/specter-right.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 17,
+        "top": 2,
+        "right": 5,
+        "bottom": 1
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/specter-left.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 5,
+        "top": 2,
+        "right": 17,
+        "bottom": 1
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/specter-down.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 0,
+        "top": 10,
+        "right": 7,
+        "bottom": 0
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/specter-up.png",
+      "displaySize": {
+        "width": 160.0,
+        "height": 128.0
+      },
+      "padding": {
+        "left": 1,
+        "top": 6,
+        "right": 7,
+        "bottom": 0
+      },
+      "offset": {
+        "x": -30.0,
+        "y": -21.0
+      }
+    }
+  },
   "rogue": {
     "right": {
       "src": "assets/mobs/directions/rogue-right.png",
