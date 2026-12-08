@@ -295,6 +295,19 @@
       "iconPath": "assets/equipment/starter/worn-belt.png",
       "consumableSlots": 2
     },
+    "vampire-breastplate": {
+      "id": "vampire-breastplate",
+      "name": "Нагрудник вампира",
+      "armorType": "light",
+      "itemType": "Нагрудная броня",
+      "allowedSlots": [
+        "chest"
+      ],
+      "iconPath": "assets/equipment/light-chest.png",
+      "ac": 2,
+      "maxDurability": 8,
+      "spellFailure": 0
+    },
     "patched-tunic": {
       "id": "patched-tunic",
       "name": "Латаная туника",
@@ -1796,6 +1809,17 @@
       "gloves": null,
       "belt": "starter-belt",
       "chest": null,
+      "rightHand": null,
+      "leftHand": null,
+      "other1": null,
+      "other2": null
+    },
+    "vampire": {
+      "head": null,
+      "boots": null,
+      "gloves": null,
+      "belt": null,
+      "chest": "vampire-breastplate",
       "rightHand": null,
       "leftHand": null,
       "other1": null,
