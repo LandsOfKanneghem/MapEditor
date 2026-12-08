@@ -15,7 +15,7 @@ const baseSizes = {
   'bat-flock': [72, 86],
   wolf: [90, 108], 'black-wolf': [90, 108], bear: [90, 108], werewolf: [90, 108], hound: [72, 86],
   'dragon-turtle': [90, 108], 'hill-giant': [90, 108], 'giant-toad': [90, 108],
-  shadow: [100, 86], specter: [100, 86], rogue: [72, 86], bandit: [72, 86], skeleton: [72, 86], zombie: [72, 86], 'ghost-monk': [72, 86],
+  shadow: [100, 86], specter: [100, 86], rogue: [72, 86], bandit: [72, 86], skeleton: [72, 86], zombie: [72, 86], vampire: [72, 86], 'ghost-monk': [72, 86],
   'lake-spirit': [60, 72], nymph: [72, 86], wizard: [72, 86], monk: [72, 86], warrior: [72, 86],
   archer: [72, 86], halfling: [72, 86], druid: [72, 86]
 };

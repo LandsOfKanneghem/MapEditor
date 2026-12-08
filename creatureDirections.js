@@ -840,6 +840,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "vampire": {
+    "right": {
+      "src": "assets/mobs/directions/vampire-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 98,
+        "top": 37,
+        "right": 85,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/vampire-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 85,
+        "top": 37,
+        "right": 98,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/vampire-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 94,
+        "top": 40,
+        "right": 95,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/vampire-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 95,
+        "top": 41,
+        "right": 95,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
   "ghost-monk": {
     "right": {
       "src": "assets/mobs/directions/ghost-monk-right.png",
