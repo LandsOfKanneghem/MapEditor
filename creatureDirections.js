@@ -672,10 +672,10 @@ window.CreatureDirectionArt = {
         "height": 112.0
       },
       "padding": {
-        "left": 95,
-        "top": 33,
-        "right": 95,
-        "bottom": 34
+        "left": 90,
+        "top": 34,
+        "right": 101,
+        "bottom": 35
       },
       "offset": {
         "x": -36.0,
@@ -689,9 +689,9 @@ window.CreatureDirectionArt = {
         "height": 112.0
       },
       "padding": {
-        "left": 82,
-        "top": 33,
-        "right": 104,
+        "left": 101,
+        "top": 35,
+        "right": 96,
         "bottom": 34
       },
       "offset": {
