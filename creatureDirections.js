@@ -770,6 +770,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "zombie": {
+    "right": {
+      "src": "assets/mobs/directions/zombie-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 108,
+        "top": 46,
+        "right": 84,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/zombie-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 84,
+        "top": 46,
+        "right": 108,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/zombie-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 116,
+        "top": 44,
+        "right": 74,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/zombie-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 75,
+        "top": 44,
+        "right": 107,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
   "ghost-monk": {
     "right": {
       "src": "assets/mobs/directions/ghost-monk-right.png",
