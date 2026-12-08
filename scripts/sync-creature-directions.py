@@ -50,7 +50,7 @@ for kind,a in templates.items():
             boxes=[frame.getbbox() for frame in sequence or [image]]
             box=(min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes))
             padding={'left':box[0],'top':box[1],'right':image.width-box[2],'bottom':image.height-box[3]}
-            suffix='-static' if kind in STATIC_IDLE_TYPES else ''
+            suffix='-static' if kind in STATIC_IDLE_TYPES else '-centered' if kind=='zombie' and direction in ('down','up') else ''
             art_kind='bat-vampire' if kind=='bat' else 'specter-clean' if kind=='specter' else kind
             src=f'assets/mobs/directions/{art_kind}-{direction}{suffix}.png'
             if sequence:
