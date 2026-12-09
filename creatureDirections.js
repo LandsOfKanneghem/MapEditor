@@ -702,7 +702,7 @@ window.CreatureDirectionArt = {
   },
   "skeleton": {
     "right": {
-      "src": "assets/mobs/directions/skeleton-right.png",
+      "src": "assets/mobs/directions/skeleton-white-right.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
@@ -710,7 +710,7 @@ window.CreatureDirectionArt = {
       "padding": {
         "left": 101,
         "top": 35,
-        "right": 78,
+        "right": 81,
         "bottom": 34
       },
       "offset": {
@@ -719,13 +719,13 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/skeleton-left.png",
+      "src": "assets/mobs/directions/skeleton-white-left.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 78,
+        "left": 81,
         "top": 35,
         "right": 101,
         "bottom": 34
@@ -736,16 +736,16 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/skeleton-down.png",
+      "src": "assets/mobs/directions/skeleton-white-down.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 106,
-        "top": 34,
-        "right": 107,
-        "bottom": 35
+        "left": 107,
+        "top": 32,
+        "right": 106,
+        "bottom": 37
       },
       "offset": {
         "x": -36.0,
@@ -753,15 +753,15 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/skeleton-up.png",
+      "src": "assets/mobs/directions/skeleton-white-up.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 101,
+        "left": 103,
         "top": 35,
-        "right": 96,
+        "right": 95,
         "bottom": 34
       },
       "offset": {
