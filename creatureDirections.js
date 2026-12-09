@@ -772,15 +772,15 @@ window.CreatureDirectionArt = {
   },
   "zombie": {
     "right": {
-      "src": "assets/mobs/directions/zombie-right.png",
+      "src": "assets/mobs/directions/zombie-colors-right.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 108,
+        "left": 96,
         "top": 46,
-        "right": 84,
+        "right": 96,
         "bottom": 34
       },
       "offset": {
@@ -789,15 +789,15 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/zombie-left.png",
+      "src": "assets/mobs/directions/zombie-colors-left.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 84,
+        "left": 96,
         "top": 46,
-        "right": 108,
+        "right": 96,
         "bottom": 34
       },
       "offset": {
@@ -806,15 +806,15 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/zombie-down-centered.png",
+      "src": "assets/mobs/directions/zombie-colors-down-centered.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 93,
+        "left": 96,
         "top": 44,
-        "right": 97,
+        "right": 95,
         "bottom": 34
       },
       "offset": {
@@ -823,15 +823,15 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/zombie-up-centered.png",
+      "src": "assets/mobs/directions/zombie-colors-up-centered.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 94,
+        "left": 90,
         "top": 44,
-        "right": 88,
+        "right": 92,
         "bottom": 34
       },
       "offset": {

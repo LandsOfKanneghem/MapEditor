@@ -22,7 +22,7 @@
     rogue: { name: 'Разбойник', team: 'enemy', src: 'assets/mobs/rogue.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     bandit: { name: 'Бандит', team: 'enemy', src: 'assets/mobs/bandit.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     skeleton: { name: 'Скелет', team: 'enemy', src: 'assets/mobs/skeleton.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
-    zombie: { name: 'Зомби', team: 'enemy', src: 'assets/mobs/zombie.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
+    zombie: { name: 'Зомби', team: 'enemy', src: 'assets/mobs/zombie-colors.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     vision: { name: 'Видение', team: 'enemy', src: 'assets/mobs/vision.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     vampire: { name: 'Вампир', team: 'enemy', src: 'assets/mobs/vampire.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     'ghost-monk': { name: 'Дух монаха', team: 'enemy', src: 'assets/mobs/ghost-monk-opaque.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
