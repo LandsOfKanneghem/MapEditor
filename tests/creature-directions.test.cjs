@@ -38,7 +38,7 @@ for (const type of ['dragon-turtle', 'hill-giant']) {
 }
 
 test('ordinary wolf frames and high-resolution front overrides retain their original screen size', () => {
-  for (const type of ['wolf', 'black-wolf']) for (const pose of Object.values(art[type])) {
+  for (const type of ['wolf']) for (const pose of Object.values(art[type])) {
     assert.equal(pose.displaySize.width, 90);
     assert.equal(pose.displaySize.height, 108);
     assert.equal(pose.offset.x, 0);
@@ -52,5 +52,17 @@ test('padded human atlases preserve their overflow and logical body anchor', () 
     assert.equal(pose.displaySize.height, 112);
     assert.equal(pose.offset.x, -36);
     assert.equal(pose.offset.y, -13);
+  }
+});
+
+test('Black Wolf keeps its 90x108 logical body while padded frames expose the authored leap', () => {
+  for (const pose of Object.values(art['black-wolf'])) {
+    const png = fs.readFileSync(path.join(root, pose.src));
+    assert.equal(png.readUInt32BE(16), 288);
+    assert.equal(png.readUInt32BE(20), 224);
+    assert.equal(pose.displaySize.width, 180);
+    assert(Math.abs(pose.displaySize.height - 224 * 108 / 172) < 1e-8);
+    assert.equal(pose.offset.x, -45);
+    assert(Math.abs(pose.offset.y + 26 * 108 / 172) < 1e-8);
   }
 });

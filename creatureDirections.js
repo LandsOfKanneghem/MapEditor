@@ -1682,71 +1682,71 @@ window.CreatureDirectionArt = {
   },
   "black-wolf": {
     "right": {
-      "src": "assets/mobs/directions/black-wolf-right.png",
+      "src": "assets/mobs/directions/black-wolf-new-right.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 4,
-        "top": 43,
-        "right": 4,
-        "bottom": 5
+        "left": 77,
+        "top": 114,
+        "right": 71,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     },
     "left": {
-      "src": "assets/mobs/directions/black-wolf-left.png",
+      "src": "assets/mobs/directions/black-wolf-new-left.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 4,
-        "top": 43,
-        "right": 4,
-        "bottom": 5
+        "left": 71,
+        "top": 114,
+        "right": 77,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     },
     "down": {
-      "src": "assets/mobs/directions/black-wolf-down.png",
+      "src": "assets/mobs/directions/black-wolf-new-down.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 44,
-        "top": 62,
-        "right": 46,
-        "bottom": 10
+        "left": 116,
+        "top": 90,
+        "right": 113,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     },
     "up": {
-      "src": "assets/mobs/directions/black-wolf-up.png",
+      "src": "assets/mobs/directions/black-wolf-new-up.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 23,
-        "top": 31,
-        "right": 23,
-        "bottom": 5
+        "left": 112,
+        "top": 90,
+        "right": 112,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     }
   },
