@@ -1682,7 +1682,7 @@ window.CreatureDirectionArt = {
   },
   "black-wolf": {
     "right": {
-      "src": "assets/mobs/directions/black-wolf-new-right.png",
+      "src": "assets/mobs/directions/black-wolf-run-right.png",
       "displaySize": {
         "width": 180.0,
         "height": 140.65116279069767
@@ -1699,7 +1699,7 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/black-wolf-new-left.png",
+      "src": "assets/mobs/directions/black-wolf-run-left.png",
       "displaySize": {
         "width": 180.0,
         "height": 140.65116279069767
@@ -1716,13 +1716,13 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/black-wolf-new-down.png",
+      "src": "assets/mobs/directions/black-wolf-run-down.png",
       "displaySize": {
         "width": 180.0,
         "height": 140.65116279069767
       },
       "padding": {
-        "left": 116,
+        "left": 115,
         "top": 90,
         "right": 113,
         "bottom": 34
@@ -1733,7 +1733,7 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/black-wolf-new-up.png",
+      "src": "assets/mobs/directions/black-wolf-run-up.png",
       "displaySize": {
         "width": 180.0,
         "height": 140.65116279069767
@@ -1741,7 +1741,7 @@ window.CreatureDirectionArt = {
       "padding": {
         "left": 112,
         "top": 90,
-        "right": 112,
+        "right": 111,
         "bottom": 34
       },
       "offset": {
