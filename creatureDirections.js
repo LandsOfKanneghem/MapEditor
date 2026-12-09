@@ -912,15 +912,15 @@ window.CreatureDirectionArt = {
   },
   "vampire": {
     "right": {
-      "src": "assets/mobs/directions/vampire-right.png",
+      "src": "assets/mobs/directions/vampire-purple-right.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 98,
+        "left": 91,
         "top": 37,
-        "right": 85,
+        "right": 84,
         "bottom": 34
       },
       "offset": {
@@ -929,15 +929,15 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/vampire-left.png",
+      "src": "assets/mobs/directions/vampire-purple-left.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 85,
+        "left": 84,
         "top": 37,
-        "right": 98,
+        "right": 91,
         "bottom": 34
       },
       "offset": {
@@ -946,15 +946,15 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/vampire-down.png",
+      "src": "assets/mobs/directions/vampire-purple-down.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 94,
+        "left": 92,
         "top": 40,
-        "right": 95,
+        "right": 94,
         "bottom": 34
       },
       "offset": {
@@ -963,15 +963,15 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/vampire-up.png",
+      "src": "assets/mobs/directions/vampire-purple-up.png",
       "displaySize": {
         "width": 144.0,
         "height": 112.0
       },
       "padding": {
-        "left": 95,
+        "left": 96,
         "top": 41,
-        "right": 95,
+        "right": 94,
         "bottom": 34
       },
       "offset": {

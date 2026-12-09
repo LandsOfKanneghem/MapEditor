@@ -24,7 +24,7 @@
     skeleton: { name: 'Скелет', team: 'enemy', src: 'assets/mobs/skeleton-white.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     zombie: { name: 'Зомби', team: 'enemy', src: 'assets/mobs/zombie-mouth.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     vision: { name: 'Видение', team: 'enemy', src: 'assets/mobs/vision.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
-    vampire: { name: 'Вампир', team: 'enemy', src: 'assets/mobs/vampire.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
+    vampire: { name: 'Вампир', team: 'enemy', src: 'assets/mobs/vampire-purple.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     'ghost-monk': { name: 'Дух монаха', team: 'enemy', src: 'assets/mobs/ghost-monk-opaque.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     'lake-spirit': { name: 'Дух озера', team: 'enemy', src: 'assets/mobs/lake-spirit.png', displaySize: { width: 60, height: 72 }, padding: { top: 4, right: 3, bottom: 4, left: 2 } },
     nymph: { name: 'Нимфа', team: 'enemy', src: 'assets/mobs/nymph.png', displaySize: { width: 72, height: 86 }, padding: { top: 4.777778, right: 3.6, bottom: 4.777778, left: 2.4 } },
