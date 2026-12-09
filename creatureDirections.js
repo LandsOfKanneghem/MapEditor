@@ -840,6 +840,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "vision": {
+    "right": {
+      "src": "assets/mobs/directions/vision-right.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 114,
+        "top": 46,
+        "right": 97,
+        "bottom": 37
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/vision-left.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 97,
+        "top": 46,
+        "right": 114,
+        "bottom": 37
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/vision-down.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 116,
+        "top": 42,
+        "right": 111,
+        "bottom": 36
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/vision-up.png",
+      "displaySize": {
+        "width": 144.0,
+        "height": 112.0
+      },
+      "padding": {
+        "left": 115,
+        "top": 43,
+        "right": 115,
+        "bottom": 36
+      },
+      "offset": {
+        "x": -36.0,
+        "y": -13.0
+      }
+    }
+  },
   "vampire": {
     "right": {
       "src": "assets/mobs/directions/vampire-right.png",
