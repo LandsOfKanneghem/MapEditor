@@ -9,7 +9,7 @@
   const MOB_TYPES = Object.freeze({
     bat: { name: 'Летучая мышь - вампир', team: 'enemy', src: 'assets/mobs/bat-vampire.png', displaySize: { width: 72, height: 86 }, padding: { top: 27, right: 4, bottom: 15, left: 3 } },
     'bat-flock': { name: 'Летучие мыши', team: 'enemy', src: 'assets/mobs/bat-flock.png', displaySize: { width: 72, height: 86 }, padding: { top: 65, right: 31, bottom: 34, left: 31 } },
-    wolf: { name: 'Волк', team: 'enemy', src: 'assets/mobs/wolf.png', displaySize: { width: 90, height: 108 }, padding: { top: 43, right: 3.6, bottom: 4.777778, left: 3.6 } },
+    wolf: { name: 'Волк', team: 'enemy', src: 'assets/mobs/wolf-clean.png', displaySize: { width: 90, height: 108 }, padding: { top: 88, right: 2, bottom: 8, left: 2 } },
     'black-wolf': { name: 'Чёрный волк', team: 'enemy', src: 'assets/mobs/black-wolf-clean.png', displaySize: { width: 90, height: 108 }, padding: { top: 88, right: 2, bottom: 8, left: 2 } },
     'bear': { name: 'Медведь', team: 'enemy', src: 'assets/mobs/bear.png', displaySize: { width: 90, height: 108 }, padding: { top: 30, right: 4, bottom: 4, left: 4 } },
     werewolf: { name: 'Оборотень', team: 'enemy', src: 'assets/mobs/werewolf.png', displaySize: { width: 90, height: 108 }, padding: { top: 4.777778, right: 9.6, bottom: 4.777778, left: 8.4 } },

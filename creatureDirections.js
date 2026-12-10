@@ -1472,71 +1472,71 @@ window.CreatureDirectionArt = {
   },
   "wolf": {
     "right": {
-      "src": "assets/mobs/directions/wolf-right.png",
+      "src": "assets/mobs/directions/wolf-clean-right.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 4,
-        "top": 43,
-        "right": 4,
-        "bottom": 5
+        "left": 77,
+        "top": 114,
+        "right": 71,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     },
     "left": {
-      "src": "assets/mobs/directions/wolf-left.png",
+      "src": "assets/mobs/directions/wolf-clean-left.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 4,
-        "top": 43,
-        "right": 4,
-        "bottom": 5
+        "left": 71,
+        "top": 114,
+        "right": 77,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     },
     "down": {
-      "src": "assets/mobs/directions/wolf-down.png",
+      "src": "assets/mobs/directions/wolf-clean-down.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 44,
-        "top": 62,
-        "right": 46,
-        "bottom": 10
+        "left": 115,
+        "top": 90,
+        "right": 113,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     },
     "up": {
-      "src": "assets/mobs/directions/wolf-up.png",
+      "src": "assets/mobs/directions/wolf-clean-up.png",
       "displaySize": {
-        "width": 90.0,
-        "height": 108.0
+        "width": 180.0,
+        "height": 140.65116279069767
       },
       "padding": {
-        "left": 23,
-        "top": 31,
-        "right": 23,
-        "bottom": 5
+        "left": 112,
+        "top": 90,
+        "right": 111,
+        "bottom": 34
       },
       "offset": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -45.0,
+        "y": -16.325581395348838
       }
     }
   },
