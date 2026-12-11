@@ -24,6 +24,7 @@
       rogue: 1,
       bandit: 1,
       skeleton: 1,
+      assassin: 1,
       'ghost-monk': 1,
       'lake-spirit': 1,
       nymph: 1,

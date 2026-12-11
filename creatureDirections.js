@@ -1889,5 +1889,75 @@ window.CreatureDirectionArt = {
         "y": 0.0
       }
     }
+  },
+  "assassin": {
+    "right": {
+      "src": "assets/mobs/directions/assassin-right.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 104,
+        "top": 30,
+        "right": 102,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/assassin-left.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 102,
+        "top": 30,
+        "right": 104,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/assassin-down.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 100,
+        "top": 30,
+        "right": 102,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/assassin-up.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 108,
+        "top": 30,
+        "right": 104,
+        "bottom": 34
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    }
   }
 };
