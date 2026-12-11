@@ -1892,7 +1892,7 @@ window.CreatureDirectionArt = {
   },
   "assassin": {
     "right": {
-      "src": "assets/mobs/directions/assassin-right.png",
+      "src": "assets/mobs/directions/assassin-right.png?v=20261211-assassin-palette",
       "displaySize": {
         "width": 144,
         "height": 112
@@ -1909,7 +1909,7 @@ window.CreatureDirectionArt = {
       }
     },
     "left": {
-      "src": "assets/mobs/directions/assassin-left.png",
+      "src": "assets/mobs/directions/assassin-left.png?v=20261211-assassin-palette",
       "displaySize": {
         "width": 144,
         "height": 112
@@ -1926,7 +1926,7 @@ window.CreatureDirectionArt = {
       }
     },
     "down": {
-      "src": "assets/mobs/directions/assassin-down.png",
+      "src": "assets/mobs/directions/assassin-down.png?v=20261211-assassin-palette",
       "displaySize": {
         "width": 144,
         "height": 112
@@ -1943,7 +1943,7 @@ window.CreatureDirectionArt = {
       }
     },
     "up": {
-      "src": "assets/mobs/directions/assassin-up.png",
+      "src": "assets/mobs/directions/assassin-up.png?v=20261211-assassin-palette",
       "displaySize": {
         "width": 144,
         "height": 112
