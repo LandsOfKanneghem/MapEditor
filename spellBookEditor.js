@@ -51,7 +51,7 @@
   names.set('shield-bash', 'Удар щитом');
   names.set('raise-shield', 'Поднять щит');
 
-  let hero, entries, groups, defaults, pages, page, school, selected, dragging;
+  let caster, hero, entries, groups, defaults, pages, page, school, selected, dragging;
   function choices(mob) {
     const loadout = mob.equipment ?? window.EquipmentCatalog.defaults[mob.type];
     const gear = {};
@@ -59,14 +59,18 @@
       const item = window.EquipmentCatalog.items[id];
       if (item && rules.canEquip(mob, item)) gear[slot] = item;
     }
-    const entity = {...mob, Equipment: gear};
+    caster = {...mob, level: mob.progression?.level ?? 1, Equipment: gear,
+      attributes: mob.progression ? window.HeroProgression.attributes(mob.progression) : {}};
+
     const weapon = window.equipmentAttack(gear);
-    const actions = window.equipmentSpellDefinitions({}, gear, catalog.list, entity)
-      .filter(spell => book.available(entity, spell));
+    const actions = window.equipmentSpellDefinitions({}, gear, catalog.list, caster)
+      .filter(spell => book.available(caster, spell));
     entries = new Map();
     for (const spell of actions) {
       const id = spell.id === weapon?.id ? 'weapon-attack' : spell.id;
-      entries.set(id, spell);
+      const expert = spell.expert && rules.hasRank(caster, `${spell.magicSchool}-magic`, 2);
+      entries.set(id, {...spell, ...(expert ? spell.expert : {}),
+        fromEquipment: id === 'weapon-attack', requiresWeapon: spell.requiresWeapon || spell.isCharge || spell.isMaimingStrike});
     }
     groups = [...schoolNames.keys()].filter(key => [...entries.values()].some(s => groupOf(s) === key));
     if (!groups.includes(other)) groups.push(other);
@@ -98,6 +102,48 @@
     }
     action('clear').disabled = !selected || !position(selected);
   }
+  let tooltip, anchor;
+  function hideTooltip() {
+    anchor?.removeAttribute('aria-describedby');
+    tooltip?.remove();
+    anchor = tooltip = null;
+  }
+  function showTooltip(button, shiftHeld) {
+    hideTooltip();
+    const id = button.dataset.entry;
+    if (dragging || !entries.has(id)) return;
+    anchor = button;
+    tooltip = window.createSpellBookTooltip(entries.get(id), caster, shiftHeld);
+    const pos = position(id);
+    if (pos && library.contains(button)) {
+      const location = document.createElement('p');
+      location.textContent = `Стр. ${pos.page + 1}, ячейка ${pos.index + 1}`;
+      tooltip.append(location);
+    }
+    dialog.append(tooltip);
+    button.setAttribute('aria-describedby', tooltip.id);
+    const r = button.getBoundingClientRect();
+    const width = tooltip.offsetWidth;
+    let left = r.left - width - 8, top = r.top;
+    if (left < 8) left = r.right + 8;
+    if (left + width > innerWidth - 8) {
+      left = Math.max(8, Math.min(r.left, innerWidth - width - 8));
+      const above = r.top - 16, below = innerHeight - r.bottom - 16;
+      tooltip.style.maxHeight = `${Math.max(above, below, 0)}px`;
+      top = above > below ? r.top - tooltip.offsetHeight - 8 : r.bottom + 8;
+    }
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${Math.max(8, Math.min(top, innerHeight - tooltip.offsetHeight - 8))}px`;
+  }
+  for (const type of ['keydown', 'keyup']) {
+    dialog.addEventListener(type, event => {
+      if (anchor && event.key === 'Shift' && !event.repeat) showTooltip(anchor, type === 'keydown');
+    });
+  }
+  dialog.addEventListener('close', hideTooltip);
+  dialog.addEventListener('scroll', hideTooltip);
+  window.addEventListener('resize', hideTooltip);
+  window.addEventListener('blur', hideTooltip);
   function icon(id, index) {
     const slot = index !== undefined;
     const spell = entries.get(id);
@@ -105,13 +151,16 @@
     button.type = 'button';
     button.className = 'book-icon';
     const name = spell?.name ?? names.get(id) ?? 'Пустая ячейка';
-    button.title = (slot ? `${index + 1}. ` : '') + name;
-    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-label', (slot ? `${index + 1}. ` : '') + name);
     if (id) {
       const pos = position(id);
-      if (!slot && pos) button.title += `\nСтр. ${pos.page + 1}, ячейка ${pos.index + 1}`;
-      button.title += spell ? `\n${spell.apCost} ОД. ${spell.description ?? ''}`.trimEnd()
-        : '\nНедоступно с текущими навыками или экипировкой. В бою ячейка останется пустой.';
+      if (spell) {
+        button.onmouseenter = event => showTooltip(button, event.shiftKey);
+        button.onfocus = () => { if (button.matches(':focus-visible') && anchor !== button) showTooltip(button, false); };
+        button.onmouseleave = button.onblur = () => { if (anchor === button) hideTooltip(); };
+      } else {
+        button.title = name + '\nНедоступно с текущими навыками или экипировкой. В бою ячейка останется пустой.';
+      }
       button.dataset.entry = id;
       button.setAttribute('aria-pressed', String(selected === id));
       if (spell) {
@@ -131,6 +180,7 @@
       if (!slot && pos) button.classList.add('book-placed');
       button.draggable = true;
       button.ondragstart = event => {
+        hideTooltip();
         dragging = id;
         event.dataTransfer.effectAllowed = 'move';
         event.dataTransfer.setData('text/plain', name);
@@ -166,6 +216,7 @@
     return button;
   }
   function renderLibrary() {
+    hideTooltip();
     for (const tab of nav.children) tab.setAttribute('aria-pressed', String(tab.dataset.school === school));
     library.replaceChildren();
     const available = [...entries].filter(([,spell]) => groupOf(spell) === school);

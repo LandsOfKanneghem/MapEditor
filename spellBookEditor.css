@@ -84,3 +84,16 @@
   #spellbook-editor .book-library { padding: 12px; }
   #spellbook-editor .book-pagination { justify-content: center; }
 }
+
+#book-tooltip {
+  position: fixed; z-index: 210; width: min(300px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px); overflow-y: auto; padding: 14px;
+  pointer-events: none; overflow-wrap: anywhere;
+  background: #171b22; color: #e9dab7; border: 3px ridge #baa168;
+  box-shadow: 3px 5px 0 #0e171c99, inset 0 0 0 1px #111d18;
+  font: 12px/1.5 'Trebuchet MS', Arial, sans-serif;
+}
+#book-tooltip p { margin: 4px 0 0; color: inherit; font: inherit; }
+#book-tooltip strong { color: #dbca9e; }
+#book-tooltip .spell-title { display: block; margin-bottom: 8px; color: #f1d493; font: bold 16px/1.3 Georgia, serif; }
+#book-tooltip .spell-description { margin-bottom: 10px; color: #bfb79b; font-style: italic; }
