@@ -72,8 +72,8 @@
       entries.set(id, {...spell, ...(expert ? spell.expert : {}),
         fromEquipment: id === 'weapon-attack', requiresWeapon: spell.requiresWeapon || spell.isCharge || spell.isMaimingStrike});
     }
-    groups = [...schoolNames.keys()].filter(key => [...entries.values()].some(s => groupOf(s) === key));
-    if (!groups.includes(other)) groups.push(other);
+    const availableGroups = new Set([...entries.values()].map(groupOf));
+    groups = [...schoolNames.keys()].filter(key => availableGroups.has(key));
     defaults = book.defaults(catalog.pages[mob.type], actions, weapon)
       .map(row => row.map(id => entries.has(id) ? id : null));
     while (defaults.length > 1 && !defaults.at(-1).some(Boolean)) defaults.pop();
@@ -222,8 +222,9 @@
     const available = [...entries].filter(([,spell]) => groupOf(spell) === school);
     if (!available.length) {
       const empty = document.createElement('p');
-      empty.textContent = 'Чтобы добавить умения, экипируйте героя или выберите навыки в меню героя.';
+      empty.textContent = 'Нет доступных заклинаний и умений. Выберите навыки или экипируйте героя.';
       library.append(empty);
+      return;
     }
     for (const level of school === other ? [0] : [1,2,3,4]) {
       const spells = available.filter(([,s]) => !level || s.level === level);
@@ -236,7 +237,7 @@
       for (const [id] of spells) row.append(icon(id));
       library.append(row);
     }
-    if (groups.length === 1) {
+    if (groups.length === 1 && school === other) {
       const hint = document.createElement('p');
       hint.textContent = 'Чтобы добавить заклинания, выберите школу магии в меню «Навыки».';
       library.append(hint);

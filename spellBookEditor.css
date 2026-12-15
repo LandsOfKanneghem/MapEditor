@@ -37,6 +37,7 @@
 #spellbook-editor .book-library { padding: 18px; min-width: 0; }
 #spellbook-editor .book-library p { color: var(--ink); font-size: 14px; }
 #spellbook-editor nav { gap: 6px; margin-bottom: 14px; }
+#spellbook-editor nav:empty { display: none; }
 #spellbook-editor .book-level { display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid #ae9165; padding: 9px 0 12px; }
 #spellbook-editor h3 { width: 100%; margin: 0; font: bold 16px Georgia, serif; color: #64411e; }
 #spellbook-editor .book-page { border-left: 1px solid var(--line); padding: 16px 22px 18px; background: #ceb180; }
