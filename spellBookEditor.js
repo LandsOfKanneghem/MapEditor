@@ -26,7 +26,6 @@
         </div>
       </section>
     </div>
-    <div class="book-detail"><strong></strong><span></span></div>
     <footer>
       <button type="button" data-action="clear">Очистить ячейку</button>
       <button type="button" data-action="cancel">Отмена</button>
@@ -38,13 +37,13 @@
   const grid = find('.book-grid'), nav = find('nav'), library = find('.book-levels');
   const schoolNames = new Map();
   for (const spell of catalog.list) {
-    if (spell.abilityType !== 'spell') continue;
+    if (!spell.magicSchool) continue;
     const requirement = rules.spellRequirement(spell);
     schoolNames.set(spell.magicSchool, requirement?.name.split(' [')[0] ?? spell.magicSchool);
   }
   const other = 'other';
   schoolNames.set(other, 'Прочее');
-  const groupOf = spell => spell.abilityType === 'spell' ? spell.magicSchool : other;
+  const groupOf = spell => spell.magicSchool ?? other;
   const names = new Map(catalog.list.map(s => [s.id, s.name]));
   for (const strike of Object.values(expertStrikes)) names.set(strike.id, strike.name);
   names.set('weapon-attack', 'Атака оружием');
@@ -79,20 +78,6 @@
     const p = pages.findIndex(row => row.includes(id));
     return p < 0 ? null : {page:p, index:pages[p].indexOf(id)};
   }
-  function showDetails(id = selected) {
-    const spell = entries.get(id);
-    const title = find('.book-detail strong'), detail = find('.book-detail span');
-    if (!id) {
-      title.textContent = 'Расстановка';
-      detail.textContent = 'Перетащите значок или выберите его и нажмите на ячейку. Правый клик убирает значок из книги.';
-      return;
-    }
-    title.textContent = spell?.name ?? names.get(id);
-    const pos = position(id);
-    const location = pos ? `Стр. ${pos.page + 1}, ячейка ${pos.index + 1}. ` : '';
-    detail.textContent = location + (spell ? `${spell.apCost} ОД. ${spell.description ?? ''}`
-      : 'Недоступно с текущими навыками или экипировкой. В бою ячейка останется пустой.');
-  }
   function clearSlot(index) {
     pages[page][index] = null;
     selected = null;
@@ -112,7 +97,6 @@
       node.setAttribute('aria-pressed', String(node.dataset.entry === selected));
     }
     action('clear').disabled = !selected || !position(selected);
-    showDetails();
   }
   function icon(id, index) {
     const slot = index !== undefined;
@@ -124,6 +108,10 @@
     button.title = (slot ? `${index + 1}. ` : '') + name;
     button.setAttribute('aria-label', button.title);
     if (id) {
+      const pos = position(id);
+      if (!slot && pos) button.title += `\nСтр. ${pos.page + 1}, ячейка ${pos.index + 1}`;
+      button.title += spell ? `\n${spell.apCost} ОД. ${spell.description ?? ''}`.trimEnd()
+        : '\nНедоступно с текущими навыками или экипировкой. В бою ячейка останется пустой.';
       button.dataset.entry = id;
       button.setAttribute('aria-pressed', String(selected === id));
       if (spell) {
@@ -140,17 +128,14 @@
         button.textContent = '×';
         button.classList.add('book-unavailable');
       }
-      if (!slot && position(id)) button.classList.add('book-placed');
+      if (!slot && pos) button.classList.add('book-placed');
       button.draggable = true;
       button.ondragstart = event => {
         dragging = id;
         event.dataTransfer.effectAllowed = 'move';
         event.dataTransfer.setData('text/plain', name);
-        showDetails(id);
       };
-      button.ondragend = () => { dragging = null; showDetails(); };
-      button.onmouseenter = button.onfocus = () => showDetails(id);
-      button.onmouseleave = button.onblur = () => showDetails();
+      button.ondragend = () => { dragging = null; };
     }
     button.onclick = () => {
       if (slot && selected) place(selected, index);
@@ -212,7 +197,6 @@
     grid.replaceChildren(...pages[page].map((id,i) => icon(id,i)));
     action('prev').disabled = action('next').disabled = action('remove').disabled = pages.length === 1;
     action('clear').disabled = !selected || !position(selected);
-    showDetails();
   }
   function turn(delta) {
     page = (page + delta + pages.length) % pages.length;

@@ -94,10 +94,6 @@
     for (const [stat, value] of Object.entries(item?.modifiers ?? {})) {
       const p = document.createElement('p');
       p.textContent = `${value >= 0 ? '+' : ''}${value} ${modifiers[stat] ?? stat}`;
-      if (!window.HeroSkillRules.equipmentModifierActive({ ...hero, attributes: {str} }, item, stat)) {
-        p.textContent += ' (неактивно)';
-        p.style.color = '#999999';
-      }
       tooltip.append(p);
     }
     if (item?.consumable) {
