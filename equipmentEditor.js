@@ -74,16 +74,13 @@
     if (!item) line('Слот для', allowed[slot]);
     if (item?.attack) {
       const a = item.attack;
-      const training = window.HeroSkillRules.proficiency(hero, item.weaponType);
       const weaponTypes = { dagger: 'Кинжал', sword: item.hands === 2 ? 'Двуручный меч' : 'Одноручный меч',
         axe: item.hands === 2 ? 'Двуручный топор' : 'Одноручный топор', club: 'Дубина', spear: item.hands === 2 ? 'Двуручное копьё' : 'Копьё', dart: 'Дротики', bow: 'Лук', crossbow: 'Арбалет', sling: 'Праща', staff: 'Посох', wand: 'Жезл', orb: 'Магическая сфера' };
       line('Оружие', weaponTypes[item.weaponType] ?? item.weaponType);
       line('ОД', a.apCost);
-      line('Урон', `${a.damageBase} + ${training.strength ? a.damagePerStr ?? 0 : 0} × STR (${damageNames[a.damageType] ?? a.damageType})`);
-      line('Точность', `${Math.max(0, a.baseAccuracy + training.accuracy)}%`);
-      line('Крит шанс', `${Math.max(0, (a.baseCritChance ?? 0) + training.crit)}%`);
-      const penalty = window.HeroSkillRules.proficiencyDescription(hero, item.weaponType);
-      if (penalty) line('Без навыка', penalty);
+      line('Урон', `${a.damageBase} + ${a.damagePerStr ?? 0} × STR (${damageNames[a.damageType] ?? a.damageType})`);
+      line('Точность', `${a.baseAccuracy}%`);
+      line('Крит шанс', `${a.baseCritChance ?? 0}%`);
       line('Дальность', `${a.minRange === a.range || a.minRange === undefined ? a.range : `${a.minRange}–${a.range}`} [${a.modifiable ? 'изменяемая' : 'неизменяемая'}]${a.rangeShape === 'square' ? ' [включая диагональ]' : ''}`);
       for (const part of a.bonusDamage ?? []) line('Дополнительный урон', `+${part.damage} ${damageNames[part.damageType] ?? part.damageType}`);
     }
@@ -93,7 +90,7 @@
       line('AC', item.ac);
       line('Прочность', item.indestructible ? 'Несокрушимый' : `${item.maxDurability} / ${item.maxDurability}`);
     }
-    if (item?.consumableSlots !== undefined) line('Слоты расходников', item.consumableSlots);
+    if (item?.consumableSlots !== undefined) line('Количество слотов', item.consumableSlots);
     for (const [stat, value] of Object.entries(item?.modifiers ?? {})) {
       const p = document.createElement('p');
       p.textContent = `${value >= 0 ? '+' : ''}${value} ${modifiers[stat] ?? stat}`;
@@ -121,14 +118,8 @@
       }
       line('Применение', `${window.HeroSkillRules.consumableCost(hero, item)} ОД`);
     }
-    const requiredSkill = window.HeroSkillRules.equipmentSkill(item);
-    if (requiredSkill) line(window.HeroSkillRules.requiresEquipmentSkill(item) ? 'Требуется' : 'Навык', window.HeroSkills.BY_ID[requiredSkill].name);
-    if (item?.requiredStr) {
-      line('Требуется STR', item.requiredStr, str < item.requiredStr ? '#ff6868' : undefined);
-      line('SFC при нехватке STR', `+${item.spellFailure}%${str < item.requiredStr ? ' (активно)' : ''}`);
-      if (item.equipmentType === 'shield') line('Поглощение при блоке', 2 * item.ac);
-    }
 
+    window.appendEquipmentDetails(tooltip, item, { ...hero, attributes: { str } });
     dialog.append(tooltip);
     const rect = anchor.getBoundingClientRect();
     tooltip.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 8))}px`;

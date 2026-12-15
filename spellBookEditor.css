@@ -1,0 +1,90 @@
+#spellbook-editor {
+  --ink: #452c1c;
+  --line: #9c7948;
+  --slot: clamp(42px, 5.4vw, 58px);
+  width: min(940px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: #e2cda5;
+  border: 4px ridge #b99559;
+  box-shadow: 0 16px 70px #100a07ab;
+}
+#spellbook-editor::backdrop { background: #100e0bc2; }
+#spellbook-editor :is(header, footer, nav, .book-tools, .book-pagination) {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#spellbook-editor :is(header, footer) {
+  padding: 12px 18px; background: #d3b88a;
+}
+#spellbook-editor header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+#spellbook-editor h2 { font: bold 22px Georgia, serif; margin: 0; }
+#spellbook-editor button {
+  cursor: pointer; font: 600 14px system-ui, sans-serif; color: var(--ink);
+  border: 1px solid #866236; background: #f4e3bf; padding: 7px 12px; border-radius: 2px;
+  box-shadow: inset 0 1px #fff4d6, 0 1px #664e2d55;
+}
+#spellbook-editor button:disabled { opacity: .46; cursor: default; }
+#spellbook-editor button:not(.book-icon):hover:enabled { background: #fff1d2; }
+#spellbook-editor :is(nav button[aria-pressed=true], button[data-action=save]) {
+  color: #fff4d5; border-color: #394526; background: #586c3d; box-shadow: inset 0 1px #bcc08c;
+}
+#spellbook-editor :is(nav button[aria-pressed=true], button[data-action=save]):hover:enabled { background: #465e30; }
+#spellbook-editor button:focus-visible { outline: 3px solid #247a8c; outline-offset: 1px; }
+#spellbook-editor .book-workspace { display: grid; grid-template-columns: minmax(0, 1fr) max-content; }
+#spellbook-editor .book-library { padding: 18px; min-width: 0; }
+#spellbook-editor .book-library p { color: var(--ink); font-size: 14px; }
+#spellbook-editor nav { gap: 6px; margin-bottom: 14px; }
+#spellbook-editor .book-level { display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid #ae9165; padding: 9px 0 12px; }
+#spellbook-editor h3 { width: 100%; margin: 0; font: bold 16px Georgia, serif; color: #64411e; }
+#spellbook-editor .book-page { border-left: 1px solid var(--line); padding: 16px 22px 18px; background: #ceb180; }
+#spellbook-editor .book-pagination { justify-content: space-between; margin-bottom: 12px; }
+#spellbook-editor .book-pagination button { padding: 3px 13px; font-size: 19px; }
+#spellbook-editor .book-grid {
+  display: grid; grid-template-columns: repeat(5, var(--slot)); width: fit-content;
+  margin-inline: auto; gap: 2px; padding: 5px; background: #241a10; border: 3px ridge #ac864c;
+}
+#spellbook-editor .book-icon {
+  width: var(--slot); height: var(--slot); position: relative; display: grid; place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  font-size: 26px; padding: 1px; border: 2px solid #86683d; border-radius: 0;
+  background: #391e19 url('assets/homm2/ui/leather.png') center / cover;
+  box-shadow: inset 0 0 5px #160b09; color: #ebac92;
+}
+#spellbook-editor .book-icon[data-entry] { background: #26332c; border-color: #98815a; cursor: grab; }
+#spellbook-editor .book-icon[data-school=fire] { border-color: #c76c40; background: #633024; }
+#spellbook-editor .book-icon[data-school=water] { border-color: #5783a2; background: #244459; }
+#spellbook-editor .book-icon[data-school=air] { border-color: #9eb7af; background: #3b5356; }
+#spellbook-editor .book-icon[data-school=earth] { border-color: #9a7c46; background: #54422b; }
+#spellbook-editor .book-icon[data-school=light] { border-color: #e2c669; background: #695b29; }
+#spellbook-editor .book-icon[data-school=dark] { border-color: #77628c; background: #322936; }
+#spellbook-editor .book-icon[data-school=body] { border-color: #bb9470; background: #614936; }
+#spellbook-editor .book-icon[data-school=nature] { border-color: #87aa62; background: #364d2a; }
+#spellbook-editor .book-icon :is(svg,img) {
+  display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; image-rendering: pixelated;
+}
+#spellbook-editor .book-placed::after {
+  content: '✓'; position: absolute; right: -3px; bottom: -3px; font-size: 13px;
+  color: #fcf4c3; background: #375329; border: 1px solid #bbcf8f; padding: 0 3px; pointer-events: none;
+}
+#spellbook-editor .book-icon:hover { border-color: #ffde93; }
+#spellbook-editor .book-icon:is([aria-pressed=true],.book-drop) {
+  outline: 3px solid #ffdc65; outline-offset: -2px; z-index: 1; box-shadow: inset 0 0 12px #fbcb4d;
+}
+#spellbook-editor .book-tools { justify-content: center; margin-top: 14px; }
+#spellbook-editor .book-tools button { font-size: 13px; padding: 6px 9px; }
+#spellbook-editor .book-detail {
+  font-size: 14px; line-height: 1.4; padding: 12px 18px; height: 100px; overflow: auto;
+  background: #37281b; color: #f1dfbf; border-block: 2px ridge var(--line);
+}
+#spellbook-editor .book-detail strong { display: block; font: bold 17px Georgia, serif; color: #ffdb8d; margin-bottom: 4px; }
+#spellbook-editor footer { justify-content: flex-end; }
+#spellbook-editor [data-action=clear] { margin-right: auto; }
+@media (max-width: 720px) {
+  #spellbook-editor .book-workspace { grid-template-columns: 1fr; }
+  #spellbook-editor .book-page { border: 0; padding: 12px; }
+  #spellbook-editor .book-library { padding: 12px; }
+  #spellbook-editor .book-pagination { justify-content: center; }
+}

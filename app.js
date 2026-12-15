@@ -703,6 +703,7 @@
     window.HeroStatsEditor.close();
     window.HeroSkillsEditor.close();
     window.ManeuverEditor.close();
+    window.SpellBookEditor.close();
     endStroke();
     selectEntity(null);
     currentFileHandle = null;
@@ -997,6 +998,12 @@
     if (contextMob && mobs.includes(contextMob)) window.ManeuverEditor.open(contextMob, MOB_TYPES[contextMob.type].name);
     closeMobMenu();
   });
+  const bookOption = skillsOption.cloneNode(false);
+  bookOption.textContent = 'Книга заклинаний';
+  bookOption.addEventListener('click', () => {
+    if (contextMob && mobs.includes(contextMob)) window.SpellBookEditor.open(contextMob, MOB_TYPES[contextMob.type].name);
+    closeMobMenu();
+  });
   const facingOption = document.createElement('button');
   facingOption.type = 'button'; facingOption.textContent = 'Задать направление ▸';
   facingOption.setAttribute('role', 'menuitem'); facingOption.setAttribute('aria-haspopup', 'menu');
@@ -1033,8 +1040,8 @@
       facingButtons[(index + delta + facingButtons.length) % facingButtons.length].focus();
     }
   });
-  for (const option of [teamOption, equipmentOption, statsOption, skillsOption, maneuverOption]) option.addEventListener('mouseenter', closeFacingMenu);
-  mobMenu.append(teamOption, equipmentOption, statsOption, skillsOption, maneuverOption, facingOption);
+  for (const option of [teamOption, equipmentOption, statsOption, skillsOption, maneuverOption, bookOption]) option.addEventListener('mouseenter', closeFacingMenu);
+  mobMenu.append(teamOption, equipmentOption, statsOption, skillsOption, maneuverOption, bookOption, facingOption);
   document.body.appendChild(mobMenu);
   let contextMob = null;
   function closeMobMenu() { mobMenu.hidden = true; closeFacingMenu(); contextMob = null; }
@@ -1072,7 +1079,7 @@
     teamOption.hidden = hero;
     equipmentOption.hidden = !hero;
     statsOption.hidden = !hero;
-    skillsOption.hidden = maneuverOption.hidden = !hero;
+    skillsOption.hidden = maneuverOption.hidden = bookOption.hidden = !hero;
     mobMenu.hidden = false;
     mobMenu.style.left = `${Math.max(0, Math.min(event.clientX, innerWidth - mobMenu.offsetWidth))}px`;
     mobMenu.style.top = `${Math.max(0, Math.min(event.clientY, innerHeight - mobMenu.offsetHeight))}px`;
@@ -1086,7 +1093,7 @@
   deleteButton.addEventListener('click', deleteSelection);
   document.addEventListener('keydown', event => {
     if (event.key !== 'Delete') return;
-    if (window.EquipmentEditor.isOpen() || window.HeroStatsEditor.isOpen() || window.HeroSkillsEditor.isOpen() || window.ManeuverEditor.isOpen()) return;
+    if (window.EquipmentEditor.isOpen() || window.HeroStatsEditor.isOpen() || window.HeroSkillsEditor.isOpen() || window.ManeuverEditor.isOpen() || window.SpellBookEditor.isOpen()) return;
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
     if (deleteSelection()) event.preventDefault();
   });
@@ -1094,7 +1101,7 @@
     const direction = { ArrowUp: 'up', ArrowDown: 'down', ArrowRight: 'right', ArrowLeft: 'left' }[event.key];
     if (!direction || !ready || loadButton.disabled || !selectedEntity || !mobs.includes(selectedEntity) || !mobMenu.hidden) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
-    if (window.EquipmentEditor.isOpen() || window.HeroStatsEditor.isOpen() || window.HeroSkillsEditor.isOpen() || window.ManeuverEditor.isOpen()) return;
+    if (window.EquipmentEditor.isOpen() || window.HeroStatsEditor.isOpen() || window.HeroSkillsEditor.isOpen() || window.ManeuverEditor.isOpen() || window.SpellBookEditor.isOpen()) return;
     event.preventDefault(); setMobFacing(selectedEntity, direction);
   });
   canvas.addEventListener('keydown', event => {
