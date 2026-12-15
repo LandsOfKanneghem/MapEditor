@@ -65,8 +65,9 @@
     const heading = document.createElement('h3');
     heading.textContent = item?.name ?? names[slot];
     tooltip.append(heading);
-    const line = (label, value) => {
+    const line = (label, value, color) => {
       const p = document.createElement('p');
+      if (color) p.style.color = color;
       p.textContent = `${label}: ${value}`;
       tooltip.append(p);
     };
@@ -86,6 +87,8 @@
       line('Дальность', `${a.minRange === a.range || a.minRange === undefined ? a.range : `${a.minRange}–${a.range}`} [${a.modifiable ? 'изменяемая' : 'неизменяемая'}]${a.rangeShape === 'square' ? ' [включая диагональ]' : ''}`);
       for (const part of a.bonusDamage ?? []) line('Дополнительный урон', `+${part.damage} ${damageNames[part.damageType] ?? part.damageType}`);
     }
+    const baseStr = hero.progression ? window.HeroProgression.attributes(hero.progression).str : 0;
+    const str = Object.values(hero.equipment).reduce((sum, id) => sum + (items[id]?.modifiers?.str ?? 0), baseStr);
     if (item?.ac !== undefined) {
       line('AC', item.ac);
       line('Прочность', item.indestructible ? 'Несокрушимый' : `${item.maxDurability} / ${item.maxDurability}`);
@@ -94,7 +97,7 @@
     for (const [stat, value] of Object.entries(item?.modifiers ?? {})) {
       const p = document.createElement('p');
       p.textContent = `${value >= 0 ? '+' : ''}${value} ${modifiers[stat] ?? stat}`;
-      if (!window.HeroSkillRules.equipmentModifierActive(hero, item, stat)) {
+      if (!window.HeroSkillRules.equipmentModifierActive({ ...hero, attributes: {str} }, item, stat)) {
         p.textContent += ' (неактивно)';
         p.style.color = '#999999';
       }
@@ -120,8 +123,12 @@
     }
     const requiredSkill = window.HeroSkillRules.equipmentSkill(item);
     if (requiredSkill) line(window.HeroSkillRules.requiresEquipmentSkill(item) ? 'Требуется' : 'Навык', window.HeroSkills.BY_ID[requiredSkill].name);
-    const failure = window.HeroSkillRules.equipmentSpellFailure(item, hero);
-    if (failure || item?.equipmentType === 'shield') line('SFC', `+${failure}%`);
+    if (item?.requiredStr) {
+      line('Требуется STR', item.requiredStr, str < item.requiredStr ? '#ff6868' : undefined);
+      line('SFC при нехватке STR', `+${item.spellFailure}%${str < item.requiredStr ? ' (активно)' : ''}`);
+      if (item.equipmentType === 'shield') line('Поглощение при блоке', 2 * item.ac);
+    }
+
     dialog.append(tooltip);
     const rect = anchor.getBoundingClientRect();
     tooltip.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - tooltip.offsetWidth - 8))}px`;

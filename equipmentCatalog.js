@@ -28,6 +28,8 @@
     },
     "padded-coif": {
       "id": "padded-coif",
+      "requiredStr": 1,
+      "spellFailure": 5,
       "name": "Стёганый подшлемник",
       "allowedSlots": [
         "head"
@@ -39,6 +41,8 @@
     },
     "leather-cap": {
       "id": "leather-cap",
+      "requiredStr": 2,
+      "spellFailure": 5,
       "name": "Кожаный шлем",
       "allowedSlots": [
         "head"
@@ -50,6 +54,8 @@
     },
     "iron-kettle-helm": {
       "id": "iron-kettle-helm",
+      "requiredStr": 4,
+      "spellFailure": 10,
       "name": "Простой железный шлем",
       "allowedSlots": [
         "head"
@@ -61,6 +67,8 @@
     },
     "dawn-crown": {
       "id": "dawn-crown",
+      "requiredStr": 5,
+      "spellFailure": 10,
       "name": "Корона рассвета",
       "allowedSlots": [
         "head"
@@ -297,6 +305,8 @@
     },
     "vampire-breastplate": {
       "id": "vampire-breastplate",
+      "requiredStr": 3,
+      "spellFailure": 0,
       "name": "Нагрудник вампира",
       "armorType": "light",
       "itemType": "Нагрудная броня",
@@ -305,8 +315,7 @@
       ],
       "iconPath": "assets/equipment/light-chest.png",
       "ac": 2,
-      "maxDurability": 8,
-      "spellFailure": 0
+      "maxDurability": 8
     },
     "patched-tunic": {
       "id": "patched-tunic",
@@ -322,6 +331,8 @@
     },
     "quilted-gambeson": {
       "id": "quilted-gambeson",
+      "requiredStr": 2,
+      "spellFailure": 10,
       "armorType": "light",
       "name": "Стёганка",
       "allowedSlots": [
@@ -334,6 +345,8 @@
     },
     "leather-vest": {
       "id": "leather-vest",
+      "requiredStr": 3,
+      "spellFailure": 10,
       "armorType": "light",
       "name": "Кожаный жилет",
       "allowedSlots": [
@@ -358,6 +371,8 @@
     },
     "short-chainmail": {
       "id": "short-chainmail",
+      "requiredStr": 5,
+      "spellFailure": 20,
       "armorType": "medium",
       "name": "Короткая кольчуга",
       "allowedSlots": [
@@ -370,6 +385,8 @@
     },
     "body-armor": {
       "id": "body-armor",
+      "requiredStr": 7,
+      "spellFailure": 20,
       "armorType": "medium",
       "name": "Кольчуга",
       "iconPath": "assets/equipment/chainmail.png",
@@ -381,6 +398,8 @@
     },
     "lightweight-chest-protector": {
       "id": "lightweight-chest-protector",
+      "requiredStr": 2,
+      "spellFailure": 10,
       "armorType": "light",
       "name": "Легкий нагрудник",
       "iconPath": "assets/equipment/light-chest.png",
@@ -405,6 +424,8 @@
     },
     "dragon-scale-armor": {
       "id": "dragon-scale-armor",
+      "requiredStr": 14,
+      "spellFailure": 35,
       "armorType": "heavy",
       "name": "Драконий доспех",
       "allowedSlots": [
@@ -420,6 +441,8 @@
     },
     "wood-buckler": {
       "id": "wood-buckler",
+      "requiredStr": 2,
+      "spellFailure": 5,
       "modifiers": {
         "blo": 5
       },
@@ -435,6 +458,8 @@
     },
     "wicker-shield": {
       "id": "wicker-shield",
+      "requiredStr": 1,
+      "spellFailure": 5,
       "modifiers": {
         "blo": 5
       },
@@ -450,6 +475,8 @@
     },
     "plank-shield": {
       "id": "plank-shield",
+      "requiredStr": 3,
+      "spellFailure": 10,
       "modifiers": {
         "blo": 5
       },
@@ -465,6 +492,8 @@
     },
     "hide-shield": {
       "id": "hide-shield",
+      "requiredStr": 3,
+      "spellFailure": 10,
       "modifiers": {
         "blo": 10
       },
@@ -480,6 +509,8 @@
     },
     "iron-rim-shield": {
       "id": "iron-rim-shield",
+      "requiredStr": 5,
+      "spellFailure": 15,
       "modifiers": {
         "blo": 10
       },
@@ -495,6 +526,8 @@
     },
     "shield": {
       "id": "shield",
+      "requiredStr": 3,
+      "spellFailure": 10,
       "modifiers": {
         "blo": 10
       },
@@ -509,6 +542,8 @@
     },
     "lion-shield": {
       "id": "lion-shield",
+      "requiredStr": 10,
+      "spellFailure": 20,
       "equipmentType": "shield",
       "name": "Львиный щит",
       "allowedSlots": [
