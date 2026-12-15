@@ -1,0 +1,649 @@
+{
+  "format": "kanneghem-map",
+  "version": 12,
+  "width": 12,
+  "height": 12,
+  "mapType": "underground",
+  "tiles": [
+    [
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt"
+    ],
+    [
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void"
+    ],
+    [
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void"
+    ],
+    [
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "shallow-water",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "dirt",
+      "dirt",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "dirt",
+      "dirt",
+      "dirt",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void"
+    ],
+    [
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void",
+      "void"
+    ]
+  ],
+  "mobs": [
+    {
+      "type": "bat",
+      "team": "enemy",
+      "x": 6,
+      "y": 3,
+      "facing": "down"
+    },
+    {
+      "type": "wizard",
+      "team": "ally",
+      "x": 3,
+      "y": 6,
+      "facing": "right",
+      "progression": {
+        "level": 20,
+        "allocations": {
+          "vit": {
+            "two": 20,
+            "one": 0
+          },
+          "str": {
+            "two": 0,
+            "one": 0
+          },
+          "att": {
+            "two": 20,
+            "one": 0
+          },
+          "int": {
+            "two": 20,
+            "one": 0
+          },
+          "wis": {
+            "two": 0,
+            "one": 20
+          },
+          "cha": {
+            "two": 0,
+            "one": 20
+          },
+          "luc": {
+            "two": 0,
+            "one": 0
+          }
+        }
+      },
+      "skills": [
+        "fire-magic-1",
+        "earth-magic-1",
+        "air-magic-1",
+        "water-magic-1"
+      ]
+    },
+    {
+      "type": "warrior",
+      "team": "ally",
+      "x": 6,
+      "y": 6,
+      "facing": "right",
+      "equipment": {
+        "head": null,
+        "boots": null,
+        "gloves": null,
+        "belt": "starter-belt",
+        "chest": "body-armor",
+        "rightHand": "warrior-weapon",
+        "leftHand": "shield",
+        "other1": null,
+        "other2": null
+      },
+      "consumables": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "progression": {
+        "level": 2,
+        "allocations": {
+          "vit": {
+            "two": 0,
+            "one": 0
+          },
+          "str": {
+            "two": 0,
+            "one": 0
+          },
+          "att": {
+            "two": 0,
+            "one": 0
+          },
+          "int": {
+            "two": 0,
+            "one": 0
+          },
+          "wis": {
+            "two": 0,
+            "one": 0
+          },
+          "cha": {
+            "two": 0,
+            "one": 0
+          },
+          "luc": {
+            "two": 0,
+            "one": 0
+          }
+        }
+      },
+      "skills": [
+        "warfare-1",
+        "sword-1",
+        "medium-armor-1",
+        "shield-1"
+      ]
+    },
+    {
+      "type": "bat-flock",
+      "team": "enemy",
+      "x": 4,
+      "y": 3,
+      "facing": "down"
+    }
+  ],
+  "objects": [],
+  "wallStyles": [
+    [
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null,
+      null,
+      null
+    ],
+    [
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null,
+      null,
+      null
+    ],
+    [
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null
+    ],
+    [
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      null,
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      null,
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      null,
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      null,
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon"
+    ],
+    [
+      null,
+      null,
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      "dungeon",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "lighting": {
+    "mode": "absolute",
+    "ambient": 100,
+    "cells": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+}

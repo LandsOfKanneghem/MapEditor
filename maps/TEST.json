@@ -1,6 +1,6 @@
 {
   "format": "kanneghem-map",
-  "version": 6,
+  "version": 12,
   "width": 12,
   "height": 12,
   "mapType": "surface",
@@ -176,28 +176,60 @@
   ],
   "mobs": [
     {
-      "type": "dragon-turtle",
-      "team": "enemy",
-      "x": 4,
-      "y": 2
-    },
-    {
       "type": "wizard",
       "team": "ally",
-      "x": 7,
-      "y": 9
+      "x": 6,
+      "y": 9,
+      "progression": {
+        "level": 30,
+        "allocations": {
+          "vit": {
+            "two": 30,
+            "one": 0
+          },
+          "str": {
+            "two": 0,
+            "one": 30
+          },
+          "att": {
+            "two": 30,
+            "one": 0
+          },
+          "int": {
+            "two": 30,
+            "one": 0
+          },
+          "wis": {
+            "two": 0,
+            "one": 30
+          },
+          "cha": {
+            "two": 0,
+            "one": 0
+          },
+          "luc": {
+            "two": 0,
+            "one": 0
+          }
+        }
+      },
+      "skills": [
+        "fire-magic-1",
+        "water-magic-1",
+        "earth-magic-1",
+        "air-magic-1",
+        "fire-magic-2",
+        "water-magic-2",
+        "earth-magic-2",
+        "air-magic-2"
+      ]
     },
     {
-      "type": "wolf",
-      "team": "ally",
-      "x": 4,
-      "y": 4
-    },
-    {
-      "type": "shadow",
-      "team": "ally",
-      "x": 7,
-      "y": 4
+      "type": "black-wolf",
+      "team": "enemy",
+      "x": 1,
+      "y": 3,
+      "facing": "right"
     }
   ],
   "objects": [],

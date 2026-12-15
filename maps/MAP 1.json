@@ -1,6 +1,6 @@
 {
   "format": "kanneghem-map",
-  "version": 8,
+  "version": 12,
   "width": 12,
   "height": 12,
   "mapType": "surface",
@@ -178,43 +178,259 @@
     {
       "type": "monk",
       "team": "ally",
-      "x": 4,
-      "y": 9
-    },
-    {
-      "type": "wolf",
-      "team": "enemy",
-      "x": 3,
-      "y": 4
+      "x": 5,
+      "y": 9,
+      "equipment": {
+        "head": null,
+        "boots": null,
+        "gloves": null,
+        "belt": "starter-belt",
+        "chest": null,
+        "rightHand": null,
+        "leftHand": "wood-buckler",
+        "other1": null,
+        "other2": null
+      },
+      "consumables": [
+        "bandages",
+        "healing-potion",
+        null,
+        null,
+        null,
+        null
+      ],
+      "progression": {
+        "level": 2,
+        "allocations": {
+          "vit": {
+            "two": 2,
+            "one": 0
+          },
+          "str": {
+            "two": 0,
+            "one": 0
+          },
+          "att": {
+            "two": 0,
+            "one": 2
+          },
+          "int": {
+            "two": 2,
+            "one": 0
+          },
+          "wis": {
+            "two": 2,
+            "one": 0
+          },
+          "cha": {
+            "two": 0,
+            "one": 2
+          },
+          "luc": {
+            "two": 0,
+            "one": 0
+          }
+        }
+      },
+      "skills": [
+        "body-magic-1",
+        "shield-1",
+        "light-magic-1"
+      ]
     },
     {
       "type": "wizard",
       "team": "ally",
-      "x": 6,
-      "y": 9
-    },
-    {
-      "type": "hill-giant",
-      "team": "enemy",
-      "x": 10,
-      "y": 2
+      "x": 4,
+      "y": 10,
+      "equipment": {
+        "head": null,
+        "boots": null,
+        "gloves": null,
+        "belt": "starter-belt",
+        "chest": null,
+        "rightHand": null,
+        "leftHand": null,
+        "other1": null,
+        "other2": null
+      },
+      "consumables": [
+        "healing-potion",
+        "bandages",
+        null,
+        null,
+        null,
+        null
+      ],
+      "progression": {
+        "level": 2,
+        "allocations": {
+          "vit": {
+            "two": 2,
+            "one": 0
+          },
+          "str": {
+            "two": 0,
+            "one": 0
+          },
+          "att": {
+            "two": 0,
+            "one": 2
+          },
+          "int": {
+            "two": 2,
+            "one": 0
+          },
+          "wis": {
+            "two": 2,
+            "one": 0
+          },
+          "cha": {
+            "two": 0,
+            "one": 0
+          },
+          "luc": {
+            "two": 0,
+            "one": 2
+          }
+        }
+      },
+      "skills": [
+        "fire-magic-1",
+        "water-magic-1",
+        "earth-magic-1",
+        "air-magic-1"
+      ]
     },
     {
       "type": "warrior",
       "team": "ally",
       "x": 5,
-      "y": 7
+      "y": 7,
+      "equipment": {
+        "head": null,
+        "boots": null,
+        "gloves": null,
+        "belt": "starter-belt",
+        "chest": "short-chainmail",
+        "rightHand": "worn-shortsword",
+        "leftHand": "hide-shield",
+        "other1": null,
+        "other2": null
+      },
+      "consumables": [
+        "healing-potion",
+        "bandages",
+        null,
+        null,
+        null,
+        null
+      ],
+      "progression": {
+        "level": 2,
+        "allocations": {
+          "vit": {
+            "two": 2,
+            "one": 0
+          },
+          "str": {
+            "two": 2,
+            "one": 0
+          },
+          "att": {
+            "two": 2,
+            "one": 0
+          },
+          "int": {
+            "two": 0,
+            "one": 0
+          },
+          "wis": {
+            "two": 0,
+            "one": 2
+          },
+          "cha": {
+            "two": 0,
+            "one": 0
+          },
+          "luc": {
+            "two": 0,
+            "one": 2
+          }
+        }
+      },
+      "skills": [
+        "shield-1",
+        "sword-1",
+        "warfare-1",
+        "medium-armor-1"
+      ]
     },
     {
-      "type": "black-wolf",
-      "team": "enemy",
-      "x": 5,
-      "y": 3
+      "type": "halfling",
+      "team": "ally",
+      "x": 6,
+      "y": 10,
+      "equipment": {
+        "head": null,
+        "boots": null,
+        "gloves": null,
+        "belt": "starter-belt",
+        "chest": "lightweight-chest-protector",
+        "rightHand": "halfling-weapon",
+        "leftHand": null,
+        "other1": "potion-holder",
+        "other2": null
+      },
+      "consumables": [
+        "bandages",
+        "volatile-mixture",
+        "healing-potion",
+        null,
+        null,
+        null
+      ],
+      "progression": {
+        "level": 2,
+        "allocations": {
+          "vit": {
+            "two": 2,
+            "one": 0
+          },
+          "str": {
+            "two": 2,
+            "one": 0
+          },
+          "att": {
+            "two": 2,
+            "one": 0
+          },
+          "int": {
+            "two": 0,
+            "one": 0
+          },
+          "wis": {
+            "two": 0,
+            "one": 2
+          },
+          "cha": {
+            "two": 0,
+            "one": 0
+          },
+          "luc": {
+            "two": 0,
+            "one": 2
+          }
+        }
+      },
+      "skills": [
+        "throwing-1"
+      ]
     },
     {
-      "type": "dragon-turtle",
+      "type": "rogue",
       "team": "enemy",
-      "x": 1,
+      "x": 4,
       "y": 5
     }
   ],

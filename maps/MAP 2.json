@@ -1,0 +1,449 @@
+{
+  "format": "kanneghem-map",
+  "version": 12,
+  "width": 12,
+  "height": 12,
+  "mapType": "surface",
+  "tiles": [
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "sand",
+      "sand",
+      "sand",
+      "sand",
+      "sand"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "sand",
+      "sand",
+      "sand",
+      "sand"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "sand",
+      "sand",
+      "sand"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "sand",
+      "sand"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "sand"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "shallow-water",
+      "grass",
+      "shallow-water",
+      "shallow-water"
+    ],
+    [
+      "deep-water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "shallow-water",
+      "shallow-water",
+      "shallow-water",
+      "sand"
+    ],
+    [
+      "deep-water",
+      "deep-water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "shallow-water",
+      "sand",
+      "sand"
+    ],
+    [
+      "deep-water",
+      "deep-water",
+      "deep-water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "shallow-water",
+      "sand",
+      "sand"
+    ]
+  ],
+  "mobs": [
+    {
+      "type": "wolf",
+      "team": "enemy",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "type": "hill-giant",
+      "team": "enemy",
+      "x": 10,
+      "y": 2
+    },
+    {
+      "type": "black-wolf",
+      "team": "enemy",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "type": "dragon-turtle",
+      "team": "enemy",
+      "x": 1,
+      "y": 5
+    },
+    {
+      "type": "wizard",
+      "team": "ally",
+      "x": 6,
+      "y": 8,
+      "progression": {
+        "level": 30,
+        "allocations": {
+          "vit": {
+            "two": 0,
+            "one": 20
+          },
+          "str": {
+            "two": 0,
+            "one": 0
+          },
+          "att": {
+            "two": 30,
+            "one": 0
+          },
+          "int": {
+            "two": 30,
+            "one": 0
+          },
+          "wis": {
+            "two": 30,
+            "one": 0
+          },
+          "cha": {
+            "two": 0,
+            "one": 20
+          },
+          "luc": {
+            "two": 0,
+            "one": 0
+          }
+        }
+      },
+      "skills": [
+        "fire-magic-1",
+        "fire-magic-2",
+        "water-magic-1",
+        "water-magic-2",
+        "earth-magic-1",
+        "earth-magic-2",
+        "air-magic-1",
+        "air-magic-2"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "type": "crate",
+      "x": 4,
+      "y": 4,
+      "blocking": true,
+      "interactive": false
+    },
+    {
+      "type": "crate",
+      "x": 3,
+      "y": 5,
+      "blocking": true,
+      "interactive": false
+    },
+    {
+      "type": "crate",
+      "x": 10,
+      "y": 3,
+      "blocking": true,
+      "interactive": false
+    }
+  ],
+  "lighting": {
+    "mode": "absolute",
+    "ambient": 100,
+    "cells": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+}
