@@ -9,13 +9,12 @@
 #maneuver-editor output { font-weight: bold; }
 #maneuver-editor input { margin-top: 10px; padding: 7px; width: 100%; background: #fff1d2; color: inherit; border: 1px solid #987343; }
 #maneuver-editor .maneuver-list { overflow: auto; padding: 0 20px 14px; border-block: 1px solid #987343; }
-#maneuver-editor section:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(345px,100%),1fr)); gap: 6px; }
-#maneuver-editor h3 { grid-column: 1 / -1; margin: 15px 0 2px; font-size: 16px; }
 #maneuver-editor button { color: inherit; font: inherit; text-align: left; background: #efdfbd; border: 1px solid #8e6a3d; padding: 8px; cursor: pointer; }
-#maneuver-editor section button:not([hidden]) { display: flex; gap: 10px; align-items: center; }
+#maneuver-editor .maneuver-list button:not([hidden]) { display: flex; width: 100%; margin-top: 6px; box-sizing: border-box; gap: 10px; align-items: center; }
 #maneuver-editor svg { flex: 0 0 42px; width: 42px; }
 #maneuver-editor small { display: block; white-space: pre-line; margin-top: 4px; line-height: 1.35; }
 #maneuver-editor button:disabled { opacity: .63; cursor: default; }
 #maneuver-editor button[aria-pressed=true], #maneuver-editor footer button:last-child { background: #526839; color: #fff4d5; }
 #maneuver-editor button:enabled:hover { outline: 2px solid #987343; outline-offset: -2px; }
 #maneuver-editor footer { display: flex; justify-content: flex-end; gap: 10px; }
+#maneuver-editor .maneuver-fields { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 13px; }
