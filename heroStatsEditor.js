@@ -20,6 +20,7 @@
     <div class="hero-attribute-head" aria-hidden="true"><span>Атрибут</span><span>Значение</span><span>Очки +2</span><span>Очки +1</span></div>
     <div id="hero-attribute-rows"></div>
     <p class="hero-attribute-cost-note">После 16 вложенных очков каждые 2 дают +1. Неполное повышение сохраняется.</p>
+    <p id="maneuver-warning" hidden></p>
     <div class="hero-stats-actions">
       <button type="button" id="save-hero-stats">Сохранить</button>
       <button type="button" id="close-hero-stats">Закрыть без сохранения</button>
@@ -81,6 +82,10 @@
   }
   function render() {
     const total = Rules.remaining(draft, undefined, hero.skills ?? []);
+    const warning = dialog.querySelector('#maneuver-warning');
+    const removed = (hero.maneuvers ?? []).slice(window.ManeuverCatalog.limit(draft.level));
+    warning.hidden = !removed.length;
+    warning.textContent = 'При сохранении будут сняты манёвры ' + removed.map(id => window.ManeuverCatalog.byId.get(id).name).join(', ');
     dialog.querySelector('#hero-level').value = draft.level;
     dialog.querySelector('#hero-budget-two').value = `2×${total.two}`;
     dialog.querySelector('#hero-budget-one').value = `1×${total.one}`;
@@ -108,6 +113,7 @@
   dialog.querySelector('#save-hero-stats').addEventListener('click', () => {
     const skills = window.HeroSkills.reconcile(hero.skills ?? [], draft.level);
     hero.progression = Rules.normalize(draft, skills);
+    if (hero.maneuvers) hero.maneuvers = hero.maneuvers.slice(0, window.ManeuverCatalog.limit(draft.level));
     if (hero.skills !== undefined) hero.skills = skills;
     window.EquipmentModel.reconcileSkills(hero);
     dialog.close();
