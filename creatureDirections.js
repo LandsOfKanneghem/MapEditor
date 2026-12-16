@@ -1890,6 +1890,76 @@ window.CreatureDirectionArt = {
       }
     }
   },
+  "thorvald": {
+    "right": {
+      "src": "assets/mobs/directions/thorvald-right.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 98,
+        "top": 62,
+        "right": 98,
+        "bottom": 38
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/thorvald-left.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 98,
+        "top": 62,
+        "right": 98,
+        "bottom": 38
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/thorvald-down.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 94,
+        "top": 64,
+        "right": 94,
+        "bottom": 38
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/thorvald-up.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 92,
+        "top": 62,
+        "right": 92,
+        "bottom": 38
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    }
+  },
   "assassin": {
     "right": {
       "src": "assets/mobs/directions/assassin-right.png?v=20261211-assassin-palette",

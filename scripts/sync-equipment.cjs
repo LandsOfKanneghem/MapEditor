@@ -48,7 +48,9 @@ const summons = Object.fromEntries(list.filter(spell => spell.isSummon).map(spel
   const type = spell.summonType ?? 'lake-spirit';
   return [type, context.CREATURE_TEMPLATES[type].name];
 }));
-for (const file of [...list.map(entry => entry.iconPath), 'assets/homm2/spells/spell-disarming-strike.png']) {
+const weaponIcons = ['slashing-strike', 'piercing-strike', 'crushing-strike', 'backstab', 'shield-bash', 'raise-shield', 'disarming-strike']
+  .map(id => context.weaponActionIcon(id).iconPath);
+for (const file of [...list.map(entry => entry.iconPath), ...weaponIcons]) {
   fs.mkdirSync(path.dirname(path.join(editor, file)), {recursive:true});
   fs.copyFileSync(path.join(battle, file), path.join(editor, file));
 }

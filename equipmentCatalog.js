@@ -1849,6 +1849,17 @@
       "other1": null,
       "other2": null
     },
+    "thorvald": {
+      "head": null,
+      "boots": null,
+      "gloves": null,
+      "belt": null,
+      "chest": "short-chainmail",
+      "rightHand": null,
+      "leftHand": "iron-rim-shield",
+      "other1": null,
+      "other2": null
+    },
     "vampire": {
       "head": null,
       "boots": null,
