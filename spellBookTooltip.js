@@ -73,7 +73,10 @@
           : spell.damagePerCha !== undefined ? `${spell.damageBase} + ${spell.damagePerCha}*CHA` : `${spell.damageBase} + ${spell.damagePerInt ?? 0}*INT`)
           : `${finalDamage} ${elements[spell.damageType] ?? spell.damageType}`;
         const damageColor = showFormula || spell.fixedDamage ? '' : isNonSpell && !training.strength ? '#ff4d4d' : '#4ade80';
-        addLine('Урон', damageText, damageColor);
+        if (spell.pairedDamageType) {
+          const amount = showFormula ? `(${damageText})` : finalDamage;
+          addLine('Урон', [spell.damageType, spell.pairedDamageType].map(type => `${amount} ${elements[type]}`).join(' + '), damageColor);
+        } else addLine('Урон', damageText, damageColor);
       }
     }
     if (spell.fearWPThreshold !== undefined) addLine('Эффект', `Страх на ${spell.durationBase} ход, если после урона WP < ${spell.fearWPThreshold}`);
