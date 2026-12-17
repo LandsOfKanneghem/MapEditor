@@ -1,5 +1,75 @@
 // Generated from Battle idle poses by scripts/sync-creature-directions.py.
 window.CreatureDirectionArt = {
+  "gelatinous-cube": {
+    "right": {
+      "src": "assets/mobs/gelatinous-cube.png",
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/gelatinous-cube.png",
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/gelatinous-cube.png",
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/gelatinous-cube.png",
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "padding": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
   "wizard": {
     "right": {
       "src": "assets/mobs/wizard.png",

@@ -12,6 +12,7 @@
     creatureScales: {
       bat: 1,
       'bat-flock': 1,
+      'gelatinous-cube': 1,
       wolf: 1,
       'black-wolf': 1,
       bear: 1,
