@@ -240,6 +240,32 @@
       "iconPath": "assets/homm2/spells/spell-fire-wall.png"
     },
     {
+      "id": "summon-ifrit",
+      "name": "Призыв ифрита",
+      "abilityType": "spell",
+      "level": 2,
+      "magicSchool": "fire",
+      "description": "Призывает Ифрита.",
+      "isShot": false,
+      "stackable": false,
+      "apCost": 5,
+      "maxCooldown": 6,
+      "maxUsesPerTurn": 1,
+      "durationBase": 5,
+      "durationPerInt": 0,
+      "minRange": 1,
+      "range": 2,
+      "modifiable": false,
+      "noLOS": false,
+      "isAOE": false,
+      "aoeSize": 1,
+      "target": "none",
+      "isSummon": true,
+      "summonType": "ifrit",
+      "requiresEmptyCell": true,
+      "iconPath": "assets/homm2/spells/spell-summon-ifrit.png"
+    },
+    {
       "id": "lake-spirit",
       "name": "Дух озера",
       "abilityType": "spell",
@@ -1379,7 +1405,7 @@
         "summon-gelatinous-cube",
         "ice-armor",
         "fire-wall",
-        null,
+        "summon-ifrit",
         null
       ]
     ],
@@ -1532,6 +1558,7 @@
     "exhaustion": "Истощение",
     "vigor": "Бодрость",
     "bleeding": "Кровотечение",
+    "fire-entity": "Огненная сущность",
     "corrosive-gel": "Едкий гель",
     "corrosion": "Коррозия",
     "rooted": "Путы",
@@ -1540,6 +1567,7 @@
     "sleep": "Сон"
   },
   "summons": {
+    "ifrit": "Ифрит",
     "lake-spirit": "Дух озера",
     "gelatinous-cube": "Желатиновый куб",
     "wolf": "Волк",

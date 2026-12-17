@@ -1,5 +1,75 @@
 // Generated from Battle idle poses by scripts/sync-creature-directions.py.
 window.CreatureDirectionArt = {
+  "ifrit": {
+    "right": {
+      "src": "assets/mobs/directions/ifrit-right.png",
+      "displaySize": {
+        "width": 54,
+        "height": 78
+      },
+      "padding": {
+        "left": 6,
+        "top": 4,
+        "right": 7,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/ifrit-left.png",
+      "displaySize": {
+        "width": 54,
+        "height": 78
+      },
+      "padding": {
+        "left": 7,
+        "top": 4,
+        "right": 6,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/ifrit-down.png",
+      "displaySize": {
+        "width": 54,
+        "height": 78
+      },
+      "padding": {
+        "left": 5,
+        "top": 3,
+        "right": 5,
+        "bottom": 5
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/ifrit-up.png",
+      "displaySize": {
+        "width": 54,
+        "height": 78
+      },
+      "padding": {
+        "left": 5,
+        "top": 3,
+        "right": 4,
+        "bottom": 6
+      },
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
   "gelatinous-cube": {
     "right": {
       "src": "assets/mobs/gelatinous-cube.png",

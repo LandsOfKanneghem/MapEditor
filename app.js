@@ -14,6 +14,7 @@
     'bear': { name: 'Медведь', team: 'enemy', src: 'assets/mobs/bear.png', displaySize: { width: 90, height: 108 }, padding: { top: 30, right: 4, bottom: 4, left: 4 } },
     werewolf: { name: 'Оборотень', team: 'enemy', src: 'assets/mobs/werewolf.png', displaySize: { width: 90, height: 108 }, padding: { top: 4.777778, right: 9.6, bottom: 4.777778, left: 8.4 } },
     hound: { name: 'Гончая', team: 'enemy', src: 'assets/mobs/hound.png', displaySize: { width: 72, height: 86 }, padding: { top: 22.694444, right: 7.2, bottom: 4.777778, left: 6 } },
+    ifrit: { name: 'Ифрит', team: 'enemy', src: 'assets/mobs/ifrit.png', displaySize: { width: 54, height: 78 }, padding: { top: 4, right: 7, bottom: 5, left: 6 } },
     'gelatinous-cube': { name: 'Желатиновый куб', team: 'enemy', src: 'assets/mobs/gelatinous-cube.png', displaySize: { width: 48, height: 48 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     'dragon-turtle': { name: 'Драконовая черепаха', team: 'enemy', src: 'assets/mobs/dragon-turtle.png', displaySize: { width: 90, height: 108 }, padding: { top: 44, right: 2, bottom: 5, left: 2 } },
     'hill-giant': { name: 'Холмовой великан', team: 'enemy', src: 'assets/mobs/hill-giant.png', displaySize: { width: 90, height: 108 }, padding: { top: 4.777778, right: 10.8, bottom: 4.777778, left: 9.6 } },
