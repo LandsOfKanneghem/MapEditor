@@ -36,7 +36,7 @@ fs.copyFileSync(path.join(battle, 'assets/homm2/ui/leather.png'), path.join(edit
 console.log(`Exported ${Object.keys(catalog.items).length} items and ${Object.keys(defaults).length} heroes.`);
 
 // Spell IDs and page layouts come from the same Battle registry as the equipment.
-for (const file of ['mapSpellBook.js', 'data/heroActions.js', 'equipmentDetails.js']) {
+for (const file of ['mapSpellBook.js', 'webLayer.js', 'data/heroActions.js', 'equipmentDetails.js']) {
   fs.copyFileSync(path.join(battle, file), path.join(editor, file));
 }
 const list = vm.runInContext('SPELL_DEFINITIONS', context).map(spell => {

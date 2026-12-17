@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>Редактор карты</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261208-wooden-floor">
+  <link rel="stylesheet" href="style.css?v=web-1">
   <link rel="stylesheet" href="editorMapFiles.css">
   <link rel="stylesheet" href="equipmentEditor.css?v=20261202-folders">
   <link rel="stylesheet" href="heroStatsEditor.css?v=20261204-bulk-attributes">
@@ -23,11 +23,12 @@
   <link rel="stylesheet" href="spellBookEditor.css?v=20261221-book-tabs">
   <script src="equipmentDetails.js?v=20261218-item-penalties" defer></script>
   <script src="data/heroActions.js?v=thorvald-1" defer></script>
-  <script src="spellCatalog.js?v=20261219-book-tooltip" defer></script>
+  <script src="spellCatalog.js?v=web-1" defer></script>
   <script src="mapSpellBook.js?v=20261217-spellbook" defer></script>
   <script src="spellBookTooltip.js?v=20261220-shield-requirements" defer></script>
   <script src="spellBookEditor.js?v=20261221-book-tabs" defer></script>
-  <script src="mapData.js?v=20261217-spellbook" defer></script>
+  <script src="webLayer.js?v=web-1" defer></script>
+  <script src="mapData.js?v=web-1" defer></script>
   <script src="equipmentModel.js" defer></script>
   <script src="equipmentEditor.js?v=20261218-item-penalties" defer></script>
   <script src="heroStatsEditor.js?v=20261214-maneuvers" defer></script>
@@ -37,7 +38,7 @@
   <script src="creatureDirections.js?v=thorvald-1" defer></script>
   <script src="terrainBrush.js" defer></script>
   <script src="editorDisplay.js?v=thorvald-1" defer></script>
-  <script src="app.js?v=thorvald-1" defer></script>
+  <script src="app.js?v=web-1" defer></script>
 </head>
 <body>
   <main class="editor">
@@ -157,6 +158,21 @@
           <span class="terrain-swatch terrain-swatch--void" aria-hidden="true"></span>
         </button>
       </div>
+      <section id="overlay-palette" class="terrain-brush-palette" aria-label="Дополнительный слой">
+        <h3>Дополнительный слой</h3>
+        <div class="terrain-list">
+          <button type="button" class="terrain-option" data-overlay="web" aria-label="Паутина" title="Паутина" aria-pressed="false" disabled>
+            <img class="object-swatch" src="assets/homm2/spells/spell-create-web.png" alt="" draggable="false">
+          </button>
+          <button type="button" class="terrain-option" data-overlay="erase" aria-label="Ластик дополнительного слоя" title="Стереть Паутину, сохранив поверхность" aria-pressed="false" disabled>
+            <svg class="object-swatch" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M5 24 22 6 35 18 20 34H15Z" fill="#db816d" stroke="#291d22" stroke-width="2"/>
+              <path d="m5 24 7-7 13 12-5 5h-5Z" fill="#f3e7cf" stroke="#291d22" stroke-width="2"/>
+              <path stroke="#e1cf9d" stroke-width="2" d="M21 34h15"/>
+            </svg>
+          </button>
+        </div>
+      </section>
       <section id="terrain-brush-palette" class="terrain-brush-palette" aria-label="Размер кисти">
         <h3>Размер кисти</h3>
         <div class="brush-sizes" role="group" aria-label="Выбор размера кисти">
