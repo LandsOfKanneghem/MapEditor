@@ -1149,7 +1149,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "enemy",
-      "iconPath": "assets/homm2/spells/spell-armor-corrosion.png?v=3"
+      "iconPath": "assets/homm2/spells/spell-armor-corrosion.png?v=4"
     },
     {
       "id": "summon-wolf",
