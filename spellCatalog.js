@@ -64,7 +64,7 @@
       "abilityType": "spell",
       "level": 2,
       "magicSchool": "fire",
-      "description": "Наносит урон огнем по области. Снимает Влагу, Охлаждение и Заморозку. Нагревает поверхность.",
+      "description": "Наносит урон огнем по области. Накладывает Горение на 2 хода. Нагревает поверхность.",
       "damageBase": 8,
       "damagePerInt": 2,
       "damageType": "fire",
@@ -113,7 +113,7 @@
       "abilityType": "spell",
       "level": 1,
       "magicSchool": "fire",
-      "description": "Наносит урон огнем в конусном АОЕ на близкой дистанции. Снимает Влагу, Охлаждение и Заморозку. Нагревает поверхность.",
+      "description": "Наносит урон огнем в конусном АОЕ на близкой дистанции. Накладывает Горение на 2 хода. Нагревает поверхность.",
       "damageBase": 4,
       "damagePerInt": 1.5,
       "damageType": "fire",
@@ -131,6 +131,9 @@
         "damageBase": 8
       },
       "isCone": true,
+      "appliesBurning": true,
+      "durationBase": 2,
+      "durationPerInt": 0,
       "target": "any",
       "iconPath": "assets/homm2/spells/spell-burning-hands.png"
     },
