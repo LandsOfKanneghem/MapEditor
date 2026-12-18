@@ -299,7 +299,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "ally",
-      "iconPath": "assets/homm2/spells/spell-cauterize.png?v=4"
+      "iconPath": "assets/homm2/spells/spell-cauterize.png?v=7"
     },
     {
       "id": "lake-spirit",
@@ -1149,7 +1149,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "enemy",
-      "iconPath": "assets/homm2/spells/spell-armor-corrosion.png?v=2"
+      "iconPath": "assets/homm2/spells/spell-armor-corrosion.png?v=3"
     },
     {
       "id": "summon-wolf",
