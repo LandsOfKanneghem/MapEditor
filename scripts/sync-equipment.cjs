@@ -50,7 +50,7 @@ const summons = Object.fromEntries(list.filter(spell => spell.isSummon).map(spel
 }));
 const weaponIcons = ['slashing-strike', 'piercing-strike', 'crushing-strike', 'backstab', 'shield-bash', 'raise-shield', 'disarming-strike']
   .map(id => context.weaponActionIcon(id).iconPath);
-for (const file of [...list.map(entry => entry.iconPath), ...weaponIcons]) {
+for (const file of [...list.map(entry => entry.iconPath.split('?')[0]), ...weaponIcons]) {
   fs.mkdirSync(path.dirname(path.join(editor, file)), {recursive:true});
   fs.copyFileSync(path.join(battle, file), path.join(editor, file));
 }

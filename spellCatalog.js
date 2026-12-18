@@ -299,7 +299,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "ally",
-      "iconPath": "assets/homm2/spells/spell-cauterize.png"
+      "iconPath": "assets/homm2/spells/spell-cauterize.png?v=2"
     },
     {
       "id": "lake-spirit",
@@ -879,7 +879,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "ally",
-      "iconPath": "assets/homm2/spells/spell-static-charge.png"
+      "iconPath": "assets/homm2/spells/spell-static-charge.png?v=2"
     },
     {
       "id": "enchant-stones",
@@ -1136,7 +1136,7 @@
       "magicSchool": "earth",
       "description": "Каждый раз, когда броня цели поглощает урон, она теряет дополнительную единицу прочности.",
       "durationBase": 2,
-      "durationPerInt": 0,
+      "durationPerInt": 0.05,
       "stackable": false,
       "effectDescription": "+1 к износу при поглощении урона",
       "apCost": 2,
@@ -1149,7 +1149,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "enemy",
-      "iconPath": "assets/homm2/spells/spell-armor-corrosion.png"
+      "iconPath": "assets/homm2/spells/spell-armor-corrosion.png?v=2"
     },
     {
       "id": "summon-wolf",
