@@ -82,8 +82,8 @@
       "grass",
       "grass",
       "grass",
-      "grass",
-      "grass",
+      "deep-water",
+      "deep-water",
       "grass",
       "grass",
       "grass",
@@ -96,8 +96,8 @@
       "grass",
       "grass",
       "grass",
-      "grass",
-      "grass",
+      "deep-water",
+      "deep-water",
       "grass",
       "grass",
       "grass",
@@ -201,11 +201,11 @@
           },
           "wis": {
             "two": 0,
-            "one": 30
+            "one": 10
           },
           "cha": {
             "two": 0,
-            "one": 0
+            "one": 20
           },
           "luc": {
             "two": 0,
@@ -222,6 +222,52 @@
         "water-magic-2",
         "earth-magic-2",
         "air-magic-2"
+      ],
+      "spellPages": [
+        [
+          "fire-shot",
+          "burning-hands",
+          "blazing-runes",
+          "fire-wall",
+          "fire-cube",
+          "rain",
+          "ice-arrow",
+          "frost-ring",
+          "wave-step",
+          "summon-gelatinous-cube",
+          "haste",
+          "wind-rose",
+          "sparks",
+          "cyclone",
+          "water-walk",
+          "slow",
+          "clay-ball",
+          "geyser",
+          "turn-to-mud",
+          "summon-ifrit"
+        ],
+        [
+          "fire-shield",
+          "water-shield",
+          "earth-shield",
+          "air-shield",
+          "stone-skin",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       ]
     },
     {
@@ -229,6 +275,13 @@
       "team": "enemy",
       "x": 1,
       "y": 3,
+      "facing": "right"
+    },
+    {
+      "type": "hill-giant",
+      "team": "enemy",
+      "x": 9,
+      "y": 4,
       "facing": "right"
     }
   ],

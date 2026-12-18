@@ -176,69 +176,6 @@
   ],
   "mobs": [
     {
-      "type": "monk",
-      "team": "ally",
-      "x": 5,
-      "y": 9,
-      "equipment": {
-        "head": null,
-        "boots": null,
-        "gloves": null,
-        "belt": "starter-belt",
-        "chest": null,
-        "rightHand": null,
-        "leftHand": "wood-buckler",
-        "other1": null,
-        "other2": null
-      },
-      "consumables": [
-        "bandages",
-        "healing-potion",
-        null,
-        null,
-        null,
-        null
-      ],
-      "progression": {
-        "level": 2,
-        "allocations": {
-          "vit": {
-            "two": 2,
-            "one": 0
-          },
-          "str": {
-            "two": 0,
-            "one": 0
-          },
-          "att": {
-            "two": 0,
-            "one": 2
-          },
-          "int": {
-            "two": 2,
-            "one": 0
-          },
-          "wis": {
-            "two": 2,
-            "one": 0
-          },
-          "cha": {
-            "two": 0,
-            "one": 2
-          },
-          "luc": {
-            "two": 0,
-            "one": 0
-          }
-        }
-      },
-      "skills": [
-        "body-magic-1",
-        "shield-1",
-        "light-magic-1"
-      ]
-    },
-    {
       "type": "wizard",
       "team": "ally",
       "x": 4,
@@ -305,8 +242,8 @@
     {
       "type": "warrior",
       "team": "ally",
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 10,
       "equipment": {
         "head": null,
         "boots": null,
@@ -361,70 +298,9 @@
       },
       "skills": [
         "shield-1",
-        "sword-1",
+        "slashing-1",
         "warfare-1",
         "medium-armor-1"
-      ]
-    },
-    {
-      "type": "halfling",
-      "team": "ally",
-      "x": 6,
-      "y": 10,
-      "equipment": {
-        "head": null,
-        "boots": null,
-        "gloves": null,
-        "belt": "starter-belt",
-        "chest": "lightweight-chest-protector",
-        "rightHand": "halfling-weapon",
-        "leftHand": null,
-        "other1": "potion-holder",
-        "other2": null
-      },
-      "consumables": [
-        "bandages",
-        "volatile-mixture",
-        "healing-potion",
-        null,
-        null,
-        null
-      ],
-      "progression": {
-        "level": 2,
-        "allocations": {
-          "vit": {
-            "two": 2,
-            "one": 0
-          },
-          "str": {
-            "two": 2,
-            "one": 0
-          },
-          "att": {
-            "two": 2,
-            "one": 0
-          },
-          "int": {
-            "two": 0,
-            "one": 0
-          },
-          "wis": {
-            "two": 0,
-            "one": 2
-          },
-          "cha": {
-            "two": 0,
-            "one": 0
-          },
-          "luc": {
-            "two": 0,
-            "one": 2
-          }
-        }
-      },
-      "skills": [
-        "throwing-1"
       ]
     },
     {
@@ -461,6 +337,50 @@
       "x": 2,
       "y": 5,
       "facing": "down"
+    },
+    {
+      "type": "druid",
+      "team": "ally",
+      "x": 5,
+      "y": 9,
+      "facing": "right",
+      "progression": {
+        "level": 4,
+        "allocations": {
+          "vit": {
+            "two": 4,
+            "one": 0
+          },
+          "str": {
+            "two": 0,
+            "one": 0
+          },
+          "att": {
+            "two": 0,
+            "one": 0
+          },
+          "int": {
+            "two": 4,
+            "one": 0
+          },
+          "wis": {
+            "two": 4,
+            "one": 0
+          },
+          "cha": {
+            "two": 0,
+            "one": 4
+          },
+          "luc": {
+            "two": 0,
+            "one": 0
+          }
+        }
+      },
+      "skills": [
+        "nature-magic-1",
+        "nature-magic-2"
+      ]
     }
   ],
   "objects": [

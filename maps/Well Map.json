@@ -215,7 +215,7 @@
           },
           "str": {
             "two": 0,
-            "one": 0
+            "one": 3
           },
           "att": {
             "two": 0,
@@ -241,8 +241,9 @@
       },
       "skills": [
         "warfare-1",
-        "sword-1",
-        "shield-1"
+        "slashing-1",
+        "shield-1",
+        "shield-2"
       ],
       "maneuvers": [
         "leap",
