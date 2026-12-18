@@ -27,6 +27,7 @@
       "iconPath": "assets/homm2/spells/spell-torch.png"
     },
     {
+      "surfaceAction": "heat",
       "id": "fire-shot",
       "name": "Огненный выстрел",
       "abilityType": "spell",
@@ -57,6 +58,7 @@
       "iconPath": "assets/homm2/spells/spell-fire-shot.png"
     },
     {
+      "surfaceAction": "heat",
       "id": "fire-cube",
       "name": "Огненный куб",
       "abilityType": "spell",
@@ -81,6 +83,7 @@
       "iconPath": "assets/homm2/spells/spell-fire-cube.png"
     },
     {
+      "surfaceAction": "heat",
       "id": "armageddon",
       "name": "Армагеддон",
       "abilityType": "spell",
@@ -102,6 +105,7 @@
       "iconPath": "assets/homm2/spells/spell-armageddon.png"
     },
     {
+      "surfaceAction": "heat",
       "id": "burning-hands",
       "name": "Опаляющие руки",
       "abilityType": "spell",
@@ -211,12 +215,13 @@
       "iconPath": "assets/homm2/spells/spell-blazing-runes.png"
     },
     {
+      "surfaceAction": "wall",
       "id": "fire-wall",
       "name": "Стена огня",
       "abilityType": "spell",
       "level": 2,
       "magicSchool": "fire",
-      "description": "Создаёт Стену огня на свободных клетках. Каждый раз, когда существо наступает на огонь, оно получает урон огнём и Горение на 2 хода. Дождь тушит Стену огня.",
+      "description": "Создаёт Стену огня на свободных клетках. Каждый раз, когда существо наступает на огонь, оно получает урон огнём и Горение на 2 хода. Дождь и Гейзер тушат Стену огня. На Водной и Ледяной поверхностях её создать нельзя.",
       "isFireWall": true,
       "isAOE": true,
       "aoeSize": 3,
@@ -295,6 +300,7 @@
       "iconPath": "assets/homm2/spells/spell-lake-spirit.png"
     },
     {
+      "surfaceAction": "frost",
       "id": "deep-freeze",
       "name": "Глубокая заморозка",
       "abilityType": "spell",
@@ -349,6 +355,7 @@
       "iconPath": "assets/homm2/spells/spell-liquid-membrane.png"
     },
     {
+      "surfaceAction": "puddle",
       "id": "rain",
       "name": "Дождь",
       "abilityType": "spell",
@@ -378,6 +385,7 @@
       "iconPath": "assets/homm2/spells/spell-rain.png"
     },
     {
+      "surfaceAction": "frost",
       "id": "ice-arrow",
       "name": "Ледяная стрела",
       "abilityType": "spell",
@@ -442,6 +450,7 @@
       "iconPath": "assets/homm2/spells/spell-water-shield.png"
     },
     {
+      "surfaceAction": "frost",
       "id": "frost-ring",
       "name": "Кольцо Холода",
       "abilityType": "spell",
@@ -966,13 +975,14 @@
       "iconPath": "assets/homm2/spells/spell-earth-shield.png"
     },
     {
+      "surfaceAction": "mire",
       "id": "clay-ball",
       "name": "Глиняный шар",
       "abilityType": "spell",
       "level": 2,
       "magicSchool": "earth",
       "isShot": false,
-      "description": "Наносит по области урон землёй и накладывает Медлительность.",
+      "description": "Наносит урон землёй по области и создаёт Грязевую поверхность.",
       "damageBase": 6,
       "damagePerInt": 1.5,
       "damageType": "earth",
@@ -988,10 +998,6 @@
       "aoeSize": 3,
       "target": "any",
       "canCastOnAnyCell": true,
-      "stateId": "slowness",
-      "durationBase": 1,
-      "durationPerInt": 0,
-      "appliesAreaState": true,
       "iconPath": "assets/homm2/spells/spell-clay-ball.png"
     },
     {
@@ -1015,6 +1021,7 @@
       "iconPath": "assets/homm2/spells/spell-stone-to-flesh.png"
     },
     {
+      "surfaceAction": "puddle",
       "id": "geyser",
       "name": "Гейзер",
       "abilityType": "spell",
@@ -1091,6 +1098,7 @@
       "iconPath": "assets/homm2/spells/spell-summon-black-wolf.png"
     },
     {
+      "surfaceAction": "web",
       "id": "create-web",
       "name": "Создать Паутину",
       "abilityType": "spell",
@@ -1098,7 +1106,7 @@
       "magicSchool": "nature",
       "isShot": false,
       "description": "Создает Паутину в выбранной области.",
-      "effectDescription": "Путы, пока цель в Паутине. Урон огнём уничтожает Паутину.",
+      "effectDescription": "Путы, пока цель в Паутине. Огонь сжигает Паутину, кроме прямого выстрела по существу.",
       "durationBase": 2,
       "durationPerInt": 0,
       "stackable": false,
@@ -1561,6 +1569,7 @@
     "fire-entity": "Огненная сущность",
     "corrosive-gel": "Едкий гель",
     "corrosion": "Коррозия",
+    "weak-slowness": "Слабая медлительность",
     "rooted": "Путы",
     "all-around-vision": "Круговой обзор",
     "petrification": "Окаменение",

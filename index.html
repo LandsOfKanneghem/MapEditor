@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="heroStatsEditor.css?v=20261204-bulk-attributes">
   <link rel="stylesheet" href="heroSkillsEditor.css">
   <script src="mapObjects.js" defer></script>
-  <script src="equipmentCatalog.js?v=thorvald-1" defer></script>
+  <script src="equipmentCatalog.js?v=cell-info-1" defer></script>
   <script src="data/heroSkillRules.js?v=20261218-item-penalties" defer></script>
   <script src="mapEquipment.js" defer></script>
   <script src="heroProgression.js" defer></script>
@@ -23,11 +23,11 @@
   <link rel="stylesheet" href="spellBookEditor.css?v=20261221-book-tabs">
   <script src="equipmentDetails.js?v=20261218-item-penalties" defer></script>
   <script src="data/heroActions.js?v=thorvald-1" defer></script>
-  <script src="spellCatalog.js?v=ifrit-1" defer></script>
+  <script src="spellCatalog.js?v=cell-info-1" defer></script>
   <script src="mapSpellBook.js?v=20261217-spellbook" defer></script>
-  <script src="spellBookTooltip.js?v=ifrit-1" defer></script>
+  <script src="spellBookTooltip.js?v=cell-info-1" defer></script>
   <script src="spellBookEditor.js?v=20261221-book-tabs" defer></script>
-  <script src="surfaceLayer.js?v=1" defer></script>
+  <script src="surfaceLayer.js?v=cell-info-1" defer></script>
   <script src="webLayer.js?v=web-1" defer></script>
   <script src="mapData.js?v=surfaces-1" defer></script>
   <script src="equipmentModel.js" defer></script>
@@ -162,10 +162,10 @@
       <section id="overlay-palette" class="terrain-brush-palette" aria-label="Дополнительный слой">
         <h3>Поверхности</h3>
         <div class="terrain-list">
-          <button type="button" class="terrain-option" data-overlay="puddle" aria-label="Лужа" title="Лужа — без эффектов" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
-          <button type="button" class="terrain-option" data-overlay="ice" aria-label="Лёд" title="Лёд — скольжение на 1 клетку" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
-          <button type="button" class="terrain-option" data-overlay="mire" aria-label="Топь" title="Топь — Слабая медлительность (−1 ОП)" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
-          <button type="button" class="terrain-option" data-overlay="poison" aria-label="Яд" title="Яд — 3 урона при входе" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="puddle" aria-label="Водная поверхность" title="Водная поверхность — без эффектов" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="ice" aria-label="Ледяная поверхность" title="Ледяная поверхность — скольжение на 1 клетку" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="mire" aria-label="Грязевая поверхность" title="Грязевая поверхность — Слабая медлительность (−1 ОП)" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="poison" aria-label="Ядовитая поверхность" title="Ядовитая поверхность — 3 урона ядом при входе и в начале хода" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
           <button type="button" class="terrain-option" data-overlay="erase-surface" aria-label="Ластик поверхностей" title="Стереть поверхность, сохранив террейн и Паутину" aria-pressed="false" disabled>
             <svg class="object-swatch" viewBox="0 0 40 40" aria-hidden="true">
               <path d="M5 24 22 6 35 18 20 34H15Z" fill="#db816d" stroke="#291d22" stroke-width="2"/>

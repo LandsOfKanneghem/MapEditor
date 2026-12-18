@@ -1756,6 +1756,7 @@
         "apCost": 2,
         "spell": {
           "id": "volatile-mixture-throw",
+          "surfaceAction": "heat",
           "name": "Гремучая смесь",
           "abilityType": "ability",
           "damageBase": 6,
