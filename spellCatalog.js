@@ -1068,7 +1068,7 @@
       "isAOE": true,
       "aoeSize": 3,
       "canCastOnAnyCell": true,
-      "iconPath": "assets/homm2/spells/spell-turn-to-mud.png"
+      "iconPath": "assets/homm2/spells/spell-turn-to-mud.png?v=3"
     },
     {
       "id": "summon-wolf",
