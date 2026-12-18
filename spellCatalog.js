@@ -299,7 +299,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "target": "ally",
-      "iconPath": "assets/homm2/spells/spell-cauterize.png?v=2"
+      "iconPath": "assets/homm2/spells/spell-cauterize.png?v=4"
     },
     {
       "id": "lake-spirit",
