@@ -1594,7 +1594,6 @@
     "fire-entity": "Огненная сущность",
     "corrosive-gel": "Едкий гель",
     "corrosion": "Коррозия",
-    "weak-slowness": "Слабая медлительность",
     "rooted": "Путы",
     "all-around-vision": "Круговой обзор",
     "petrification": "Окаменение",
