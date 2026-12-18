@@ -78,9 +78,14 @@
   const modeButtons = [...document.querySelectorAll('[data-mode].toolbar-button')];
   const overlayPalette = document.getElementById('overlay-palette');
   const overlayButtons = [...overlayPalette.querySelectorAll('[data-overlay]')];
-  const paintingOverlay = () => editorMode === 'terrain' && ['web', 'erase'].includes(terrainBrush);
-  let webCanvas;
-  function refreshWebCanvas() {
+  const paintingOverlay = () => editorMode === 'terrain' && overlayButtons.some(button => button.dataset.overlay === terrainBrush);
+  for (const button of overlayButtons) {
+    const swatch = button.querySelector('canvas');
+    if (swatch) swatch.getContext('2d').drawImage(window.SurfaceLayer.render(new Map([['0,0', button.dataset.overlay]]), 1, 1, 48), 0, 0);
+  }
+  let webCanvas, surfaceCanvas;
+  function refreshOverlayCanvas() {
+    surfaceCanvas = window.SurfaceLayer.render(mapDocument.surfaces, COLUMNS, ROWS, TILE_SIZE);
     webCanvas = window.WebLayer.render(mapDocument.webs, COLUMNS, ROWS, TILE_SIZE);
   }
   const terrainPalette = document.getElementById('terrain-palette');
@@ -236,6 +241,7 @@
     displayContext.filter = brightness === 1 ? 'none' : `brightness(${brightness})`;
     displayContext.clearRect(left, top, TILE_SIZE, TILE_SIZE);
     displayContext.drawImage(unlitCanvas, left, top, TILE_SIZE, TILE_SIZE, left, top, TILE_SIZE, TILE_SIZE);
+    if (surfaceCanvas) displayContext.drawImage(surfaceCanvas, left, top, TILE_SIZE, TILE_SIZE, left, top, TILE_SIZE, TILE_SIZE);
     if (webCanvas) displayContext.drawImage(webCanvas, left, top, TILE_SIZE, TILE_SIZE, left, top, TILE_SIZE, TILE_SIZE);
     displayContext.restore();
   }
@@ -334,11 +340,12 @@
 
   function renderObjects() {
     // Placing or dragging a massive object clears only the covered overlay cell.
-    let webChanged = false;
+    let overlayChanged = false;
     for (const o of objects) {
-      if (OBJECT_TYPES[o.type].blocking && mapDocument.webs.delete(`${o.x},${o.y}`)) webChanged = true;
+      if (OBJECT_TYPES[o.type].blocking && mapDocument.surfaces.delete(`${o.x},${o.y}`)) overlayChanged = true;
+      if (OBJECT_TYPES[o.type].blocking && mapDocument.webs.delete(`${o.x},${o.y}`)) overlayChanged = true;
     }
-    if (webChanged) refreshWebCanvas();
+    if (overlayChanged) refreshOverlayCanvas();
     const elements = objects.map(object => {
       if (!object.element) {
         const image = document.createElement('img');
@@ -580,7 +587,8 @@
       }
     }
     map[y][x] = terrain;
-    if ((isWater(terrain) || terrain === TERRAIN.void) && mapDocument.webs.delete(`${x},${y}`)) changes.webChanged = true;
+    if ((isWater(terrain) || terrain === TERRAIN.void) && mapDocument.surfaces.delete(`${x},${y}`)) changes.overlayChanged = true;
+    if ((isWater(terrain) || terrain === TERRAIN.void) && mapDocument.webs.delete(`${x},${y}`)) changes.overlayChanged = true;
     if ((previous === TERRAIN.void) !== (terrain === TERRAIN.void)) changes.topologyChanged = true;
     for (let yy = Math.max(0, y - 1); yy <= Math.min(ROWS - 1, y + 1); yy++) {
       for (let xx = Math.max(0, x - 1); xx <= Math.min(COLUMNS - 1, x + 1); xx++) changes.dirty.add(yy * COLUMNS + xx);
@@ -600,14 +608,22 @@
     if (paintingOverlay()) {
       const key = `${x},${y}`;
       const webs = mapDocument.webs;
-      if (terrainBrush === 'erase') {
+      if (terrainBrush === 'erase-surface') {
+        if (!mapDocument.surfaces.delete(key)) return;
+      } else if (terrainBrush === 'erase') {
         if (!webs.delete(key)) return;
       } else {
-        if (webs.has(key) || isWater(map[y][x]) || map[y][x] === TERRAIN.void ||
+        if (isWater(map[y][x]) || map[y][x] === TERRAIN.void ||
             objects.some(o => o.x === x && o.y === y && OBJECT_TYPES[o.type].blocking)) return;
-        webs.add(key);
+        if (terrainBrush === 'web') {
+          if (webs.has(key)) return;
+          webs.add(key);
+        } else {
+          if (mapDocument.surfaces.get(key) === terrainBrush) return;
+          mapDocument.surfaces.set(key, terrainBrush);
+        }
       }
-      changes.webChanged = true;
+      changes.overlayChanged = true;
       return;
     }
     if (terrainBrush === 'wall' && mapDocument.mapType === 'underground') {
@@ -645,8 +661,8 @@
     return { dirty: new Set(), topologyChanged: false };
   }
 
-  function renderPaint({ dirty, topologyChanged, webChanged }) {
-    if (webChanged) refreshWebCanvas();
+  function renderPaint({ dirty, topologyChanged, overlayChanged }) {
+    if (overlayChanged) refreshOverlayCanvas();
     for (const index of dirty) {
       const x = index % COLUMNS, y = Math.floor(index / COLUMNS);
       if (editorMode === 'lighting') drawLitCell(x, y);
@@ -656,7 +672,7 @@
     // Only floor/void transitions can change torch mounts or light visibility.
     // Material and wall-style edits do not need an object rebuild or a full lighting pass.
     if (topologyChanged) renderObjects();
-    else if (webChanged) renderLighting();
+    else if (overlayChanged) renderLighting();
     if (editorMode === 'lighting') for (const entity of [...mobs, ...objects]) {
       if (dirty.has(entity.y * COLUMNS + entity.x)) lightEntity(entity);
     }
@@ -743,7 +759,7 @@
     currentFileHandle = null;
     currentFileName = `map-${COLUMNS}x${ROWS}.json`;
     mapDocument = nextMap;
-    refreshWebCanvas();
+    refreshOverlayCanvas();
     map = nextMap.tiles;
     mobs = nextMap.mobs;
     objects = nextMap.objects;

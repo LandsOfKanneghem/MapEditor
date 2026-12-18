@@ -27,8 +27,9 @@
   <script src="mapSpellBook.js?v=20261217-spellbook" defer></script>
   <script src="spellBookTooltip.js?v=ifrit-1" defer></script>
   <script src="spellBookEditor.js?v=20261221-book-tabs" defer></script>
+  <script src="surfaceLayer.js?v=1" defer></script>
   <script src="webLayer.js?v=web-1" defer></script>
-  <script src="mapData.js?v=web-1" defer></script>
+  <script src="mapData.js?v=surfaces-1" defer></script>
   <script src="equipmentModel.js" defer></script>
   <script src="equipmentEditor.js?v=20261218-item-penalties" defer></script>
   <script src="heroStatsEditor.js?v=20261214-maneuvers" defer></script>
@@ -38,7 +39,7 @@
   <script src="creatureDirections.js?v=ifrit-1" defer></script>
   <script src="terrainBrush.js" defer></script>
   <script src="editorDisplay.js?v=ifrit-1" defer></script>
-  <script src="app.js?v=ifrit-1" defer></script>
+  <script src="app.js?v=surfaces-1" defer></script>
 </head>
 <body>
   <main class="editor">
@@ -159,6 +160,20 @@
         </button>
       </div>
       <section id="overlay-palette" class="terrain-brush-palette" aria-label="Дополнительный слой">
+        <h3>Поверхности</h3>
+        <div class="terrain-list">
+          <button type="button" class="terrain-option" data-overlay="puddle" aria-label="Лужа" title="Лужа — без эффектов" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="ice" aria-label="Лёд" title="Лёд — скольжение на 1 клетку" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="mire" aria-label="Топь" title="Топь — Слабая медлительность (−1 ОП)" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="poison" aria-label="Яд" title="Яд — 3 урона при входе" aria-pressed="false" disabled><canvas class="object-swatch" width="48" height="48"></canvas></button>
+          <button type="button" class="terrain-option" data-overlay="erase-surface" aria-label="Ластик поверхностей" title="Стереть поверхность, сохранив террейн и Паутину" aria-pressed="false" disabled>
+            <svg class="object-swatch" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M5 24 22 6 35 18 20 34H15Z" fill="#db816d" stroke="#291d22" stroke-width="2"/>
+              <path d="m5 24 7-7 13 12-5 5h-5Z" fill="#f3e7cf" stroke="#291d22" stroke-width="2"/>
+              <path stroke="#e1cf9d" stroke-width="2" d="M21 34h15"/>
+            </svg>
+          </button>
+        </div>
         <h3>Дополнительный слой</h3>
         <div class="terrain-list">
           <button type="button" class="terrain-option" data-overlay="web" aria-label="Паутина" title="Паутина" aria-pressed="false" disabled>

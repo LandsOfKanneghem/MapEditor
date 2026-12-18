@@ -1,6 +1,7 @@
 /* A document contains one map, with a surface or underground environment. */
 ((root) => {
   'use strict';
+  const SurfaceLayer = typeof module !== 'undefined' && module.exports ? require('./surfaceLayer.js') : root.SurfaceLayer;
   const WebLayer = typeof module !== 'undefined' && module.exports ? require('./webLayer.js') : root.WebLayer;
   const ObjectRules = typeof module !== 'undefined' && module.exports ? require('./mapObjects.js') : root.MapObjects;
   const Equipment = typeof module !== 'undefined' && module.exports ? require('./mapEquipment.js') : root.MapEquipment;
@@ -31,7 +32,7 @@
   function createMap(mapType = 'surface') {
     if (!MAP_TYPES.includes(mapType)) throw new Error('Неизвестный тип карты.');
     return { mapType, tiles: matrix(mapType === 'underground' ? TERRAIN.void : TERRAIN.grass),
-      mobs: [], objects: [], webs: new Set(), wallStyles: mapType === 'underground' ? matrix(null) : null,
+      mobs: [], objects: [], webs: new Set(), surfaces: new Map(), wallStyles: mapType === 'underground' ? matrix(null) : null,
       lighting: createLighting() };
   }
 
@@ -128,11 +129,12 @@
       wallStyles = data.wallStyles.map(row => [...row]);
     }
     const webs = WebLayer.read(data.webs, data.tiles, objects, ObjectRules.TYPES);
-    return { mapType, tiles, mobs, objects, webs, wallStyles, lighting: readLighting(data.lighting) };
+    const surfaces = SurfaceLayer.read(data.surfaces, data.tiles, objects, ObjectRules.TYPES);
+    return { mapType, tiles, mobs, objects, webs, surfaces, wallStyles, lighting: readLighting(data.lighting) };
   }
 
   function readDocument(data, mobTypes, objectTypes) {
-    if (data?.format !== 'kanneghem-map' || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(data.version)) {
+    if (data?.format !== 'kanneghem-map' || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].includes(data.version)) {
       throw new Error('Неподдерживаемый формат или версия карты.');
     }
     if (data.width !== WIDTH || data.height !== HEIGHT) throw new Error(`Размер карты должен быть ${WIDTH}×${HEIGHT}.`);
@@ -161,6 +163,13 @@
       saved.webs = Array.from(map.webs, key => {
         const [x, y] = key.split(',').map(Number);
         return { x, y };
+      });
+    }
+    if (map.surfaces?.size) {
+      saved.version = 14;
+      saved.surfaces = Array.from(map.surfaces, ([key, type]) => {
+        const [x,y] = key.split(',').map(Number);
+        return { x, y, type };
       });
     }
     if (map.wallStyles) saved.wallStyles = map.wallStyles.map(row => [...row]);
