@@ -612,7 +612,35 @@
       "isShot": false,
       "isAOE": false,
       "aoeSize": 1,
-      "iconPath": "assets/homm2/spells/spell-icing.png"
+      "iconPath": "assets/homm2/spells/spell-icing.png",
+      "costsChill": true
+    },
+    {
+      "id": "frozen-ground",
+      "name": "Стылая земля",
+      "abilityType": "spell",
+      "level": 2,
+      "magicSchool": "water",
+      "description": "Накладывает на оппонента Примерзание, пока он стоит на Ледяной поверхности.",
+      "stateId": "icebound",
+      "effectDescription": "Примерзание",
+      "costsChill": true,
+      "requiresIce": true,
+      "apCost": 3,
+      "maxCooldown": 3,
+      "maxUsesPerTurn": 1,
+      "durationBase": 1,
+      "durationPerInt": 0.025,
+      "stackable": false,
+      "range": 4,
+      "minRange": 1,
+      "modifiable": false,
+      "noLOS": true,
+      "target": "enemy",
+      "isShot": false,
+      "isAOE": false,
+      "aoeSize": 1,
+      "iconPath": "assets/homm2/spells/spell-frozen-ground.png"
     },
     {
       "id": "teleport",
@@ -1551,7 +1579,7 @@
         "static-charge",
         "armor-corrosion",
         "icing",
-        null,
+        "frozen-ground",
         null,
         null,
         null,
@@ -1725,7 +1753,8 @@
     "rooted": "Путы",
     "all-around-vision": "Круговой обзор",
     "petrification": "Окаменение",
-    "sleep": "Сон"
+    "sleep": "Сон",
+    "icebound": "Примерзание"
   },
   "summons": {
     "ifrit": "Ифрит",
