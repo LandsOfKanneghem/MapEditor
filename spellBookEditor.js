@@ -108,12 +108,12 @@
     tooltip?.remove();
     anchor = tooltip = null;
   }
-  function showTooltip(button, shiftHeld) {
+  function showTooltip(button) {
     hideTooltip();
     const id = button.dataset.entry;
     if (dragging || !entries.has(id)) return;
     anchor = button;
-    tooltip = window.createSpellBookTooltip(entries.get(id), caster, shiftHeld);
+    tooltip = window.createSpellBookTooltip(entries.get(id), caster);
     const pos = position(id);
     if (pos && library.contains(button)) {
       const location = document.createElement('p');
@@ -135,11 +135,6 @@
     tooltip.style.left = `${left}px`;
     tooltip.style.top = `${Math.max(8, Math.min(top, innerHeight - tooltip.offsetHeight - 8))}px`;
   }
-  for (const type of ['keydown', 'keyup']) {
-    dialog.addEventListener(type, event => {
-      if (anchor && event.key === 'Shift' && !event.repeat) showTooltip(anchor, type === 'keydown');
-    });
-  }
   dialog.addEventListener('close', hideTooltip);
   dialog.addEventListener('scroll', hideTooltip);
   window.addEventListener('resize', hideTooltip);
@@ -155,8 +150,8 @@
     if (id) {
       const pos = position(id);
       if (spell) {
-        button.onmouseenter = event => showTooltip(button, event.shiftKey);
-        button.onfocus = () => { if (button.matches(':focus-visible') && anchor !== button) showTooltip(button, false); };
+        button.onmouseenter = () => showTooltip(button);
+        button.onfocus = () => { if (button.matches(':focus-visible') && anchor !== button) showTooltip(button); };
         button.onmouseleave = button.onblur = () => { if (anchor === button) hideTooltip(); };
       } else {
         button.title = name + '\nНедоступно с текущими навыками или экипировкой. В бою ячейка останется пустой.';
