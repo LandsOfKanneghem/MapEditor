@@ -107,7 +107,7 @@
     }
     const surface = window.SurfaceLayer?.describe(spell);
     if (surface) addLine('Поверхность', surface);
-    if (effects.length) {
+    if (effects.length || spell.isStoneWall) {
       if (spell.isHealHarm) addLine('Длительность', `${spell.bleedDuration} [враг]`);
       else if (spell.isSkyShot) addLine('Длительность', '1 ход или до первого применения');
       else if (spell.durationBase !== undefined) {
@@ -128,7 +128,7 @@
     const range = spell.minRange === undefined || spell.minRange === spell.range
       ? spell.range : `${spell.minRange}–${spell.range}`;
     addLine('Дальность', `${range} [${spell.modifiable ? 'изменяемая' : 'неизменяемая'}]${spell.rangeShape === 'square' ? ' [включая диагональ]' : ''}${spell.isCharge || spell.isWaveStep || spell.isFireWall ? ' [прямая линия]' : ''}`);
-    const areaLabel = spell.isFireWall ? `перпендикулярная линия D${spell.aoeSize}` : spell.isCyclone || ['gelatinous-cube', 'ifrit'].includes(spell.summonType) ? 'пустая клетка' : spell.isRune ? 'проходимая клетка' : spell.isRing ? `кольцо D${spell.aoeSize}` : spell.isWaveStep ? 'пустая клетка'
+    const areaLabel = spell.isStoneWall ? 'пустая проходимая клетка' : spell.isFireWall ? `перпендикулярная линия D${spell.aoeSize}` : spell.isCyclone || ['gelatinous-cube', 'ifrit'].includes(spell.summonType) ? 'пустая клетка' : spell.isRune ? 'проходимая клетка' : spell.isRing ? `кольцо D${spell.aoeSize}` : spell.isWaveStep ? 'пустая клетка'
     : spell.isGlobal ? 'вся карта' : spell.isCone ? `конус D${spell.aoeSize}` : spell.isDiamond ? `ромб D${spell.aoeSize}` : spell.aoeSize === 1 ? '1 клетка' : `квадрат D${spell.aoeSize}`;
     addLine('АОЕ', areaLabel);
     addLine('Цель', spell.id === 'cauterize' ? 'заклинатель' : spell.isWaveStep ? 'враги' : spell.id === 'lake-spirit' ? 'незанятая клетка суши'
