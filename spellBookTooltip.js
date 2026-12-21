@@ -89,7 +89,7 @@
     else if (spell.stateId) effects.push(catalog.states[spell.stateId] ?? spell.stateId);
     if (spell.appliesBurning) effects.push(catalog.states.burning);
     if (spell.id === 'fire-weapon') {
-      effects.push(`Дополнительный урон огнём при попадании — ${formula(spell.weaponFireBase, spell.weaponFirePerInt, 'INT')}`);
+      effects.push(`Дополнительный урон огнём при попадании — ${formula(spell.weaponFireBase, spell.effectValuePerLvl, 'LVL')}`);
     }
     if (spell.isElementalShield || spell.id === 'ice-armor') {
       const shieldText = formula(spell.shieldAmount, spell.effectValuePerLvl, 'LVL');
