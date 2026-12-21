@@ -51,6 +51,7 @@
     if (skillRequirement && rules.isHero(caster)) addLine('Требуется', skillRequirement.name,
       rules.canUseSpell(caster, spell) ? undefined : '#ff4d4d');
     addLine('ОД', spell.apCost);
+    if (spell.id === 'icing') addLine('Стоимость', '1 стак Охлаждения у цели с наименьшей длительностью');
     if (spell.requiresShield) addLine('Требуется', window.shieldActionRequirement(spell, caster),
       (spell.isRaiseShield ? rules.canBlock({...caster, attributes: {str: stat('str')}}) : rules.canShieldBash(caster)) ? undefined : '#ff4d4d');
     if (spell.requiresFencing) addLine('Требуется', 'Фехтование [Эксперт], одноручное оружие ближнего боя и свободная вторая рука',
