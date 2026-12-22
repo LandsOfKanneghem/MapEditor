@@ -14,6 +14,7 @@
         <div class="book-levels"></div>
       </section>
       <section class="book-page" aria-label="Раскладка в бою">
+        <div class="book-counts" aria-live="polite"></div>
         <div class="book-pagination">
           <button type="button" data-action="prev" aria-label="Предыдущая страница">←</button>
           <strong aria-live="polite"></strong>
@@ -76,7 +77,11 @@
     groups = [...schoolNames.keys()].filter(key => availableGroups.has(key));
     defaults = book.defaults(catalog.pages[mob.type], actions, weapon)
       .map(row => row.map(id => entries.has(id) ? id : null));
+    defaults = allocation(defaults).prepared;
     while (defaults.length > 1 && !defaults.at(-1).some(Boolean)) defaults.pop();
+  }
+  function allocation(layout) {
+    return book.allocate(caster, layout, entries);
   }
   function position(id) {
     const p = pages.findIndex(row => row.includes(id));
@@ -89,8 +94,17 @@
   }
   function place(id, index) {
     const source = position(id);
-    if (source) pages[source.page][source.index] = pages[page][index];
-    pages[page][index] = id;
+    const next = pages.map(row => [...row]);
+    if (source) next[source.page][source.index] = pages[page][index];
+    next[page][index] = id;
+    if (allocation(next).overflow.size) {
+      const level = entries.get(id)?.level;
+      for (const cell of dialog.querySelectorAll('.book-counts span')) {
+        cell.classList.toggle('book-limit', Number(cell.dataset.level) === level);
+      }
+      return;
+    }
+    pages = next;
     selected = null;
     render();
     grid.children[index].focus({preventScroll:true});
@@ -196,6 +210,7 @@
       button.ondragleave = () => button.classList.remove('book-drop');
       button.ondrop = event => {
         event.preventDefault();
+        button.classList.remove('book-drop');
         if (dragging) place(dragging, index);
         dragging = null;
       };
@@ -210,7 +225,30 @@
     }
     return button;
   }
+  const tiers = ['I', 'II', 'III', 'IV'];
+  function renderCounts() {
+    const {shared, schools} = allocation(pages);
+    const counts = find('.book-counts');
+    counts.replaceChildren();
+    function addRow(name, slots) {
+      const label = document.createElement('strong');
+      label.textContent = name;
+      counts.append(label);
+      slots.forEach(({used, capacity}, i) => {
+        const cell = document.createElement('span');
+        cell.dataset.level = i + 1;
+        cell.textContent = tiers[i] + ' ' + used + '/' + capacity;
+        cell.classList.toggle('book-full', used === capacity && capacity > 0);
+        counts.append(cell);
+      });
+    }
+    addRow('Общие', shared);
+    if (school && school !== other) {
+      addRow(schoolNames.get(school), schools.get(school) ?? book.schoolSlots(caster, school));
+    }
+  }
   function renderLibrary() {
+    renderCounts();
     hideTooltip();
     for (const tab of nav.children) tab.setAttribute('aria-pressed', String(tab.dataset.school === school));
     library.replaceChildren();
@@ -227,7 +265,7 @@
       const row = document.createElement('div');
       row.className = 'book-level';
       const label = document.createElement('h3');
-      label.textContent = level ? `${['I','II','III','IV'][level - 1]} уровень` : 'Удары и умения';
+      label.textContent = level ? `${tiers[level - 1]} уровень` : 'Удары и умения';
       row.append(label);
       for (const [id] of spells) row.append(icon(id));
       library.append(row);
@@ -285,7 +323,7 @@
     open(mob, name) {
       hero = mob;
       choices(mob);
-      pages = (mob.spellPages ?? defaults).map(row => [...row]);
+      pages = allocation(mob.spellPages ?? defaults).prepared;
       page = 0;
       selected = dragging = null;
       school = groups[0];
