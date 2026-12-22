@@ -4,6 +4,7 @@
   const COLUMNS = window.MapData.WIDTH;
   const ROWS = window.MapData.HEIGHT;
   const display = window.EditorDisplay;
+  for (const pose of Object.values(window.CreatureDirectionArt['poison-ooze'])) pose.src += '?v=wave-1';
   const TILE_SIZE = display.settings.tileSize;
   const { TERRAIN } = window.MapData;
   const MOB_TYPES = Object.freeze({
@@ -25,7 +26,7 @@
     bandit: { name: 'Бандит', team: 'enemy', src: 'assets/mobs/bandit.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     skeleton: { name: 'Скелет', team: 'enemy', src: 'assets/mobs/skeleton-white.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     assassin: { name: 'Ассассин', team: 'enemy', src: 'assets/mobs/assassin.png?v=20261211-assassin-palette', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
-    'poison-ooze': { name: 'Ядовитая слизь', team: 'enemy', src: 'assets/mobs/poison-ooze.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
+    'poison-ooze': { name: 'Ядовитая слизь', team: 'enemy', src: 'assets/mobs/poison-ooze.png?v=wave-1', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     'dwarf-mage': { name: 'Гном-маг', team: 'enemy', src: 'assets/mobs/dwarf-mage.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     'dwarf-soldier': { name: 'Гном-солдат', team: 'enemy', src: 'assets/mobs/dwarf-soldier.png', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
     thorvald: { name: 'Король гномов Торвальд', team: 'enemy', src: 'assets/mobs/thorvald.png?v=thorvald-1', displaySize: { width: 72, height: 86 }, padding: { top: 0, right: 0, bottom: 0, left: 0 } },
