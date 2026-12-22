@@ -1871,6 +1871,17 @@
       "leftHand": null,
       "other1": null,
       "other2": null
+    },
+    "dwarf-soldier": {
+      "head": null,
+      "boots": null,
+      "gloves": null,
+      "belt": null,
+      "chest": "short-chainmail",
+      "rightHand": null,
+      "leftHand": "iron-rim-shield",
+      "other1": null,
+      "other2": null
     }
   }
 };

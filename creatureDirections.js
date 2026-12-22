@@ -1,5 +1,215 @@
 // Generated from Battle idle poses by scripts/sync-creature-directions.py.
 window.CreatureDirectionArt = {
+  "dwarf-soldier": {
+    "right": {
+      "src": "assets/mobs/directions/dwarf-soldier-right.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 100,
+        "top": 70,
+        "right": 100,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/dwarf-soldier-left.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 100,
+        "top": 70,
+        "right": 100,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/dwarf-soldier-down.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 100,
+        "top": 66,
+        "right": 98,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/dwarf-soldier-up.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 98,
+        "top": 70,
+        "right": 98,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    }
+  },
+  "dwarf-mage": {
+    "right": {
+      "src": "assets/mobs/directions/dwarf-mage-right.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 90,
+        "top": 72,
+        "right": 90,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/dwarf-mage-left.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 90,
+        "top": 72,
+        "right": 90,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/dwarf-mage-down.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 96,
+        "top": 68,
+        "right": 94,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/dwarf-mage-up.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 92,
+        "top": 70,
+        "right": 92,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    }
+  },
+  "poison-ooze": {
+    "right": {
+      "src": "assets/mobs/directions/poison-ooze-right.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 84,
+        "top": 120,
+        "right": 84,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "left": {
+      "src": "assets/mobs/directions/poison-ooze-left.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 84,
+        "top": 120,
+        "right": 84,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "down": {
+      "src": "assets/mobs/directions/poison-ooze-down.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 92,
+        "top": 118,
+        "right": 90,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    },
+    "up": {
+      "src": "assets/mobs/directions/poison-ooze-up.png",
+      "displaySize": {
+        "width": 144,
+        "height": 112
+      },
+      "padding": {
+        "left": 92,
+        "top": 118,
+        "right": 90,
+        "bottom": 42
+      },
+      "offset": {
+        "x": -36,
+        "y": -13
+      }
+    }
+  },
   "ifrit": {
     "right": {
       "src": "assets/mobs/directions/ifrit-right.png",
