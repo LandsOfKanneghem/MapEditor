@@ -1794,7 +1794,8 @@
   "states": {
     "polymorph-bat": "Полиморф - Летучая мышь",
     "fear": "Страх",
-    "photophobia": "Светобоязнь",
+    "spirit": "Дух",
+    "photophobia": "Спектральная сущность",
     "shadow-invisibility": "Теневая невидимость",
     "flight": "Полёт",
     "disarmed": "Обезоружен",
