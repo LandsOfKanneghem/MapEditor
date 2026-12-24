@@ -37,3 +37,15 @@
 }
 .editor-equipment-tooltip h3 { margin: 0 0 5px; color: #f4db8e; font-size: 17px; }
 .editor-equipment-tooltip p { margin: 3px 0 0; color: inherit; font-size: inherit; line-height: 1.3; }
+
+.weapon-enchant-menu {
+  position: fixed; inset: auto; margin: 0; padding: 3px; max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px); border: 2px ridge #baa168; background: #302b26;
+}
+.weapon-enchant-menu::backdrop { background: transparent; }
+.weapon-enchant-menu button {
+  display: block; width: 100%; padding: 6px 10px; text-align: left;
+  border: none; background: transparent; color: #ead7af; font: inherit; cursor: pointer;
+}
+.weapon-enchant-menu button:is(:hover, :focus-visible):enabled { background: #615036; }
+.weapon-enchant-menu button:disabled { color: #ff6464; cursor: default; }

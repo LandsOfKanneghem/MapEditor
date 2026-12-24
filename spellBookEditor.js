@@ -58,7 +58,7 @@
     const gear = {};
     for (const [slot, id] of Object.entries(loadout)) {
       const item = window.EquipmentCatalog.items[id];
-      if (item && rules.canEquip(mob, item)) gear[slot] = item;
+      if (item && rules.canEquip(mob, item)) gear[slot] = slot === 'rightHand' ? window.MapEquipment.enchanted(item, mob.weaponEnchantment) : item;
     }
     caster = {...mob, level: mob.progression?.level ?? 1, Equipment: gear,
       attributes: mob.progression ? window.HeroProgression.attributes(mob.progression) : {}};

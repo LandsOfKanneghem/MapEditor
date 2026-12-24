@@ -16,7 +16,8 @@
     return mob;
   }
   const capacity = mob => Rules.capacity(mob.equipment, items);
-  function trimConsumables(mob) {
+  function reconcileLoadout(mob) {
+    if (!mob.equipment.rightHand) delete mob.weaponEnchantment;
     for (let slot = capacity(mob); slot < 6; slot++) mob.consumables[slot] = null;
   }
   function equip(mob, id, slot) {
@@ -33,9 +34,10 @@
       slot ??= item.allowedSlots.find(key => mob.equipment[key] === null) ?? item.allowedSlots[0];
       if (!Rules.SLOTS.includes(slot) || !item.allowedSlots.includes(slot)) return false;
       if (slot === 'leftHand' && items[mob.equipment.rightHand]?.hands === 2) mob.equipment.rightHand = null;
+      if (slot === 'rightHand') delete mob.weaponEnchantment;
       mob.equipment[slot] = id;
       if (slot === 'rightHand' && item.hands === 2) mob.equipment.leftHand = null;
-      trimConsumables(mob);
+      reconcileLoadout(mob);
     }
     return true;
   }
@@ -48,14 +50,14 @@
       if (!Rules.SLOTS.includes(slot)) return false;
       if (slot === 'leftHand' && items[mob.equipment.rightHand]?.hands === 2) slot = 'rightHand';
       mob.equipment[slot] = null;
-      trimConsumables(mob);
+      reconcileLoadout(mob);
     }
     return true;
   }
   function reconcileSkills(mob) {
     if (!mob.equipment) return;
     for (const slot of Rules.SLOTS) if (!SkillRules.canEquip(mob, items[mob.equipment[slot]])) mob.equipment[slot] = null;
-    trimConsumables(mob);
+    reconcileLoadout(mob);
   }
   const api = Object.freeze({ initialize, capacity, equip, remove, reconcileSkills });
   if (node) module.exports = api;

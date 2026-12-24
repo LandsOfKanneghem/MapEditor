@@ -137,6 +137,7 @@
     addLine('Цель', spell.id === 'cauterize' ? 'заклинатель' : spell.isWaveStep ? 'враги' : spell.id === 'lake-spirit' ? 'незанятая клетка суши'
       : { any: 'любая', ally: 'союзник', enemy: 'враг', none: 'нет' }[spell.target] ?? 'нет');
     addLine('LOS', spell.noLOS ? 'не требует' : 'требует');
+    if (spell.restriction) addLine('Ограничение', spell.restriction);
     return tooltip;
   };
 })();

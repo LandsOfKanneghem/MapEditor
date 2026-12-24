@@ -143,12 +143,54 @@
     }
     return button;
   }
+  function enchantMenu(event, item) {
+    event.preventDefault();
+    hideTooltip();
+    const rules = window.MapEquipment;
+    const menu = document.createElement('dialog');
+    menu.className = 'weapon-enchant-menu';
+    menu.setAttribute('aria-label', 'Зачаровать');
+    menu.addEventListener('close', () => menu.remove());
+    menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
+    function position() {
+      menu.style.left = Math.max(0, Math.min(event.clientX, innerWidth - menu.offsetWidth)) + 'px';
+      menu.style.top = Math.max(0, Math.min(event.clientY, innerHeight - menu.offsetHeight)) + 'px';
+    }
+    function option(text, choose) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = text;
+      button.addEventListener('click', choose);
+      menu.append(button);
+      return button;
+    }
+    const action = option('Зачаровать', () => {
+      menu.replaceChildren();
+      for (const [key, text] of Object.entries(rules.enchantments)) {
+        if (!rules.available(item, key)) continue;
+        option(text, () => {
+          hero.weaponEnchantment = key;
+          selectedId = null;
+          menu.close();
+          render();
+        });
+      }
+      position();
+      menu.firstElementChild?.focus();
+    });
+    action.disabled = !!item.enchantment;
+    document.body.append(menu);
+    menu.showModal();
+    position();
+  }
   function renderGear() {
     hideTooltip();
     gear.replaceChildren();
     for (const slot of order) {
       const id = slot === 'leftHand' && items[hero.equipment.rightHand]?.hands === 2 ? hero.equipment.rightHand : hero.equipment[slot];
-      const button = cell(items[id], slot);
+      const item = window.MapEquipment.enchanted(items[id], hero.weaponEnchantment);
+      const button = cell(item, slot);
+      if (item?.attack) button.addEventListener('contextmenu', event => enchantMenu(event, item));
       button.dataset.slot = slot;
       button.classList.toggle('compatible', !!items[selectedId]?.allowedSlots.includes(slot) && window.HeroSkillRules.canEquip(hero, items[selectedId]));
       button.addEventListener('click', () => {
