@@ -1820,7 +1820,7 @@
     "exhaustion": "Истощение",
     "vigor": "Бодрость",
     "bleeding": "Кровотечение",
-    "poison-entity": "Ядовитая сущность",
+    "amorphous": "Бесформенная сущность",
     "fire-entity": "Огненная сущность",
     "corrosive-gel": "Липкий гель",
     "corrosion": "Налипание",
