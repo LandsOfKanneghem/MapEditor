@@ -289,7 +289,7 @@
       "itemType": "Пояс",
       "iconPath": "assets/equipment/starter/hunter-belt.png",
       "modifiers": {
-        "vit": 1
+        "end": 1
       },
       "consumableSlots": 5
     },
@@ -1671,7 +1671,7 @@
       ],
       "iconPath": "assets/equipment/ancient-root-ring.png",
       "modifiers": {
-        "vit": 3,
+        "end": 3,
         "earth": 4,
         "maxHP": 8
       },

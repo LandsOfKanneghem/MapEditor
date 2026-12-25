@@ -33,6 +33,7 @@
       description.textContent = spell.description;
       tooltip.appendChild(description);
     }
+    if (spell.placeholder) return tooltip;
     const addLine = (label, value, color) => {
       const line = document.createElement('p');
       const caption = document.createElement('strong');
@@ -68,9 +69,11 @@
       const damage = spell.id === 'slashing-strike' ? `125% × (${amount})` : amount;
       const types = [spell.damageType, spell.pairedDamageType].filter(Boolean);
       const text = types.map(type => `${damage} (${elements[type] ?? type})`).join(' + ');
-      addLine(spell.charges ? 'Урон за заряд' : 'Урон', text || damage);
+      addLine(spell.willTransfer ? 'Урон / восстановление ОВ' : spell.charges ? 'Урон за заряд' : 'Урон', spell.willTransfer ? damage : text || damage);
     }
-    if (spell.fearWPThreshold !== undefined) addLine('Эффект', `Страх на ${spell.durationBase} ход, если после урона WP < ${spell.fearWPThreshold}`);
+    if (spell.fearWPThreshold !== undefined) addLine('Эффект', `Страх на ${spell.durationBase} ход, если пройден порог после урона`);
+    if (spell.threshold || spell.fearWPThreshold) addLine('Порог ОВ',
+      `≤ ${spell.threshold ?? spell.fearWPThreshold}% от максимума, поправка за разницу CHA по 2 п.п. (до ±20 п.п.)`);
     if (spell.baseAccuracy !== undefined && (spell.abilityType === 'weapon-strike' || spell.isShot)) {
       addLine('Точность', `${spell.baseAccuracy}%`);
     }
@@ -131,7 +134,7 @@
     const range = spell.minRange === undefined || spell.minRange === spell.range
       ? spell.range : `${spell.minRange}–${spell.range}`;
     addLine('Дальность', `${range} [${spell.modifiable ? 'изменяемая' : 'неизменяемая'}]${spell.rangeShape === 'square' ? ' [включая диагональ]' : ''}${spell.isCharge || spell.isWaveStep || spell.isFireWall ? ' [прямая линия]' : ''}`);
-    const areaLabel = spell.isStoneWall ? 'пустая проходимая клетка' : spell.isFireWall ? `перпендикулярная линия D${spell.aoeSize}` : spell.isCyclone || ['gelatinous-cube', 'ifrit'].includes(spell.summonType) ? 'пустая клетка' : spell.isRune ? 'проходимая клетка' : spell.isRing ? `кольцо D${spell.aoeSize}` : spell.isWaveStep ? 'пустая клетка'
+    const areaLabel = spell.id === 'phantom' ? 'клетка суши' : spell.isStoneWall ? 'пустая проходимая клетка' : spell.isFireWall ? `перпендикулярная линия D${spell.aoeSize}` : spell.isCyclone || ['gelatinous-cube', 'ifrit'].includes(spell.summonType) ? 'пустая клетка' : spell.isRune ? 'проходимая клетка' : spell.isRing ? `кольцо D${spell.aoeSize}` : spell.isWaveStep ? 'пустая клетка'
     : spell.isGlobal ? 'вся карта' : spell.isCone ? `конус D${spell.aoeSize}` : spell.isDiamond ? `ромб D${spell.aoeSize}` : spell.aoeSize === 1 ? '1 клетка' : `квадрат D${spell.aoeSize}`;
     addLine('АОЕ', areaLabel);
     addLine('Цель', spell.id === 'cauterize' ? 'заклинатель' : spell.isWaveStep ? 'враги' : spell.id === 'lake-spirit' ? 'незанятая клетка суши'
