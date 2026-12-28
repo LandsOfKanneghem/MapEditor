@@ -1656,7 +1656,7 @@
       "description": "Временно снижает интеллект врага.",
       "magicSchool": "mind",
       "abilityType": "spell",
-      "iconPath": "assets/homm2/spells/spell-feeblemind.png",
+      "iconPath": "assets/homm2/spells/spell-feeblemind.png?v=2",
       "apCost": 2,
       "maxCooldown": 3,
       "range": 5,
