@@ -1775,7 +1775,7 @@
       "description": "Отнимает ОВ у врага или восстанавливает ОВ союзнику.",
       "magicSchool": "mind",
       "abilityType": "spell",
-      "iconPath": "assets/homm2/spells/spell-will-surge.png",
+      "iconPath": "assets/homm2/spells/spell-will-surge.png?v=2",
       "apCost": 3,
       "maxCooldown": 2,
       "range": 5,
