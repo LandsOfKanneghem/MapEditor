@@ -1822,7 +1822,7 @@
       "description": "Позволяет союзнику временно игнорировать штрафы Слабости и Истощения.",
       "magicSchool": "mind",
       "abilityType": "spell",
-      "iconPath": "assets/homm2/spells/spell-second-wind.png",
+      "iconPath": "assets/homm2/spells/spell-second-wind.png?v=2",
       "apCost": 2,
       "maxCooldown": 4,
       "range": 5,
