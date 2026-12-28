@@ -1796,7 +1796,7 @@
       "id": "silence-mark",
       "name": "Метка Молчания",
       "level": 2,
-      "description": "После второго успешно сотворённого под меткой заклинания цель получает Молчание на 2 хода.",
+      "description": "После второго успешно сотворённого под меткой заклинания цель получает Безмолвие на 2 хода.",
       "magicSchool": "mind",
       "abilityType": "spell",
       "iconPath": "assets/homm2/spells/spell-silence-mark.png?v=2",
@@ -2069,7 +2069,7 @@
     "icebound": "Примерзание",
     "feeblemind": "Слабоумие",
     "silence-mark": "Метка Молчания",
-    "silence": "Молчание",
+    "silence": "Безмолвие",
     "second-wind": "Второе дыхание"
   },
   "summons": {
