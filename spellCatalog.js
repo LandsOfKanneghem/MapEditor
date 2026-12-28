@@ -1799,7 +1799,7 @@
       "description": "После второго успешно сотворённого под меткой заклинания цель получает Безмолвие на 2 хода.",
       "magicSchool": "mind",
       "abilityType": "spell",
-      "iconPath": "assets/homm2/spells/spell-silence-mark.png?v=2",
+      "iconPath": "assets/homm2/spells/spell-silence-mark.png?v=3",
       "apCost": 2,
       "maxCooldown": 4,
       "range": 5,
