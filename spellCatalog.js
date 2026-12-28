@@ -1609,7 +1609,7 @@
       "description": "Погружает врага в Сон или будит союзника. Потеря ОЗ пробуждает спящего.",
       "magicSchool": "mind",
       "abilityType": "spell",
-      "iconPath": "assets/homm2/spells/spell-mind-sleep.png",
+      "iconPath": "assets/homm2/spells/spell-mind-sleep.png?v=2",
       "apCost": 3,
       "maxCooldown": 3,
       "range": 5,
