@@ -1621,7 +1621,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "control": "sleep",
-      "threshold": 60,
+      "threshold": 8,
       "durationBase": 2,
       "effectDescription": "Сон"
     },
@@ -1721,7 +1721,7 @@
       "noLOS": false,
       "isAOE": false,
       "aoeSize": 1,
-      "threshold": 70
+      "threshold": 15
     },
     {
       "id": "mind-fear",
@@ -1742,7 +1742,7 @@
       "isAOE": false,
       "aoeSize": 1,
       "control": "fear",
-      "threshold": 45,
+      "threshold": 12,
       "durationBase": 1,
       "effectDescription": "Страх"
     },
@@ -1764,7 +1764,7 @@
       "noLOS": false,
       "isAOE": false,
       "aoeSize": 1,
-      "threshold": 50,
+      "threshold": 20,
       "durationBase": 3,
       "effectDescription": "Фантом"
     },
@@ -1789,7 +1789,7 @@
       "willTransfer": true,
       "damageType": "will",
       "damageBase": 8,
-      "damagePerCha": 1,
+      "damagePerCha": 0.5,
       "noCrit": true
     },
     {
