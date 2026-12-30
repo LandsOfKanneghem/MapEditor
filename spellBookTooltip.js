@@ -73,7 +73,7 @@
     }
     if (spell.fearWPThreshold !== undefined) addLine('Эффект', `Страх на ${spell.durationBase} ход, если пройден порог после урона`);
     if (spell.threshold || spell.fearWPThreshold) addLine('Порог ОВ',
-      `≤ ${spell.threshold ?? spell.fearWPThreshold} + CHA заклинателя − CHA цели (минимум 0)`);
+      `${spell.threshold ?? spell.fearWPThreshold} ОВ + ΔCHA`);
     if (spell.baseAccuracy !== undefined && (spell.abilityType === 'weapon-strike' || spell.isShot)) {
       addLine('Точность', `${spell.baseAccuracy}%`);
     }
