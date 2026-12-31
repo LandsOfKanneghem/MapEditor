@@ -51,7 +51,7 @@
   width: var(--slot); height: var(--slot); position: relative; display: grid; place-items: center;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   font-size: 26px; padding: 1px; border: 2px solid transparent; border-radius: 0;
-  background: #a64330 url('assets/homm2/ui/slot.png') center / 100% 100% no-repeat border-box; image-rendering: pixelated;
+  background: #510808 url('assets/homm2/ui/slot.png?v=2') center / 100% 100% no-repeat border-box; image-rendering: pixelated;
   color: #ebac92;
 }
 #spellbook-editor .book-icon[data-entry] { background-color: #26332c; border-color: #98815a; cursor: grab; }

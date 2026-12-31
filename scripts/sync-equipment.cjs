@@ -32,7 +32,7 @@ for (const name of ['head', 'boots', 'gloves', 'belt', 'chest', 'sword', 'shield
   fs.copyFileSync(path.join(battle, file), path.join(editor, file));
 }
 fs.mkdirSync(path.join(editor, 'assets/homm2/ui'), { recursive: true });
-fs.copyFileSync(path.join(battle, 'assets/homm2/ui/leather.png'), path.join(editor, 'assets/homm2/ui/leather.png'));
+fs.copyFileSync(path.join(battle, 'assets/homm2/ui/slot.png'), path.join(editor, 'assets/homm2/ui/slot.png'));
 console.log(`Exported ${Object.keys(catalog.items).length} items and ${Object.keys(defaults).length} heroes.`);
 
 // Spell IDs and page layouts come from the same Battle registry as the equipment.
