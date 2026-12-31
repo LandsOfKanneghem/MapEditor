@@ -982,7 +982,7 @@
     },
     {
       "id": "enchant-stones",
-      "name": "Зачарование оружия: Зачаровать камни",
+      "name": "Зачарование оружия: Магические камни",
       "abilityType": "spell",
       "level": 1,
       "magicSchool": "earth",
