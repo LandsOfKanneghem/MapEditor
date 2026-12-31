@@ -50,20 +50,20 @@
 #spellbook-editor .book-icon {
   width: var(--slot); height: var(--slot); position: relative; display: grid; place-items: center;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  font-size: 26px; padding: 1px; border: 2px solid #86683d; border-radius: 0;
-  background: #391e19 url('assets/homm2/ui/leather.png') center / cover;
-  box-shadow: inset 0 0 5px #160b09; color: #ebac92;
+  font-size: 26px; padding: 1px; border: 2px solid transparent; border-radius: 0;
+  background: #a64330 url('assets/homm2/ui/slot.png') center / 100% 100% no-repeat border-box; image-rendering: pixelated;
+  color: #ebac92;
 }
-#spellbook-editor .book-icon[data-entry] { background: #26332c; border-color: #98815a; cursor: grab; }
-#spellbook-editor .book-icon[data-school=fire] { border-color: #c76c40; background: #633024; }
-#spellbook-editor .book-icon[data-school=water] { border-color: #5783a2; background: #244459; }
-#spellbook-editor .book-icon[data-school=air] { border-color: #9eb7af; background: #3b5356; }
-#spellbook-editor .book-icon[data-school=earth] { border-color: #9a7c46; background: #54422b; }
-#spellbook-editor .book-icon[data-school=light] { border-color: #e2c669; background: #695b29; }
-#spellbook-editor .book-icon[data-school=dark] { border-color: #77628c; background: #322936; }
-#spellbook-editor .book-icon[data-school=body] { border-color: #bb9470; background: #614936; }
-#spellbook-editor .book-icon[data-school=nature] { border-color: #87aa62; background: #364d2a; }
-#spellbook-editor .book-icon[data-school=war] { border-color: #c99566; background: #543728; }
+#spellbook-editor .book-icon[data-entry] { background-color: #26332c; border-color: #98815a; cursor: grab; }
+#spellbook-editor .book-icon[data-school=fire] { border-color: #c76c40; background-color: #633024; }
+#spellbook-editor .book-icon[data-school=water] { border-color: #5783a2; background-color: #244459; }
+#spellbook-editor .book-icon[data-school=air] { border-color: #9eb7af; background-color: #3b5356; }
+#spellbook-editor .book-icon[data-school=earth] { border-color: #9a7c46; background-color: #54422b; }
+#spellbook-editor .book-icon[data-school=light] { border-color: #e2c669; background-color: #695b29; }
+#spellbook-editor .book-icon[data-school=dark] { border-color: #77628c; background-color: #322936; }
+#spellbook-editor .book-icon[data-school=body] { border-color: #bb9470; background-color: #614936; }
+#spellbook-editor .book-icon[data-school=nature] { border-color: #87aa62; background-color: #364d2a; }
+#spellbook-editor .book-icon[data-school=war] { border-color: #c99566; background-color: #543728; }
 #spellbook-editor .book-icon :is(svg,img) {
   display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; image-rendering: pixelated;
 }

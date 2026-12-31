@@ -18,12 +18,12 @@
 #hero-consumable-slots { margin-top: 4px; }
 .editor-equipment-slot {
   box-sizing: border-box; display: flex; align-items: center; justify-content: center;
-  width: 60px; height: 60px; min-width: 0; padding: 1px; border: 2px solid #8e6a3d; border-radius: 0;
-  background: #321920 url('assets/homm2/ui/leather.png') center/cover;
-  box-shadow: inset 1px 1px #d3b372, inset -1px -1px #4b321d; cursor: pointer;
+  width: 60px; height: 60px; min-width: 0; padding: 1px; border: 2px solid transparent; border-radius: 0;
+  background: #a64330 url('assets/homm2/ui/slot.png') center / 100% 100% no-repeat border-box; image-rendering: pixelated;
+  cursor: pointer;
 }
 .editor-equipment-slot img { width: 54px; height: 54px; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
-.editor-equipment-slot .equipment-outline { opacity: .7; }
+.editor-equipment-slot .equipment-outline { opacity: .82; filter: brightness(.28) drop-shadow(1px 1px #ff967a); }
 .editor-equipment-slot .ring { width: 27px; height: 27px; }
 .editor-equipment-slot:hover, .editor-equipment-slot:focus-visible { border-color: #e9cf8a; }
 .editor-equipment-slot.selected { border-color: #ffe233; }
