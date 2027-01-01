@@ -13,6 +13,7 @@
         <output id="hero-level"></output>
         <button type="button" data-level-delta="1" aria-label="Повысить уровень">+</button>
       </div>
+      <span>ОВ без экипировки <output id="hero-will"></output></span>
       <div class="hero-budget" aria-label="Осталось повышений">
         <output id="hero-budget-two"></output><output id="hero-budget-one"></output>
       </div>
@@ -87,6 +88,7 @@
     warning.hidden = !removed.length;
     warning.textContent = 'При сохранении будут сняты манёвры ' + removed.map(id => window.ManeuverCatalog.byId.get(id).name).join(', ');
     dialog.querySelector('#hero-level').value = draft.level;
+    dialog.querySelector('#hero-will').value = 12 + draft.level * (hero.type === 'monk' ? 4 : 3);
     dialog.querySelector('#hero-budget-two').value = `2×${total.two}`;
     dialog.querySelector('#hero-budget-one').value = `1×${total.one}`;
     dialog.querySelector('[data-level-delta="-1"]').disabled = draft.level === Rules.MIN_LEVEL;
