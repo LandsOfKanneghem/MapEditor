@@ -414,7 +414,7 @@
       }
       if (mob.element.getAttribute('src') !== art.src) mob.element.src = art.src;
       mob.element.dataset.facing = mob.facing ?? 'right';
-      mob.element.title = `${template.name} · ${facingNames[mob.facing ?? 'right']}`;
+      mob.element.title = template.name;
       mob.element.style.width = `${width}px`;
       mob.element.style.height = `${height}px`;
       setEntitySelected(mob, mob === selectedEntity);
